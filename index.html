@@ -73,6 +73,9 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
 .seg{display:flex;align-items:center;gap:6px;margin-bottom:9px}.seg span{flex:none;width:3em;font-weight:900}.seg button{flex:1}
 #lure [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
 #lure button:disabled{opacity:.4}
+#moved{display:grid;align-content:center;text-align:center;background:linear-gradient(#ffcf5c,#ff9a4b);pointer-events:auto}
+#moved h2{margin:0;font-size:34px}#moved p{margin:14px 0 22px;font-weight:900}#moved .tip{margin:18px 0 30px;font-size:14px}
+#goNew{display:grid;place-items:center;min-height:66px;border-radius:16px;background:var(--red);color:#fff;font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 #8d1f0a}
 #lost{display:grid;align-content:center;text-align:center;color:var(--paper)}
 #lost h2{margin:0;font-size:36px;text-shadow:0 3px 0 var(--ink)}
 #lost p{font-weight:900;text-shadow:0 0 6px var(--ink)}
@@ -111,6 +114,10 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <h2>ランキング</h2><p id="rankNote"></p><ol id="rankList"></ol>
     <form class="nameForm" id="renameForm"><input id="rename" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="名前（10文字まで）" aria-label="ランキングに載せる名前"><button>名前を変える</button></form>
     <button id="closeRank">閉じる</button>
+  </section>
+  <section class="layer" id="moved" hidden>
+    <div><h2>引っ越しました！</h2><p>上のお知らせが出なくなりました。<br>ランキングも名前も、そのまま続きから。</p>
+    <a id="goNew" target="_top">新しい場所で遊ぶ</a><p class="tip">開いたら、ブックマークや<br>ホーム画面に追加し直してください</p><button class="sub" id="stay">今回はここで遊ぶ</button></div>
   </section>
   <section class="layer" id="lure" hidden>
     <h2>ルアーを選ぶ</h2><p id="lureCond"></p>
@@ -337,7 +344,7 @@ function press(e) {
 }
 // キーボード：スペースはクリックと同じ、上矢印は合わせ
 addEventListener('keydown', e => {
-  if (!$('rank').hidden || !$('lure').hidden || e.target.tagName === 'INPUT') return;
+  if (!$('rank').hidden || !$('lure').hidden || !$('moved').hidden || e.target.tagName === 'INPUT') return;
   const space = e.code === 'Space', menu = { title: 'start', land: 'again', lost: 'retry' }[s.phase];
   if (!space && e.code !== 'ArrowUp' || e.repeat) { if (space && !menu) e.preventDefault(); return; }
   if (menu) { if (space && document.activeElement.tagName !== 'BUTTON' && s.t > 1) { e.preventDefault(); $(menu).click(); } return; }
@@ -471,6 +478,16 @@ const store = {
   set(k, v) { store.mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, mem: {}
 };
 const QUEUE = 'bass-no1-queue', NAME = 'bass-no1-name';
+// 引っ越し：前の場所（Apps Script）では案内を出し、名前を新しい場所へ渡す。手元では ?moved を付けると見られる
+const HOME = 'https://glenugie1981.github.io/bass-demo-no1/';
+if (/\.googleusercontent\.com$/.test(location.hostname) || location.search === '?moved') {
+  const n = String(store.get(NAME, '') || ''); $('goNew').href = HOME + (n ? '#name=' + encodeURIComponent(n) : '');
+  $('moved').hidden = false; $('stay').addEventListener('click', () => { $('moved').hidden = true; });
+}
+if (location.hash.startsWith('#name=')) {
+  try { const n = [...decodeURIComponent(location.hash.slice(6)).replace(/[\u0000-\u001f\u007f]/g, '').trim()].slice(0, 10).join(''); if (n && !store.get(NAME, '')) store.set(NAME, n); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search);
+}
 let myName = String(store.get(NAME, '') || ''), ranking = null, sending = null;
 const loadBest = () => { const v = store.get(KEY, []); return Array.isArray(v) ? v.filter(r => r && Number.isFinite(r.cm)) : []; };
 
