@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <title>ゲーリーミヤモトのバス釣りでもNo.1</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
 <style>
 :root{color-scheme:light;--ink:#0d2b2a;--paper:#fff6dc;--red:#e8401f;--sun:#ffc53d}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink)}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);touch-action:none}
+html.zoomed,html.zoomed *{touch-action:pinch-zoom!important}/* 万一拡大したら、つまんで戻せるようにする */
 body{font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:var(--ink)}
 #app{position:fixed;inset:0;margin:auto;max-width:520px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -31,7 +32,7 @@ h2,button,#call{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;fon
 #title h1 em{display:inline-block;margin-left:.12em;font:900 .62em/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:#12806f;transform:rotate(-14deg) translateY(-.18em)}
 .foot{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 24px)}
 ol{margin:0 0 16px;padding:12px 16px 12px 38px;background:var(--paper);border-radius:14px}
-button{pointer-events:auto;display:block;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:23px;box-shadow:0 5px 0 #8d1f0a;touch-action:manipulation}
+button{pointer-events:auto;display:block;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:23px;box-shadow:0 5px 0 #8d1f0a;touch-action:none}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 #8d1f0a}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 #result h2{margin:0;font-size:30px;color:var(--ink)}
@@ -181,10 +182,14 @@ const LURES = {
   minnow: { name: 'ミノー', sink: [0, 0, 0], cast: [41, 41, 41], gain: [1.2, 1.2, 1.2], body: 1.25, limb: 1.25, hang: 0, rest: 0, dive: 2.4, pull: 2.2,
     note: '巻くともぐり、止めるとその場に浮く。トントンと動かして、止める', hard: true, full: 'サスペンドミノー', tilt: 1.68, fit: { fickle: 1.7, glutton: 1.1, upper: 0.9, shy: 0.9, boss: 0.45, lord: 0.6 } },
   swisher: { name: 'スイッシャー', top: true, sink: [0.4, 0.4, 0.4], cast: [42, 42, 42], gain: [1, 1, 1], body: 1.25, limb: 1.25, hang: 0, rest: 0, swim: [0.4, 1.6], pull: 1.5,
-    note: '長押しの間、クロールで泳ぐ。少し泳がせては止める。にぎやかなので臆病なバスは逃げる', hard: true, full: 'スイッシャー', tilt: 1.52, fit: { glutton: 1.9, upper: 1.4, fickle: 1.3, boss: 0.5, shy: 0.35, lord: 0.5 } }
+    note: '長押しの間、クロールで泳ぐ。少し泳がせては止める。にぎやかなので臆病なバスは逃げる', hard: true, full: 'スイッシャー', tilt: 1.52, fit: { glutton: 1.9, upper: 1.4, fickle: 1.3, boss: 0.5, shy: 0.35, lord: 0.5 } },
+  popper: { name: 'ポッパー', top: true, sink: [0.4, 0.4, 0.4], cast: [40, 40, 40], gain: [1, 1, 1], body: 1.25, limb: 1.25, hang: 0, rest: 0, pop: [1, 3],
+    note: '大きな口で、ポコッと水を鳴らす。1回鳴らしたら、波紋が消えるまで待つ', hard: true, full: 'ポッパー', tilt: 1.0, fit: { upper: 1.5, boss: 0.9, glutton: 1.1, fickle: 0.9, shy: 0.45, lord: 0.8 } },
+  vib: { name: 'バイブ', sink: [1.15, 1.15, 1.15], cast: [49, 49, 49], gain: [1, 1, 1], body: 1.25, limb: 1.25, hang: 0, rest: 0, vib: true, pull: 2.4,
+    note: '膨らんだお腹でブルブルふるえる。沈めてから、止めずに巻き続ける', hard: true, full: 'バイブレーション', tilt: 1.62, fit: { glutton: 1.4, boss: 1.35, fickle: 1.1, upper: 0.5, shy: 0.4, lord: 0.9 } }
 };
 const FLOAT = 0.07;   // ペンシルが浮いているときの頭の深さ
-const PRESETS = [['漂わせ', 'none', 0], ['底さぐり', 'head', 1], ['ひらひら', 'belly', 0], ['立たせ', 'foot', 1], ['ラバージグ', 'jig', 1], ['ペンシル', 'pencil', 0], ['ミノー', 'minnow', 0], ['スイッシャー', 'swisher', 0]];
+const PRESETS = [['漂わせ', 'none', 0], ['底さぐり', 'head', 1], ['ひらひら', 'belly', 0], ['立たせ', 'foot', 1], ['ラバージグ', 'jig', 1], ['ペンシル', 'pencil', 0], ['ミノー', 'minnow', 0], ['スイッシャー', 'swisher', 0], ['ポッパー', 'popper', 0], ['バイブ', 'vib', 0]];
 const lure = { kind: 'head', w: 1 };
 const rig = () => LURES[lure.kind];
 const lureName = () => rig().hard ? rig().full : lure.kind === 'none' ? 'ワーム オモリなし' : lure.kind === 'jig' ? `ラバージグ ${WEIGHT[lure.w]}` : `ワーム ${rig().name}・${WEIGHT[lure.w]}`;
@@ -284,7 +289,7 @@ function setPhase(p) {
   $('gauge').hidden = !['charge', 'fight'].includes(p);
   $('lureBtn').hidden = $('cond').hidden = p !== 'ready';
   $('glabel').textContent = p === 'fight' ? '糸の張り' : '投げる力';
-  hint({ ready: '画面を長押しして力をためる', charge: '離すと投げる', swing: '', fly: '', lure: rig().dive ? `トントンと2回${mouse ? 'クリック' : 'タップ'}して、止める。長押しでもぐる` : rig().swim ? '長押しで泳がせて、離して止める' : rig().top ? `一定のリズムで${mouse ? 'クリック' : 'タップ'}。首を振らせて誘う` : `間をあけて${mouse ? 'クリック' : 'タップ'}で誘う。長押しで巻く`,
+  hint({ ready: '画面を長押しして力をためる', charge: '離すと投げる', swing: '', fly: '', lure: rig().pop ? `${mouse ? 'クリック' : 'タップ'}で1回鳴らし、しばらく待つ` : rig().vib ? '沈めてから、長押しで巻き続ける' : rig().dive ? `トントンと2回${mouse ? 'クリック' : 'タップ'}して、止める。長押しでもぐる` : rig().swim ? '長押しで泳がせて、離して止める' : rig().top ? `一定のリズムで${mouse ? 'クリック' : 'タップ'}。首を振らせて誘う` : `間をあけて${mouse ? 'クリック' : 'タップ'}で誘う。長押しで巻く`,
     nibble: 'まだ合わせない…', bite: rig().top ? `慌てない！ 輪が重なってから${mouse ? 'クリック' : '上へスワイプ'}` : mouse ? '輪が重なったらクリック！' : '輪が重なったら、指を上へスワイプ！', fight: `${mouse ? 'クリック' : 'タップ'}連打で巻く！` }[p] || '');
 }
 // 操作の説明は、使っている道具（マウスか指か）に合わせる
@@ -309,7 +314,7 @@ function reset() {
   $('lureBtn').classList.toggle('nudge', turned);
   worm.rig = { ...rig(), kind: lure.kind, w: lure.w, v: rig().sink[lure.w] };
   s.fish = []; s.target = null; s.hold = false; s.power = 0; s.callT = 0; $('call').hidden = true;
-  Object.assign(s, { freeze: 0, shake: 0, bend: 0, burst: null, cut: null, grade: null, rush: 0, lastGap: 0, jerks: 0, stroke: 0 }); worm.pen = null;
+  Object.assign(s, { freeze: 0, shake: 0, bend: 0, burst: null, cut: null, gush: null, grade: null, rush: 0, lastGap: 0, jerks: 0, stroke: 0, reeled: 0, paused: 0 }); worm.pen = null;
   Object.assign(rod, POSE.rest, { w: 0 });
   const tip = tipAt();
   Object.assign(s.lure, { x: tip.x, y: tip.y + LINE, vx: 0, vy: 0, twitch: 0 });
@@ -387,7 +392,18 @@ cv.addEventListener('pointercancel', e => release(e, true));
 cv.addEventListener('lostpointercapture', e => release(e, true));
 addEventListener('blur', () => { if (p0) release({ pointerId: p0.id }, true); });
 app.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('gesturestart', e => e.preventDefault());
+// 連打がダブルタップやつまむ操作と見なされて、画面が拡大するのを防ぐ。画面の左右の余白でも効くよう、ページ全体で受ける
+const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.02, free = e => !!(e.target.closest && e.target.closest('button,input,a,#rankList'));
+const noZoom = e => { if (e.cancelable && !zoomed()) e.preventDefault(); };
+for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, noZoom, { passive: false });
+for (const t of ['touchstart', 'touchmove']) document.addEventListener(t, e => { if (e.touches.length > 1) noZoom(e); }, { passive: false });
+document.addEventListener('touchend', e => { if (!free(e)) noZoom(e); }, { passive: false });
+// それでも拡大したら、倍率の指定を書き直して元へ戻す。戻るまでは、つまんで縮められるようにしておく
+if (vv) vv.addEventListener('resize', () => {
+  const z = zoomed(), meta = document.querySelector('meta[name=viewport]'); document.documentElement.classList.toggle('zoomed', z);
+  if (!z || document.activeElement.tagName === 'INPUT') return;
+  const keep = meta.content; meta.content = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1.01'; setTimeout(() => { meta.content = keep; scrollTo(0, 0); }, 60);
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) { s.hold = false; p0 = null; if (s.phase === 'charge') setPhase('ready'); } });
 // 連打の勢いで結果画面のボタンを押してしまわないよう、出た直後は反応させない
 for (const id of ['start', 'again', 'retry']) $(id).addEventListener('click', e => { if (s.phase !== 'title' && s.t < 0.9) return; e.currentTarget.blur(); reset(); if (!store.get(LURE, null)) openLure(); });   // はじめての人には、先にルアーを選んでもらう
@@ -407,6 +423,8 @@ function twitch() {
   const before = s.lastGap;
   if (rig().dive) return jerk(gap);
   if (rig().swim) return paddle();
+  if (rig().pop) return pop(gap);
+  if (rig().vib) return lift(gap);
   if (rig().top) return walk(gap);
   s.lastGap = gap;
   l.vy = -(rig().hop || 1.5); l.vx = -0.9; l.twitch = 1; sound('twitch');
@@ -448,6 +466,27 @@ function jerk(gap) {
 function paddle() {
   const f = nearest(); s.lure.vx = -0.9; worm.spin = Math.max(worm.spin, 9); stroke(0.3);
   if (f && Math.abs(f.x - s.lure.x) <= 9) { feed(f, 0.05, 0, 0); hint('長押しで、もう少し泳がせよう'); }
+}
+// ポッパー：ポコッと鳴らして、波紋が消えるまで待つ。鳴らし続けると嫌がられる
+function pop(gap) {
+  const l = s.lure, f = nearest(), before = s.lastGap, [lo, hi] = rig().pop; s.lastGap = gap;
+  l.vx = -1.2; worm.kick(); s.gush = { x: l.x, t: 0 }; sound('gulp');
+  if (!f || Math.abs(f.x - l.x) > 9) return;
+  if (gap < 0.6) { if (jumpy(f)) return fear(f); f.interest = Math.max(0, f.interest - 0.12); hint('鳴らしすぎ。波紋が消えるまで待とう'); return; }
+  const say = feed(f, rnd(0.3, 0.42) * (1 - 0.35 * strength(f)) * rig().gain[0] * (gap < lo ? 0.4 : gap > hi ? 0.7 : 1), gap, before);
+  hint(say || (f.interest > 0.7 ? '下に来ている！ 鳴らさず待つ' : gap < lo ? 'もう少し待ってから鳴らそう' : 'いい音！ 波紋が消えるまで待つ'));
+}
+// バイブレーション：巻き続けている間、少しずつ効く。巻いたまま食ってくる
+function lift(gap) { s.lure.vy = -1.5; s.lure.vx = -0.8; worm.kick(); sound('rattle'); hint('長押しで巻き続けよう'); }
+function tremble(dt, reeling) {
+  const l = s.lure; if (!reeling) { s.reeled = 0; s.paused += dt; return; }
+  const from = s.reeled; s.reeled += dt; if (Math.floor(s.reeled / 0.13) !== Math.floor(from / 0.13)) sound('rattle');
+  if (Math.floor(s.reeled / 0.45) === Math.floor(from / 0.45)) return;
+  const f = nearest(), fresh = from < 0.45 && s.paused > 0.3; s.paused = 0;   // fresh は、止めてから巻き直した最初のひと巻き
+  if (!f || Math.abs(f.x - l.x) > 9) { hint('そのまま巻いて、バスを探す'); return; }
+  if (onFloor() || l.y < 0.8) { hint(l.y < 0.8 ? '浅すぎる。止めて沈めよう' : '底を引きずっている。早めに巻こう'); return; }
+  const say = feed(f, rnd(0.15, 0.23) * (1 - 0.35 * strength(f)) * rig().gain[0] * clamp(1.25 - 0.25 * Math.abs(f.y - l.y), 0.3, 1), fresh ? 1 : 0.1, 0.1);
+  hint(say ? say.replace('誘う間を変えてみよう', '一度止めて、また巻こう').replace('動きを止めて待つ', 'そのまま巻く') : f.interest > 0.6 ? '追ってきた！ 止めずに巻く' : 'バスが気にしている。巻き続けて！');
 }
 function stroke(k) { const l = s.lure; s.splash = { x: l.x, t: 0, k }; s.ripple = { x: l.x, t: 0 }; sound('crawl'); }
 function swimEnd(d) {
@@ -615,8 +654,8 @@ function showLure() {
   const add = (to, text, f, data = {}) => { const b = document.createElement('button'); b.className = 'sub'; b.textContent = text; Object.assign(b.dataset, data); b.addEventListener('click', f); $(to).append(b); };
   mode = fine => { $('adjust').hidden = !fine; $('presets').hidden = fine; };
   for (const [t, k, w] of PRESETS) add('presets', t, () => pick(k, w));
-  add('presets', '調整…', () => mode(true));
-  add('segKind', 'ワーム', () => pick(wormPos, lure.w), { k: 'kind', v: 'worm' }); add('segKind', 'ラバージグ', () => pick('jig', lure.w), { k: 'kind', v: 'jig' }); for (const k in LURES) if (LURES[k].hard) add('segKind', LURES[k].name, () => pick(k, lure.w), { k: 'kind', v: k });
+  add('presets', '調整…', () => { if (rig().hard) pick(wormPos, lure.w); mode(true); });   // オモリと重さを選べるのは、ワームとラバージグだけ
+  add('segKind', 'ワーム', () => pick(wormPos, lure.w), { k: 'kind', v: 'worm' }); add('segKind', 'ラバージグ', () => pick('jig', lure.w), { k: 'kind', v: 'jig' });
   for (const k of ['none', 'head', 'belly', 'foot']) add('segPos', k === 'none' ? 'なし' : LURES[k].name, () => pick(k, lure.w), { k: 'pos', v: k });
   WEIGHT.forEach((t, i) => add('segW', t, () => pick(lure.kind, i), { k: 'w', v: i }));
   add('segKind', '戻る', () => mode(false));
@@ -631,17 +670,20 @@ function drawTank(dt) {
   const q = rig(), L = 1.6, m = h / 4.2, floor = 3.75, rest = floor - Math.max(0.12, q.rest * L);
   if (!tank) { tank = { y: 0.25, vy: 0.2, x: 0, vx: 0, down: 0, hops: 0 }; demo.place(0, 0.25, L); demo.pen = null; demo.spin = 0; demo.rig = { ...q, kind: lure.kind, w: lure.w, v: q.sink[lure.w] }; for (const k of demo.chains) for (const z of k.seg) z.a = lure.kind === 'foot' || lure.kind === 'belly' ? 0.1 : 1.4; }
   const t = tank, surf = q.top ? 1.5 : 0;
-  if (!q.dive && !q.swim) { t.vy += (q.sink[lure.w] - t.vy) * Math.min(1, dt * 2.4); t.vx += ((t.y < rest - 0.1 ? -TUNE.drift : 0) - t.vx) * Math.min(1, dt * 3);
+  if (!q.dive && !q.swim && !q.vib) { t.vy += (q.sink[lure.w] - t.vy) * Math.min(1, dt * 2.4); t.vx += ((t.y < rest - 0.1 ? -TUNE.drift : 0) - t.vx) * Math.min(1, dt * 3);
   }
-  if (!q.dive) { t.x += t.vx * dt; t.y = Math.min(rest, t.y + t.vy * dt); }
+  if (!q.dive && !q.vib) { t.x += t.vx * dt; t.y = Math.min(rest, t.y + t.vy * dt); }
   if (q.dive) {   // もぐる → トントン、止める、をくり返す
     t.down += dt; const deep = 2.1, dig = t.y < deep - 0.1 && !t.hops; t.vy = dig ? 0.9 : t.vy - t.vy * Math.min(1, dt * 4); t.vx += ((dig ? -q.pull : 0) - t.vx) * Math.min(1, dt * 4);
     t.y += t.vy * dt; t.x += t.vx * dt; demo.float(dt, dig);
     if (!dig && t.down > (t.hops % 2 ? 0.35 : 1.5)) { t.down = 0; if (t.hops++ > 6) tank = null; t.vx = -2.3; t.vy = 0.35; demo.kick(); }
+  } else if (q.vib) {   // 沈めては、ふるえながら巻き上げる
+    if (t.hops ? t.y < 1.3 : t.y > 2.9) t.hops = t.hops ? 0 : 1; const go = !!t.hops;
+    t.vy += ((go ? -0.6 : q.sink[0]) - t.vy) * Math.min(1, dt * 4); t.vx += ((go ? -q.pull : 0) - t.vx) * Math.min(1, dt * 4); t.x += t.vx * dt; t.y += t.vy * dt; demo.float(dt, go);
   } else if (q.swim) {   // 泳いでは止まる
     t.y = surf + FLOAT; t.vy = 0; t.down = (t.down + dt) % 2.3; const go = t.down < 1.3; if (go) { demo.spin = 11; t.hops += dt; if (t.hops > 0.29) { t.hops = 0; t.rip = { x: t.x, t: 0 }; } } t.vx += ((go ? -q.pull : 0) - t.vx) * Math.min(1, dt * 3); demo.float(dt);
     if (t.rip && (t.rip.t += dt) > 1) t.rip = null;
-  } else if (q.top) { t.y = surf + FLOAT; t.vy = 0; t.vx -= t.vx * Math.min(1, dt * 3); demo.float(dt); if ((t.down += dt) > (t.hops % 7 ? 0.5 : 1.6)) { t.down = 0; t.hops++; t.vx = -1.7; demo.kick(); t.rip = { x: t.x, t: 0 }; } if (t.rip && (t.rip.t += dt) > 1) t.rip = null; }
+  } else if (q.top) { t.y = surf + FLOAT; t.vy = 0; t.vx -= t.vx * Math.min(1, dt * 3); demo.float(dt); if ((t.down += dt) > (q.pop || t.hops % 7 === 0 ? 1.6 : 0.5)) { t.down = 0; t.hops++; t.vx = q.pop ? -1.1 : -1.7; demo.kick(); t.rip = { x: t.x, t: 0 }; } if (t.rip && (t.rip.t += dt) > 1.1) t.rip = null; }
   else if (t.y >= rest - 0.01 && (t.down += dt) > 1.6) { if (t.hops++ < 2) { t.vy = -(q.hop || 1.5); t.vx = -0.9; t.down = 0; } else { tank = null; } }
   demo.step(dt, t.x, t.y, 'water', () => floor);
   const keep = g; g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
@@ -651,7 +693,8 @@ function drawTank(dt) {
   const mx = x => w * 0.42 + (x - t.x) * m, my = y => y * m;   // カメラはワームを追い、底の小石で動きを見せる
   g.fillStyle = '#5c6d62'; for (let i = Math.floor(t.x) - 6; i < t.x + 7; i++) { const z = Math.abs(Math.sin(i * 91.7)); g.beginPath(); g.ellipse(mx(i + z * 0.6), floor * m + 3, 4 + z * 9, 3 + z * 4, 0, Math.PI, 0); g.fill(); }
   g.strokeStyle = 'rgba(255,250,230,.85)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, -10); g.quadraticCurveTo(mx(t.x) * 0.5, my(t.y) * 0.7, mx(t.x), my(t.y)); g.stroke();
-  if (t.rip) { const z = t.rip.t; g.strokeStyle = `rgba(255,250,225,${0.8 * (1 - z)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(mx(t.rip.x), my(surf) + 2, 10 + 60 * z, 2 + 7 * z, 0, 0, 7); g.stroke(); }
+  if (t.rip && q.pop) drawGush(mx(t.rip.x), surf * m, t.rip.t, 0.6);
+  else if (t.rip) { const z = Math.min(1, t.rip.t); g.strokeStyle = `rgba(255,250,225,${0.8 * (1 - z)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(mx(t.rip.x), my(surf) + 2, 10 + 60 * z, 2 + 7 * z, 0, 0, 7); g.stroke(); }
   demo.draw(mx, my, m, true); g = keep;
 }
 
@@ -679,6 +722,8 @@ function hiss(f0, f1, len, vol, q = 1, at = 0) {
 const SOUNDS = {
   tick: () => tone(1500, 900, 0.04, 0.12, 'square'),
   crawl: () => { hiss(900, 2600, 0.16, 0.2, 0.9); tone(150, 95, 0.1, 0.16, 'sine'); },
+  gulp: () => { tone(260, 70, 0.16, 0.5, 'sine'); tone(620, 180, 0.07, 0.25, 'sine', 0.05); hiss(1200, 500, 0.2, 0.25, 1); },
+  rattle: () => { tone(3400 + Math.random() * 900, 2600, 0.025, 0.05, 'square'); tone(2300, 1900, 0.02, 0.04, 'square', 0.045); },
   pop: () => { tone(480, 170, 0.08, 0.28, 'sine'); hiss(1500, 700, 0.1, 0.14, 1.5); },
   cast: () => hiss(500, 2600, 0.38, 0.35, 1.2),
   splash: () => { hiss(2400, 350, 0.55, 0.5, 0.7); tone(240, 90, 0.2, 0.3, 'sine'); },
@@ -727,7 +772,11 @@ function step(dt) {
       worm.spin = 11; if ((s.stroke += dt) > 0.29) { s.stroke = 0; stroke(0.32); }
       hint(s.t < rig().swim[0] || s.clock - p0.at < rig().swim[0] ? '泳がせて…' : s.clock - p0.at < rig().swim[1] ? `${mouse ? 'ボタン' : '指'}を離して止める！` : '泳がせすぎ！ 離して止める');
     }
-    if (rig().dive) {   // 巻くともぐり、止めるとその深さにとどまる
+    if (rig().vib) {   // 止めると沈み、巻くとその深さを保ってふるえる
+      l.vy += ((reeling ? -0.1 : s.phase === 'lure' ? rig().sink[0] : 0.1) - l.vy) * Math.min(1, dt * (reeling ? 7 : 3)); l.vx += ((reeling ? -rig().pull : 0) - l.vx) * Math.min(1, dt * 5);
+      l.x += l.vx * dt; l.y = clamp(l.y + l.vy * dt, 0.2, restY(l.x)); worm.float(dt, reeling); if (s.phase === 'lure') tremble(dt, reeling);
+    }
+    else if (rig().dive) {   // 巻くともぐり、止めるとその深さにとどまる
       const to = Math.min(rig().dive, bottom(l.x) - 0.5), vy = l.y < 0.35 ? 0.35 : reeling ? clamp((to - l.y) * 1.5, 0, 0.9) : 0;
       l.vy += (vy - l.vy) * Math.min(1, dt * 4); l.vx += ((reeling ? -rig().pull : 0) - l.vx) * Math.min(1, dt * 4);
       l.x += l.vx * dt; l.y = Math.min(Math.max(to, l.y - dt), l.y + l.vy * dt); worm.float(dt, reeling);
@@ -739,11 +788,12 @@ function step(dt) {
     l.x += l.vx * dt; l.y += l.vy * dt;
     l.y = clamp(l.y, 0.2, Math.max(0.2, restY(l.x)));
     }
-    if (s.phase === 'lure' && l.x < 3) return rig().hard ? lose('ルアーを回収した', rig().dive ? 'トントンと動かして止めると、バスが寄ってきます' : rig().swim ? '少し泳がせては止めると、バスが浮いてきます' : '一定のリズムで動かすと、バスが浮いてきます') : lose('ワームを回収した', '間をあけてタップすると、バスが寄ってきます');
+    if (s.phase === 'lure' && l.x < 3) return rig().hard ? lose('ルアーを回収した', rig().vib ? '沈めてから長く巻き続けると、バスが追ってきます' : rig().pop ? '1回鳴らして長く待つと、バスが浮いてきます' : rig().dive ? 'トントンと動かして止めると、バスが寄ってきます' : rig().swim ? '少し泳がせては止めると、バスが浮いてきます' : '一定のリズムで動かすと、バスが浮いてきます') : lose('ワームを回収した', '間をあけてタップすると、バスが寄ってきます');
     if (!s.fish.some(f => !(f.flee > 0) && Math.abs(f.x - l.x) <= 8)) spawn(Math.max(2, l.x - rnd(3, 5)));
   }
   s.rush = Math.max(0, (s.rush || 0) - dt * 2.2);
   if (s.ripple && (s.ripple.t += dt) > 1) s.ripple = null;
+  if (s.gush && (s.gush.t += dt) > 1.1) s.gush = null;
   for (const f of s.fish) {
     if (held() && f === s.target) continue;
     if (f.flee > 0) { f.flee -= dt; f.dir = f.away; f.x += f.away * 7 * dt; if (f.flee <= 0) f.gone = true; continue; }   // 驚いて逃げる
@@ -762,13 +812,13 @@ function step(dt) {
   if (s.phase === 'title') hero.step(dt, Math.sin(s.clock * 1.7) * (calm ? 0 : 0.07), 0, 'hang');
   if (s.phase === 'lure') {
     const f = nearest();
-    if (f && f.interest >= 0.85 && s.clock - lastTap > 0.7 && !s.hold) {
-      s.target = f; s.nibbles = Math.floor(rnd(0, 3)); s.wait = 0.5; setPhase('nibble');
+    if (f && f.interest >= 0.85 && s.clock - lastTap > 0.7 && (rig().vib || !s.hold)) {
+      s.target = f; s.nibbles = rig().vib ? 0 : Math.floor(rnd(0, 3)); s.wait = rig().vib ? 0.2 : 0.5; setPhase('nibble');
     }
   } else if (s.phase === 'nibble' && s.t > s.wait) {
     if (s.nibbles-- > 0) { l.twitch = 0.6; if (rig().top) { s.rush = 1; s.ripple = { x: l.x, t: 0 }; call('もわっ…', false, 0.5); } else call('つん…', false, 0.45); sound('nibble'); buzz(15); s.wait = s.t + rnd(0.6, 1.1); }
     else if (rig().top) { s.window = TUNE.biteTop; setPhase('bite'); call('バシャッ！', true, 0.4); s.splash = { x: l.x, t: 0, k: 1.3 }; s.ripple = { x: l.x, t: 0 }; sound('splash'); buzz([40, 30, 40]); }
-    else { s.window = TUNE.biteSmall + (TUNE.biteBig - TUNE.biteSmall) * strength(s.target); setPhase('bite'); call('食った！', true, 0.32);   // 輪が重なる前に消す
+    else { s.window = TUNE.biteSmall + (TUNE.biteBig - TUNE.biteSmall) * strength(s.target); setPhase('bite'); call(rig().vib ? 'ゴツン！' : '食った！', true, 0.32);   // 輪が重なる前に消す
       sound('bite'); buzz([40, 30, 40]); }
   } else if (s.phase === 'bite' && s.t > s.window) {
     s.target.interest = 0.4; s.target = null; call('はなした…', false, 0.8); setPhase('lure'); lastTap = s.clock;
@@ -909,12 +959,40 @@ function ribbon(name, box, pts, y0, y1, k, flip, jig, t) {
 }
 // やわらかい体。頭が少しだけ重い。頭を斜め下にして、体を後ろへなびかせながらゆっくり沈む。
 // 頭の金具を固定し、各節が「重さ＋水の抵抗」の向きへ、隣の節につながれたまま遅れてついていく
+// ポッパーの口。頭を大きくし、口の高さで上下に切って間を広げ、胴体と同じくらい大きな口を描く（g は c に描く状態）
+// GAPE 口のぶん体が後ろへずれる長さ、HEAD 頭の倍率
+const GAPE = 230, HEAD = 1.7;
+function gape(c) {
+  const o = document.createElement('canvas'), w = c.width, m = w / 2, lip = 128, neck = 184; o.width = w; o.height = c.height; o.getContext('2d').drawImage(c, 0, 0);
+  const slice = (y0, h, to, th, k) => g.drawImage(o, 0, 12 + y0, w, h, m - m * k, 12 + to, w * k, th);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, c.height);
+  slice(neck, c.height - 12 - neck - GAPE, neck + GAPE, c.height - 12 - neck - GAPE, 1);   // 体
+  const top = lip * HEAD; slice(lip, neck - lip, top + GAPE, (neck - lip) * HEAD, HEAD);   // あご
+  for (let y = 0; y < GAPE; y += 2) slice(lip - 4, 2, top + y, 3, HEAD + 0.7 * Math.sin(Math.PI * y / GAPE));   // 広がったほお
+  slice(-12, lip + 12, -12 * HEAD, (lip + 12) * HEAD, HEAD); g.restore();
+  g.save(); g.globalCompositeOperation = 'source-over'; g.translate(-4, top + GAPE / 2); g.scale(2.95, 3.25);
+  const hole = new Path2D(); hole.ellipse(0, 0, 31, 38, 0, 0, 7);
+  const q = g.createRadialGradient(0, 6, 4, 0, 0, 38); q.addColorStop(0, '#120304'); q.addColorStop(0.55, '#4a0d10'); q.addColorStop(1, '#a32a26'); g.fillStyle = q; g.fill(hole);
+  g.save(); g.clip(hole); g.fillStyle = '#d9615c'; g.beginPath(); g.ellipse(0, 33, 20, 17, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,220,215,.5)'; g.beginPath(); g.ellipse(-5, 27, 7, 4, 0, 0, 7); g.fill();
+  g.fillStyle = '#f7f3e8'; g.beginPath(); g.ellipse(0, -38, 25, 14, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(120,100,90,.6)'; g.lineWidth = 1.2; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 8, -40); g.lineTo(i * 8, -25); g.stroke(); } g.restore();
+  g.strokeStyle = '#8d3a33'; g.lineWidth = 9; g.stroke(hole); g.strokeStyle = '#d98a7d'; g.lineWidth = 4.5; g.stroke(hole); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(0, 0, 33, 40, 0, 3.5, 4.5); g.stroke(); g.restore();
+}
+// 腹を膨らませる。横1行ずつ幅を広げる。水平に浮かべたとき下になる側（左）ほど大きく張り出す
+function swell(c) {
+  const o = document.createElement('canvas'), m = c.width / 2; o.width = c.width; o.height = c.height; o.getContext('2d').drawImage(c, 0, 0);
+  const bump = y => { const u = (y - 200) / 560; return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u ** 0.85) ** 1.5; };
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, c.width, c.height);
+  for (let y = 0; y < c.height; y += 2) { const b = bump(y - 12), l = 1 + 0.72 * b, r = 1 + 0.16 * b; g.drawImage(o, 0, y, m, 2, m - m * l, y, m * l, 2); g.drawImage(o, m, y, m, 2, m, y, m * r, 2); }
+  g.restore(); g.save(); g.globalCompositeOperation = 'source-atop';   // 丸く張った腹の、影とつや
+  const q = g.createRadialGradient(-62, 400, 20, -40, 430, 230); q.addColorStop(0, 'rgba(255,255,240,.62)'); q.addColorStop(0.28, 'rgba(255,240,170,.18)'); q.addColorStop(0.62, 'rgba(60,20,0,0)'); q.addColorStop(1, 'rgba(50,16,0,.5)'); g.fillStyle = q; g.fillRect(-300, 200, 600, 480);
+  g.restore();
+}
 // 硬いルアーの絵。気をつけの姿勢で固めた人物に、丸みの陰影とつや、濃いふちを付ける
-// kind は pencil 全身、minnow 全身に青銀の色、torso 腕と脚のない体、leg 脚1本、arm と armFar 手前と奥の腕（スイッシャーは関節で動く）
+// kind は pencil 全身、minnow 全身に青銀の色、popper 大きく開けた口、vib 膨らんだ腹、torso 腕と脚のない体、leg 脚1本、arm と armFar 手前と奥の腕（スイッシャーは関節で動く）
 const hardPics = {};
 function hardFigure(kind) {
   if (hardPics[kind] || !['body', 'leg', 'arm'].every(k => tex['worm_' + k])) return hardPics[kind];
-  const c = document.createElement('canvas'), keep = g, arm = kind === 'arm' || kind === 'armFar', limb = arm || kind === 'leg'; c.width = 300; c.height = 1160; g = c.getContext('2d'); g.translate(150, 12);
+  const c = document.createElement('canvas'), keep = g, arm = kind === 'arm' || kind === 'armFar', limb = arm || kind === 'leg'; c.width = 600; c.height = kind === 'popper' ? 1420 : 1250; g = c.getContext('2d'); g.translate(300, 12);
   const col = (n, box, px, y0, y1, flip) => ribbon(n, box, [0, 1, 2].map(i => ({ x: px - 577, y: y0 + (y1 - y0) * i / 2 })), y0, y1, 1, flip, 0, 0);
   const shine = (pts, w, o) => { g.lineCap = 'round'; for (const [ww, oo] of [[w * 2.2, o * 0.35], [w, o]]) { g.strokeStyle = `rgba(255,255,255,${oo})`; g.lineWidth = ww; g.beginPath(); g.moveTo(pts[0], pts[1]); g.quadraticCurveTo(...pts.slice(2)); g.stroke(); } };
   if (arm) col('worm_arm', BOX.arm, 577, 225, 650, false);
@@ -930,6 +1008,11 @@ function hardFigure(kind) {
     g.fillStyle = m; g.fillRect(-150, 196, 300, 960);
     g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; for (let y = 210; y < 1130; y += 17) for (let x = -120; x < 40; x += 20) { g.beginPath(); g.arc(x + (y % 34 ? 10 : 0), y, 10, 0.2, 2.9); g.stroke(); }
   }
+  if (kind === 'vib') {   // 金のめっきに、黒い背と赤い腹
+    const m = g.createLinearGradient(-115, 0, 115, 0); for (const [o, q] of [[0, 'rgba(226,70,30,.8)'], [0.22, 'rgba(246,150,40,.7)'], [0.5, 'rgba(250,212,84,.66)'], [0.76, 'rgba(176,122,24,.75)'], [1, 'rgba(26,22,14,.9)']]) m.addColorStop(o, q);
+    g.fillStyle = m; g.fillRect(-150, 196, 300, 960);
+  }
+  if (kind === 'popper') { g.fillStyle = 'rgba(206,22,14,.84)'; g.fillRect(-150, 205, 300, 372); }   // 赤と白の、昔ながらの配色
   const half0 = limb ? 48 : 125, sh = g.createLinearGradient(-half0, 0, half0, 0); for (const [o, q] of [[0, 'rgba(10,16,30,.5)'], [0.25, 'rgba(10,16,30,0)'], [0.7, 'rgba(10,16,30,0)'], [1, 'rgba(10,16,30,.6)']]) sh.addColorStop(o, q);
   g.fillStyle = sh; g.fillRect(-150, 190, 300, limb ? 960 : 480);
   if (kind === 'armFar') { g.fillStyle = 'rgba(16,26,40,.38)'; g.fillRect(-150, 190, 300, 480); }
@@ -939,6 +1022,8 @@ function hardFigure(kind) {
     shine([-22, 42, -36, 62, -37, 96], 7, 0.75); shine([-58, 236, -72, 330, -60, 470], 15, 0.8);
     if (kind !== 'torso') { shine([-104, 270, -110, 380, -104, 520], 9, 0.85); shine([86, 270, 90, 380, 88, 500], 7, 0.6); shine([-52, 600, -58, 760, -48, 960], 12, 0.7); shine([24, 610, 20, 760, 26, 950], 10, 0.6); shine([-52, 1000, -50, 1020, -48, 1040], 10, 0.7); }
   }
+  if (kind === 'popper') gape(c);
+  if (kind === 'vib') swell(c);
   g = keep;
   // 濃いふちで、水面でも形が読めるようにする
   const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const q = o.getContext('2d'), edge = document.createElement('canvas'); edge.width = c.width; edge.height = c.height;
@@ -1012,7 +1097,7 @@ class Body {
   }
   // 硬いルアー。水中や水面では自分の角度を持ち、それ以外は糸に引かれる向きに従う
   get stick() { return this.pen || (this.pen = { a: this.rig.tilt, w: 0, side: 1, roll: 0 }); }
-  kick() { const q = this.stick; q.w += q.side * (this.rig.dive ? 3.4 : 5); q.roll = 1; q.side *= -1; }
+  kick() { const q = this.stick; q.w += this.rig.pop ? 6.5 : q.side * (this.rig.dive || this.rig.vib ? 3.4 : 5); q.roll = 1; q.side *= -1; }
   float(dt, reeling) {   // reeling はミノーが巻かれている間。体をふるわせて泳ぐ
     const q = this.stick, to = this.rig.tilt + (reeling ? 0.22 : 0); q.w += ((to - q.a) * 55 - q.w * 6) * dt; q.a += q.w * dt; q.swim = (q.swim || 0) + ((reeling ? 1 : 0) - (q.swim || 0)) * Math.min(1, dt * 6); q.roll *= Math.exp(-dt * 3.5);
   }
@@ -1020,15 +1105,24 @@ class Body {
     const p = this.chains[0].p, x = mx(p[0].x), y = my(p[0].y), k = L / TALL, kind = this.rig.kind, q = onTop && this.pen, still = calm ? 0 : 1;
     const a = q ? q.a + still * (Math.sin(s.clock * 2.2) * 0.04 + (q.swim || 0) * Math.sin(this.t * 26) * 0.09) : Math.atan2(mx(p[8].x) - x, my(p[8].y) - y);
     const hook = hy => { g.strokeStyle = '#d7dde0'; g.lineWidth = Math.max(1.2, L * 0.014); g.lineCap = 'round'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(0, hy); g.lineTo(0, hy + L * 0.06); g.quadraticCurveTo(d * L * 0.01, hy + L * 0.105, d * L * 0.045, hy + L * 0.09); g.lineTo(d * L * 0.05, hy + L * 0.06); g.stroke(); } };
-    const put = (name, dx = 0) => { const im = hardFigure(name); if (im) g.drawImage(L > 260 ? im.big : im.small, (dx - 150) * k, -20 * k, 300 * k, 1160 * k); };
+    const put = (name, dx = 0) => { const im = hardFigure(name), z = name === 'popper' ? k * TALL / (TALL + GAPE) : k; if (im) g.drawImage(L > 260 ? im.big : im.small, (dx - 300) * z, -20 * z, 600 * z, im.big.height * z); };
     g.save(); g.translate(x, y); g.rotate(-a);
     if (kind === 'swisher') { this.drawCrawl(put, hook, L, k); g.restore(); return; }
+    if (kind === 'vib' && !this.bite) g.translate(-138 * k, -240 * k);   // 糸は背中に結ぶ
+    if (kind === 'vib') { g.fillStyle = '#c9d0d4'; g.strokeStyle = '#17202a'; g.lineWidth = Math.max(1, L * 0.008); g.beginPath(); g.arc(138 * k, 240 * k, 16 * k, 0, 7); g.fill(); g.stroke(); }
+    if (kind === 'popper') {   // 尾の針に巻いた羽根
+      g.lineWidth = Math.max(1.2, L * 0.012); g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const u = i / 4 - 1, z = still * Math.sin(this.t * 5 + i) * 0.02; g.strokeStyle = i % 2 ? '#e8401f' : '#fff6dc'; g.beginPath(); g.moveTo(0, L * 0.99); g.quadraticCurveTo(u * L * 0.05, L * 1.07, (u * 0.075 + z) * L, L * 1.14); g.stroke(); }
+    }
     if (kind === 'minnow') {   // あごの下の透明な板。これで水を受けてもぐる
       g.fillStyle = 'rgba(214,244,250,.62)'; g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = Math.max(1, L * 0.009); g.lineJoin = 'round';
       g.beginPath(); g.moveTo(-26 * k, 150 * k); g.lineTo(-150 * k, 20 * k); g.quadraticCurveTo(-172 * k, -34 * k, -112 * k, -30 * k); g.lineTo(-24 * k, 70 * k); g.closePath(); g.fill(); g.stroke();
+    }
+    if (kind === 'minnow' || kind === 'vib') {
       if (q) { const roll = still * (q.roll * Math.sin(this.t * 22) * 0.4 + (q.swim || 0) * Math.sin(this.t * 26 + 1) * 0.22); g.scale(1 - Math.abs(roll), 1); }   // ひらを打つ
     }
-    hook(L * 0.985); put(kind); hook(L * 0.47); g.restore();
+    hook(L * (kind === 'popper' ? 1 : 0.985)); put(kind);
+    if (kind === 'vib') { g.save(); g.translate(-150 * k, 0); hook(L * 0.42); g.restore(); } else hook(L * (kind === 'popper' ? 0.6 : 0.47));
+    g.restore();
   }
   // クロール。関節で留めた腕が前へ回り、脚は交互にばたつき、足先の羽根も回る
   drawCrawl(put, hook, L, k) {
@@ -1179,6 +1273,7 @@ function draw() {
   g.strokeStyle = 'rgba(230,255,245,.55)'; g.lineWidth = 1.5;
   for (let i = 0; i < 8; i++) { const q = (s.clock * (0.1 + i * 0.012) + i * 0.37) % 1, x = ((i * 0.31 * W - s.cam.x * m * 0.6) % W + W) % W, y = H * 0.8 - q * H * 0.8; if (y > sy + 6) { g.beginPath(); g.arc(x + Math.sin(q * 20) * 4, y, 2 + i % 4, 0, 7); g.stroke(); } }
   if (s.ripple && s.phase !== 'fight') { const q = s.ripple.t; g.strokeStyle = `rgba(255,250,225,${0.8 * (1 - q)})`; g.lineWidth = 2; for (const z of [1, 0.55]) { g.beginPath(); g.ellipse(X(s.ripple.x), sy + 3, (12 + 70 * q) * z, (3 + 9 * q) * z, 0, 0, 7); g.stroke(); } }
+  if (s.gush && s.phase !== 'fight') drawGush(X(s.gush.x), sy, s.gush.t, 1);
   if (s.phase === 'bite') drawRing(lx, ly);
   if (!mouse && (s.phase === 'bite' || s.phase === 'nibble')) drawSwipe(ly);
   if (s.burst) drawBurst();
@@ -1186,6 +1281,17 @@ function draw() {
     const q = s.splash.t / 0.8, k = s.splash.k || 1; g.fillStyle = `rgba(255,250,225,${1 - q})`;
     for (let i = 0; i < 13; i++) { const a = -0.3 - i * 0.21; g.beginPath(); g.arc(X(s.splash.x) + Math.cos(a) * 90 * k * q, sy + Math.sin(a) * 110 * k * q + 120 * q * q, 8 * k * (1 - q) + 1, 0, 7); g.fill(); }
   }
+}
+// ポッパーの波。口に押された水が、進む向き（左）へ縦の弧になって次々に出る。しぶきも前へ飛ぶ
+function drawGush(x, y, t, k) {
+  g.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    const q = (t - i * 0.13) / 0.7; if (q <= 0 || q >= 1) continue;
+    const e = 1 - (1 - q) ** 2, h = (16 + 40 * e) * k, cx = x - (6 + 100 * e) * k;
+    for (const [w, col] of [[7, `rgba(8,60,66,${0.35 * (1 - q)})`], [4 - 2 * q, `rgba(255,252,235,${0.95 * (1 - q)})`]]) { g.strokeStyle = col; g.lineWidth = w * k; g.beginPath(); g.ellipse(cx, y + h * 0.25, h * 0.42, h, 0, Math.PI * 0.56, Math.PI * 1.44); g.stroke(); }
+  }
+  const q = t / 0.6; if (q >= 1) return; g.fillStyle = `rgba(255,252,235,${1 - q * q})`;
+  for (let i = 0; i < 12; i++) { const a = Math.PI * (0.86 - 0.035 * i), v = (75 + (i * 37) % 60) * k; g.beginPath(); g.arc(x - 8 * k + Math.cos(a) * v * q, y - Math.sin(a) * v * 1.25 * q + 95 * k * q * q, (4.5 - (i % 3)) * k * (1 - 0.6 * q), 0, 7); g.fill(); }
 }
 // 合わせの目印。外の輪が縮んで、内の輪に重なったときが完璧
 function drawRing(x, y) {
