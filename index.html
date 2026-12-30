@@ -40,7 +40,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 #size small{font-size:.4em}
 .line{margin:0;font-weight:900}#place{margin-right:10px;padding:1px 10px;border-radius:8px;background:var(--ink);color:var(--sun);font-weight:900}
 #mood{margin:0;white-space:pre-line;line-height:1.3;font-size:14px;font-weight:900}
-#cond{width:max-content;max-width:100%;margin:14px auto 0;padding:7px 18px;border-radius:14px;background:var(--paper);text-align:center;line-height:1.35}#cond b{display:block;font-size:19px;font-weight:900}#cond span{font-weight:900;font-size:15px}
+#cond{width:max-content;max-width:100%;margin:14px auto 0;padding:7px 18px;border-radius:14px;background:var(--paper);text-align:center;line-height:1.35}#cond b{display:block;font-size:19px;font-weight:900}#cond span{display:block;font-weight:900;font-size:15px}
 #lureCond{margin:-6px 0 0;font-size:15px;font-weight:900;line-height:1.3}
 #card{margin:0 0 14px;padding:10px 16px;background:var(--paper);border-radius:14px;pointer-events:auto}
 #bestHead,#rankNote{margin:0;font-size:15px}
@@ -54,11 +54,12 @@ li.now{color:var(--red)}
 .nameForm input{pointer-events:auto;flex:1;min-width:0;height:46px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:900 16px "Zen Kaku Gothic New",sans-serif;user-select:text;-webkit-user-select:text;touch-action:manipulation}
 .nameForm button{width:auto;min-height:46px;padding:0 16px;font-size:16px;white-space:nowrap}
 #rank{display:flex;flex-direction:column;gap:10px;background:linear-gradient(#ffcf5c,#ff9a4b);pointer-events:auto}
-#rank h2{margin:0;font-size:32px;color:var(--ink)}
+#rank h2{margin:0;font-size:25px;color:var(--ink)}
 #rankList{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;padding:8px 16px;background:var(--paper);border-radius:14px}
 #rankList li{padding:7px 0;border-bottom:1px solid #e3d3a6;font-size:18px}#rankList li:last-child{border:0}
 #closeRank{flex:none}
 #tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:9px 7px}#tabs button{min-height:40px;padding:0;font-size:16px}#tabs [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
+#rankList li{flex-wrap:wrap}li .st{flex:1 0 100%;margin-top:-11px;padding-left:59px;white-space:pre-line;word-break:keep-all;font-size:12px;font-weight:500;line-height:1.35;color:var(--ink);opacity:.75}
 li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--ink);opacity:.75}
 #readyBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);display:flex;gap:10px;width:max-content;max-width:94%}
 #lureBtn{width:auto;flex:1 1 auto;min-width:210px;min-height:62px;padding:5px 14px 7px;white-space:nowrap;background:var(--sun);box-shadow:0 5px 0 #a8720c;font-size:22px;line-height:1.25}
@@ -86,6 +87,12 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
 #stages i.mid{background:#a85c00}#stages i.high{background:#b3271a}
 #stages span{display:block;text-wrap:balance}#stages .my{color:#b3271a}
 #stages button:disabled{opacity:.55;box-shadow:none}
+.head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}.layer .head h2{font-size:23px;white-space:nowrap}.modes{display:flex;gap:5px}.modes button{width:auto;min-height:38px;padding:0 9px;font-size:14px;white-space:nowrap}.modes [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
+#clock{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums;line-height:1}#clock i{display:block;width:max-content;margin:0 auto 3px;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;font:900 11px/1.4 "Zen Kaku Gothic New",sans-serif}#hud #clock b{font-size:20px}.dark #hud{color:var(--paper);text-shadow:0 0 6px var(--ink)}
+#modes2 button{flex:1;min-height:56px;padding:0;background:#12594f;box-shadow:0 5px 0 #08332d;font-size:18px;line-height:1.25}#modes2 #startLive{background:#22305e;box-shadow:0 5px 0 #0f1734}#modes2 small,#start small{display:block;font-size:12px;line-height:1.2}#start{line-height:1.2}
+#wxNote{flex:none;margin:-4px 0 0;font-size:12px;line-height:1.4;font-weight:900}#wxNote a{color:inherit;pointer-events:auto}
+#wxNote:not([hidden])+#stages button{flex-basis:68px}
+#stages .wx{color:#12594f;font-weight:900}
 #moved{display:grid;align-content:center;text-align:center;background:linear-gradient(#ffcf5c,#ff9a4b);pointer-events:auto}
 #moved h2{margin:0;font-size:34px}#moved p{margin:14px 0 22px;font-weight:900}#moved .tip{margin:18px 0 30px;font-size:14px}
 #goNew{display:grid;place-items:center;min-height:66px;border-radius:16px;background:var(--red);color:#fff;font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 #8d1f0a}
@@ -98,7 +105,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
 <main id="app">
   <canvas id="c" aria-label="ゲーム画面"></canvas>
   <div class="layer" id="play" hidden>
-    <div id="hud"><span>距離 <b id="dist">0.0</b> m</span><span><span id="depthLabel">水深</span> <b id="depth">0.0</b> m</span></div>
+    <div id="hud"><span>距離 <b id="dist">0.0</b> m</span><span id="clock" hidden><i>LIVE</i><b></b></span><span><span id="depthLabel">水深</span> <b id="depth">0.0</b> m</span></div>
     <div id="cond" hidden></div>
     <div id="call" class="big" hidden></div>
     <div id="gauge" hidden><p id="glabel"></p><div id="track"><div id="fill"></div></div></div>
@@ -109,7 +116,8 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <h1><span>ゲーリーミヤモトの</span>バス釣り<em>でも</em><br>No.1</h1>
     <div class="foot">
       <ol id="how"></ol>
-      <button id="start">釣りを始める</button>
+      <button id="start">釣りを始める<small>ノーマルモード</small></button>
+      <div class="pair" id="modes2"><button id="startPro">プロフェッショナル<small>現地のいまの天気と水温で</small></button><button id="startLive">ライブ<small>時刻も空も、現地のいま</small></button></div>
       <div class="pair"><button class="sub" id="toRank">ランキング</button><button class="sub" id="mute"></button></div>
     </div>
   </section>
@@ -124,7 +132,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <div class="foot"><div class="pair"><button id="retry" class="two">同じ場所で<br>もう一度</button><button class="sub two" id="relure">ルアーを<br>変える</button><button class="sub two" id="move2">場所を<br>変える</button></div></div>
   </section>
   <section class="layer" id="rank" hidden>
-    <h2>ランキング</h2><div id="tabs"></div><p id="rankNote"></p><ol id="rankList"></ol>
+    <div class="head"><h2 id="rankHead">ランキング</h2><div class="modes" id="rankMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><div id="tabs"></div><p id="rankNote"></p><ol id="rankList"></ol>
     <form class="nameForm" id="renameForm"><input id="rename" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="名前（10文字まで）" aria-label="ランキングに載せる名前"><button>名前を変える</button></form>
     <button id="closeRank">閉じる</button>
   </section>
@@ -133,7 +141,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <a id="goNew" target="_top">新しい場所で遊ぶ</a><p class="tip">開いたら、ブックマークや<br>ホーム画面に追加し直してください</p><button class="sub" id="stay">今回はここで遊ぶ</button></div>
   </section>
   <section class="layer" id="stage" hidden>
-    <h2>釣り場を選ぶ</h2><div id="stages"></div>
+    <div class="head"><h2>釣り場</h2><div class="modes" id="stageMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><p id="wxNote" hidden><span></span><br>天気：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）</p><div id="stages"></div>
   </section>
   <section class="layer" id="lure" hidden>
     <h2>ルアーを選ぶ</h2><p id="lureCond"></p>
@@ -163,7 +171,8 @@ const TUNE = {
   castMin: 9, castMax: 42, drift: 0.28,   // 沈む速さと飛距離の上限はルアーごと（LURES）
   goodTap: 0.55, spamTap: 0.3,       // タップの間隔：これ以上で好反応、これ未満は警戒
   biteSmall: 1.1, biteBig: 0.75,     // 合わせの猶予
-  biteTop: 1.35, topEarly: 0.32,     // 水面の釣り：合わせの猶予と、「完璧」よりこれ以上早いと抜ける秒数
+  biteTop: 1.35, topEarly: 0.32,     // 水面の釣り：合わせの猶予と、「完璧」よりこれ以上早いと抜ける秒数（topEarly は水中のルアーにも使う。バイブだけは抜けない）
+  feintLen: [0.5, 0.8], feintVib: 0.35,   // フェイント：輪が重なるまでの時間の、どこで離すか（割合）。バイブで起きる割合
   walk: [0.3, 0.85],                 // 水面の釣り：首振りに向くタップの間隔
   sweetAt: 0.55, sweet: 0.13,        // 完璧な合わせ：猶予のどのあたりか（割合）と、前後に許す秒数
   lateAt: 0.8,                       // 猶予のこの割合を過ぎると「浅い」
@@ -267,38 +276,40 @@ function rigGain(gap) {
 /* ---------- バスの性格と、時間・天気 ---------- */
 // fit ルアーとの相性、deep 底からの高さ、size [最小, 幅, 偏り]、roam 泳ぎ回る広さ。名前は釣ったあとに明かす
 const heavy = () => lure.kind === 'jig' || (lure.kind !== 'none' && !rig().hard && lure.w === 2);
+// gulp 飲み込む遅さ（合わせの猶予に掛ける。大きいほど長く待つ。[下, 上] なら毎回変わる）、feint 「つん…」がフェイントになる割合。どちらも水中のルアーだけ。warp 合わせの輪の速さが途中で変わる（WARPS。バイブは短すぎるので除く）
 const MOODS = {
-  glutton: { name: '食いしん坊', note: '何にでもすぐ食いつく', deep: 1.5, roam: 2.4, size: [19, 28, 2], fit: () => 1.25, back: '#3c5a24', mid: '#7d9a3a' },
-  shy: { name: '臆病', note: '静かで軽いルアーが好き', deep: 1.2, roam: 0.8, size: [24, 36, 0], fit: () => lure.kind === 'none' ? 1.7 : rig().top ? 0.6 : lure.kind === 'jig' ? 0.3 : [1.3, 0.75, 0.35][lure.w], back: '#56703f', mid: '#93a866' },
-  boss: { name: '縄張り屋', note: '底から動かず、引きが強い', deep: 0.6, roam: 0.2, size: [29, 34, 0], fit: () => rig().top ? 0.15 : lure.kind === 'jig' ? 1.7 : rig().zone === 'floor' ? 1.25 : onFloor() ? 0.6 : 0.3, back: '#1f3318', mid: '#46622a' },
-  upper: { name: '上を見ている', note: '水面のルアーによく出る', deep: 3, roam: 1.2, size: [23, 38, 0], fit: () => rig().top ? 1.9 : rig().zone === 'floor' ? 0.3 : 0.8, back: '#2f5a33', mid: '#6b9a4a' },
-  fickle: { name: '気まぐれ', note: '動きの変化に弱い', deep: 1.8, roam: 2, size: [23, 38, 0], fit: () => 1.1, back: '#2d4a20', mid: '#5f8233' },
-  lord: { name: '主', note: 'めったに会えない大物', deep: 0.9, roam: 0.6, size: [57, 16, 1.6], fit: () => 0.6, back: '#141d14', mid: '#33452a', dark: 0.45 }
+  glutton: { name: '食いしん坊', note: '何にでもすぐ食いつく', gulp: 0.9, feint: 0.15, deep: 1.5, roam: 2.4, size: [19, 28, 2], fit: () => 1.25, back: '#3c5a24', mid: '#7d9a3a' },
+  shy: { name: '臆病', note: '静かで軽いルアーが好き', gulp: 1.5, feint: 0.45, deep: 1.2, roam: 0.8, size: [24, 36, 0], fit: () => lure.kind === 'none' ? 1.7 : rig().top ? 0.6 : lure.kind === 'jig' ? 0.3 : [1.3, 0.75, 0.35][lure.w], back: '#56703f', mid: '#93a866' },
+  boss: { name: '縄張り屋', note: '底から動かず、引きが強い', gulp: 1.25, feint: 0.3, deep: 0.6, roam: 0.2, size: [29, 34, 0], fit: () => rig().top ? 0.15 : lure.kind === 'jig' ? 1.7 : rig().zone === 'floor' ? 1.25 : onFloor() ? 0.6 : 0.3, back: '#1f3318', mid: '#46622a' },
+  upper: { name: '上を見ている', note: '水面のルアーによく出る', gulp: 1, feint: 0.3, deep: 3, roam: 1.2, size: [23, 38, 0], fit: () => rig().top ? 1.9 : rig().zone === 'floor' ? 0.3 : 0.8, back: '#2f5a33', mid: '#6b9a4a' },
+  fickle: { name: '気まぐれ', note: '動きの変化に弱い', gulp: [1.1, 1.6], feint: 0.6, warp: true, deep: 1.8, roam: 2, size: [23, 38, 0], fit: () => 1.1, back: '#2d4a20', mid: '#5f8233' },
+  lord: { name: '主', note: 'めったに会えない大物', gulp: 1.6, feint: 0.6, warp: true, deep: 0.9, roam: 0.6, size: [57, 16, 1.6], fit: () => 0.6, back: '#141d14', mid: '#33452a', dark: 0.45 }
 };
+const deepOf = m => m.deep * (1 - 0.5 * chill() - 0.3 * heat());   // 冷たい水や暑い水では、底のほうへ寄る
 const mixOf = k => stage.mix[k] ?? 1;
 const fitOf = f => rig().fit?.[f.mood] ?? MOODS[f.mood].fit();
 // 3投ごとに時間が進む。天気は日付で決まり、同じ日なら全員同じ
 const TIMES = [
-  { name: '朝もや', mix: { upper: 46, glutton: 16, shy: 16, fickle: 12, boss: 7, lord: 3 }, sky: ['#9fc4d6', '#f3cfc4', '#ffd9a8'], hill: ['#a78d9c', '#5c5a72'], sun: 0.1 },
-  { name: '日中', mix: { boss: 46, shy: 17, glutton: 15, fickle: 13, upper: 6, lord: 3 }, sky: ['#5fb6dd', '#a5dbe8', '#dff3e6'], hill: ['#7fae72', '#2f5d46'], sun: 0.3 },
+  { name: '朝もや', mist: true, mix: { upper: 46, glutton: 16, shy: 16, fickle: 12, boss: 7, lord: 3 }, sky: ['#9fc4d6', '#f3cfc4', '#ffd9a8'], hill: ['#a78d9c', '#5c5a72'], sun: 0.1 },
+  { name: '日中', noon: true, mix: { boss: 46, shy: 17, glutton: 15, fickle: 13, upper: 6, lord: 3 }, sky: ['#5fb6dd', '#a5dbe8', '#dff3e6'], hill: ['#7fae72', '#2f5d46'], sun: 0.3 },
   { name: '夕暮れ', mix: { fickle: 34, glutton: 30, shy: 14, upper: 12, boss: 7, lord: 3 }, sky: ['#ffcf5c', '#ffb04f', '#ff7d45'], hill: ['#c25a41', '#5b3140'], sun: 0.15 }
 ];
 const WEATHERS = [{ name: '晴れ', mix: {} }, { name: 'くもり', mix: { upper: 1.6 } }, { name: '小雨', mix: { glutton: 1.5, fickle: 1.3, shy: 0.5 } }, { name: '澄み潮', mix: { shy: 2.4 } }];
 const SIGNS = { upper: '水面がざわついている', boss: '底に、じっとした影がある', shy: '物音に敏感なようだ', glutton: '小魚を追い回している', fickle: '影が行ったり来たりしている' };
 const SPAN = 3;
 const today = () => { const d = new Date(), n = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); return Math.floor(Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1 * WEATHERS.length); };
-const timeNow = () => TIMES[Math.floor(s.casts / SPAN) % TIMES.length];
-function odds() { const m = { ...timeNow().mix }, w = WEATHERS[s.weather].mix; for (const k in w) m[k] *= w[k]; for (const k in m) m[k] *= mixOf(k); return m; }
+const timeNow = () => s.live ? liveTime() : TIMES[Math.floor(s.casts / SPAN) % TIMES.length];
+function odds() { const m = { ...timeNow().mix }, w = weatherNow().mix, c = chill(), h = heat(); for (const k in w) m[k] *= w[k]; if (s.pro) { m.boss *= 1 + 0.6 * c + 0.4 * h; m.shy *= 1 + 0.3 * c; m.glutton *= 1 - 0.5 * c; m.upper *= 1 - 0.7 * c; } for (const k in m) m[k] *= mixOf(k); return m; }
 function pickMood() { const m = odds(); let u = Math.random() * Object.values(m).reduce((a, b) => a + b); for (const k in m) if ((u -= m[k]) < 0) return k; return 'glutton'; }
 function showCond() {
   const m = odds(), top = Object.keys(SIGNS).sort((a, b) => m[b] - m[a])[0];
-  $('cond').innerHTML = ''; for (const [t, x] of [['b', `${stage.name}　${timeNow().name}・${WEATHERS[s.weather].name}`], ['span', SIGNS[top]]]) { const e = document.createElement(t); e.textContent = x; $('cond').append(e); }
-  $('lureCond').textContent = $('cond').firstChild.textContent + '：' + SIGNS[top];
+  $('cond').innerHTML = ''; for (const [t, x] of [['b', `${stage.name}　${s.live ? timeNow().clock + '　' : ''}${timeNow().name}・${weatherNow().name}`], ['span', SIGNS[top]], ...(s.pro ? [['span', wxText(wx()) + (wx().usual ? '（平年）' : '')], ['span', wxSign()]] : [])]) { const e = document.createElement(t); e.textContent = x; $('cond').append(e); }
+  $('lureCond').textContent = $('cond').firstChild.textContent + '：' + SIGNS[top] + (s.pro ? `。${wxText(wx())}。${wxSign()}` : '');
 }
 function scare(f, why) { f.flee = 1.5; f.interest = 0; f.away = f.x >= s.lure.x ? 1 : -1; if (why) call(why, false, 0.8); }
 // 誘いの効果を加える。気まぐれは、ついて来るだけで食わず、間を変えると食い気が出る。知らせたい言葉があれば返す
 function feed(f, amount, gap, before) {
-  amount *= fitOf(f) * stage.bite * (spotAt(s.lure.x, 0.9) ? 1.2 : 0.95) * (!stage.deep ? 1 : s.lure.y > stage.deep ? 1.25 : 0.8);   // 魚の付く場所で誘うほうが効く
+  amount *= wxGain(gap) * fitOf(f) * stage.bite * (spotAt(s.lure.x, 0.9) ? 1.2 : 0.95) * (!stage.deep ? 1 : s.lure.y > stage.deep ? 1.25 : 0.8);   // 魚の付く場所で誘うほうが効く
   if (f.mood === 'fickle' && !f.sold && f.interest + amount > 0.78) {
     if (before && gap < 5 && Math.abs(gap - before) > 0.35) { f.sold = true; f.interest = 1; return '食い気が出た！ 動きを止めて待つ'; }
     f.interest = 0.78;
@@ -308,7 +319,133 @@ function feed(f, amount, gap, before) {
   f.interest = Math.min(1.1, f.interest + amount);
 }
 
-const s = { casts: 0, weather: 0, phase: 'title', t: 0, clock: 0, power: 0, hold: false, cam: { x: 0, surf: 0.55 },
+/* ---------- プロフェッショナルモード：現地の天気と水温 ---------- */
+// at 天気を調べる場所 [緯度, 経度]。lag 気温に水温がつられるまでの日数、plus 気温との差（霞ヶ浦と琵琶湖は公表の実測値に合わせた。ほかは深さからの見当）
+// air, water 月ごとの平年の気温と推定水温（2021〜2026年の気温から計算）。天気を取れないときに使う
+const PLACES = {
+  kasumi: { at: [36.04, 140.39], lag: 5, plus: 2, air: [4.2, 5.2, 9.7, 15, 18.5, 22, 26.6, 27.3, 24.2, 18.3, 12.8, 7.1], water: [6.7, 7, 10.9, 16.8, 19.5, 23.1, 27.4, 29, 27.2, 21.4, 15.5, 10] },
+  ongagawa: { at: [33.85, 130.68], lag: 4, plus: 1, air: [6.5, 7, 10.8, 15.2, 18.9, 22.8, 27.7, 28.3, 25.5, 19.8, 14.1, 9.2], water: [8.6, 8.5, 11.3, 15.7, 19, 23.5, 28.3, 28.7, 27.3, 22.2, 15.8, 11.5] },
+  biwa: { at: [35.25, 136.08], lag: 9, plus: 1, air: [4.3, 4.9, 8.5, 14, 17.8, 22.2, 27, 27.9, 25, 18.7, 12.5, 7.5], water: [6, 5.8, 8.3, 13.8, 17.3, 21.8, 26.6, 28.7, 27.2, 22, 15.2, 10.3] },
+  hibara: { at: [37.69, 140.06], lag: 15, plus: 1.5, air: [-3.9, -3, 1, 7.7, 12.5, 17, 21.5, 22.1, 18.8, 11.8, 5.5, -0.4], water: [1, 1, 1, 6.6, 11.5, 16.2, 20.9, 23.4, 22.2, 16.8, 10, 4] },
+  ikehara: { at: [34.05, 135.98], lag: 18, plus: 1.5, air: [3.3, 4.5, 8.7, 14, 17.3, 21, 25.6, 25.7, 23.5, 17.7, 11.7, 6.5], water: [6.3, 5.3, 7.7, 12.8, 16.4, 20.1, 24.8, 27, 26.3, 22.6, 16.6, 11.3] }
+};
+// 天気の番号（WMO）を、画面に出す名前と性格の出やすさに直す
+function skyOf(code) {
+  const name = code >= 95 ? '雷雨' : [71, 73, 75, 77, 85, 86].includes(code) ? '雪' : [63, 65, 66, 67, 81, 82].includes(code) ? '雨' : code >= 51 ? '小雨' : code >= 45 ? '霧' : code >= 2 ? 'くもり' : '晴れ';
+  return { name, mix: /雨/.test(name) ? { glutton: 1.5, fickle: 1.3, shy: 0.5 } : name === '晴れ' || name === '雪' ? {} : { upper: 1.4 } };
+}
+// 日ごとの平均気温から水温を推定する。水温は、気温（＋差）へ毎日少しずつ近づく
+function waterOf(days, q) {
+  const d = days.filter(Number.isFinite), n = Math.min(10, d.length); let w = d.slice(0, n).reduce((a, b) => a + b, 0) / n + q.plus;
+  for (const x of d) w += (x + q.plus - w) / q.lag;
+  return Math.max(1, w);   // 凍った湖では釣れないので、1度より下げない
+}
+const LIVE = 'bass-no1-live', FRESH = 30 * 60e3, OLD = 6 * 3600e3;   // 30分ごとに取り直し、取れなければ6時間前のものまで使う
+let live = null, asking = null, askedAt = -1e9;
+async function loadLive() {
+  live = live || store.get(LIVE, null);
+  if (asking || Date.now() - askedAt < 60e3 || (live && Date.now() - live.at < FRESH && live.at <= Date.now())) return asking;
+  askedAt = Date.now();
+  return asking = (async () => {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
+    try {
+      const keys = Object.keys(PLACES), at = i => keys.map(k => PLACES[k].at[i]).join();
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${at(0)}&longitude=${at(1)}&current=temperature_2m,weather_code,wind_speed_10m&hourly=pressure_msl&past_hours=6&forecast_hours=1&daily=temperature_2m_mean&past_days=60&forecast_days=1&timezone=Asia%2FTokyo&wind_speed_unit=ms`, { signal: stop.signal, credentials: 'omit' });
+      if (!r.ok) throw new Error(r.status);
+      const list = await r.json(), data = {};
+      keys.forEach((k, i) => {
+        const c = list[i].current, p = list[i].hourly.pressure_msl.filter(Number.isFinite), v = { air: c.temperature_2m, code: c.weather_code, wind: c.wind_speed_10m, press: p.length > 1 ? p.at(-1) - p[0] : 0, water: waterOf(list[i].daily.temperature_2m_mean, PLACES[k]) };
+        if (!Object.values(v).every(Number.isFinite)) throw new Error('値が足りない'); data[k] = v;
+      });
+      live = { at: Date.now(), data }; store.set(LIVE, live);
+    } catch (e) {} finally { clearTimeout(timer); asking = null; showWx(); if (s.pro && s.phase === 'ready') showCond(); }
+  })();
+}
+// その釣り場のいまの条件。取れていなければ平年の値（usual）
+function wxAt(k) {
+  const v = live && Math.abs(Date.now() - live.at) < OLD && live.data?.[k]; if (v) return v;
+  const m = new Date().getMonth(); return { air: PLACES[k].air[m], water: PLACES[k].water[m], wind: 2, press: 0, code: [0, 3, 61, 0][s.weather], usual: true };
+}
+const wx = () => wxAt(s.stage);
+const weatherNow = () => s.pro ? skyOf(wx().code) : WEATHERS[s.weather];
+const wxText = v => `気温${v.air.toFixed(1)}℃・推定水温${v.water.toFixed(1)}℃・風${v.wind.toFixed(0)}m`;
+const feel = () => wx().water + (stage.fish === 'small' ? 3 : 0);   // スモールマウスは冷たい水に強い
+const chill = () => s.pro ? clamp((13 - feel()) / 8, 0, 1) : 0, heat = () => s.pro ? clamp((feel() - 27) / 4, 0, 1) : 0, gust = () => s.pro ? clamp((wx().wind - 3) / 6, 0, 1) : 0;
+// 水温ごとの食い気。忠実にすると冬は釣れないので、低いほうを和らげてある
+const ACTIVE = [[0, 0.48], [5, 0.54], [10, 0.74], [15, 0.98], [20, 1.15], [25, 1.1], [30, 0.88], [35, 0.75]];
+function activity(T) { const i = clamp(ACTIVE.findIndex(q => q[0] > T), 1, ACTIVE.length - 1), [a, p] = ACTIVE[i - 1], [b, q] = ACTIVE[i]; return p + (q - p) * clamp((T - a) / (b - a), 0, 1); }
+// 冷たい水での、ルアーごとの効きの増減。速いルアーは追えず、底でゆっくり誘えるものが効く
+const COLD = { none: -0.1, head: 0.2, belly: 0, foot: 0.3, jig: 0.25, pencil: -0.5, minnow: 0, swisher: -0.55, popper: -0.35, vib: -0.4 };
+const SLOW = 1.2;   // 冷たい水で、ワームとジグの誘いにあけたい間（秒）
+function wxGain(gap) {
+  if (!s.pro) return 1;
+  const c = chill(), h = heat(), w = gust(), v = wx(), k = lure.kind; let q = activity(feel()) * (1 + c * COLD[k]);
+  if (!rig().hard) q *= gap >= SLOW ? 1 + 0.2 * c : 1 - 0.55 * c;
+  q *= rig().top ? timeNow().noon ? 1 - 0.4 * h : 1 + 0.2 * h : 1;   // 暑い日は、水面に出るのは朝夕だけ
+  q *= ['vib', 'popper', 'swisher'].includes(k) ? 1 + 0.25 * w : ['none', 'pencil'].includes(k) ? 1 - 0.25 * w : 1;   // 風で波立つと、にぎやかなルアーのほうが気づかれる
+  if (s.live && liveTime().part === 3) q *= ['vib', 'popper', 'swisher', 'jig'].includes(k) ? 1.15 : ['none', 'minnow'].includes(k) ? 0.85 : 1;   // 夜は、音や大きな影で気づかせる
+  return q * (v.press < -1.5 ? 1.12 : v.press > 2 ? 0.94 : 1);   // 気圧が下がると食い気が上がる
+}
+function wxSign() {
+  const T = feel(), v = wx();
+  if (T < 9) return '水が冷たい。底で、長く間をあけて誘う';
+  if (T >= 27) return timeNow().noon ? '水が温かすぎる。日中は底のほうを狙う' : '暑さがゆるむ時間。水面にも出る';
+  if (s.live && liveTime().part === 3) return '夜。音の出るルアーや、大きな影が目立つ';
+  if (v.wind >= 6) return '波が高い。にぎやかなルアーが目立つ';
+  if (v.press < -1.5) return '気圧が下がり、食い気が上がっている';
+  return T < 14 ? '水はやや冷たい。ゆっくりめに誘う' : T >= 18 ? '適温。活発に追ってくる' : '動きやすい水温になってきた';
+}
+
+/* ---------- ライブモード：現地のいまの時刻と空 ---------- */
+// 太陽と月の高さ（度）を、場所と時刻から計算する。ずれは、太陽が0.1度ほど、月が1度ほど。lit は月の光っている割合、wax は満ちていく途中か
+function skyAt([lat, lon], ms) {
+  const R = Math.PI / 180, sin = x => Math.sin(x * R), cos = x => Math.cos(x * R), d = ms / 864e5 - 10957.5, mod = x => ((x + 180) % 360 + 360) % 360 - 180;
+  const at = (l, b) => {   // 黄道の経度と緯度から、高さと時角（負なら東の空）
+    const e = 23.439, dec = Math.asin(sin(b) * cos(e) + cos(b) * sin(e) * sin(l)) / R, ra = Math.atan2(sin(l) * cos(e) - Math.tan(b * R) * sin(e), cos(l)) / R, H = mod(280.46061837 + 360.98564737 * d + lon - ra);
+    return { alt: Math.asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(H)) / R, H };
+  };
+  const M = 357.529 + 0.98560028 * d, sunL = 280.459 + 0.98564736 * d + 1.915 * sin(M) + 0.02 * sin(2 * M), moonL = 218.316 + 13.176396 * d + 6.289 * sin(134.963 + 13.064993 * d), gap = mod(moonL - sunL);
+  return { sun: at(sunL, 0), moon: { ...at(moonL, 5.128 * sin(93.272 + 13.22935 * d)), lit: (1 - cos(gap)) / 2, wax: gap > 0 } };
+}
+// 太陽の高さごとの空。[高さ, 空の色（上・中・下）, 山の色, 暗さ]。am は明け方、pm は夕方
+const SKIES = {
+  am: [[-18, ['#060d20', '#0e1a36', '#1b2a4a'], ['#1b2740', '#0c1524'], 0.6], [-10, ['#14224a', '#2b3a66', '#54537c'], ['#2a3552', '#131d30'], 0.48], [-4, ['#42659a', '#b08fa6', '#f0a98a'], ['#5d5a7c', '#2c3049'], 0.24], [3, ['#8db2cf', '#f3cfc4', '#ffcf9a'], ['#a78d9c', '#5c5a72'], 0.04], [14, ['#7fbbdc', '#c9e2e6', '#f6ecd2'], ['#8fa58c', '#41604f'], 0], [28, TIMES[1].sky, TIMES[1].hill, 0]],
+  pm: [[-18, ['#060d20', '#0e1a36', '#1b2a4a'], ['#1b2740', '#0c1524'], 0.6], [-10, ['#151f48', '#38346a', '#6b4d78'], ['#33304f', '#17182c'], 0.48], [-4, ['#39457c', '#ae627e', '#f08a5a'], ['#6e4660', '#33263c'], 0.24], [3, TIMES[2].sky, TIMES[2].hill, 0.04], [14, ['#86bedb', '#f0ddb4', '#ffd792'], ['#a08f6a', '#4c5a48'], 0], [28, TIMES[1].sky, TIMES[1].hill, 0]]
+};
+const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const NIGHT = { boss: 26, glutton: 22, upper: 20, fickle: 16, shy: 10, lord: 6 };
+const nowTimes = {};
+function liveTime() {
+  const key = s.stage, ms = Date.now(), old = nowTimes[key]; if (old && Math.abs(ms - old.ms) < 5000 && old.src === live) return old;
+  const { sun, moon } = skyAt(PLACES[key].at, ms), up = sun.H < 0, q = SKIES[up ? 'am' : 'pm'], a = sun.alt, i = clamp(q.findIndex(z => z[0] > a), 1, q.length - 1) || 1;
+  const hi = a >= q.at(-1)[0] ? q.at(-1) : q[i], lo = a >= q.at(-1)[0] ? hi : q[i - 1], k = hi === lo ? 0 : clamp((a - lo[0]) / (hi[0] - lo[0]), 0, 1), v = wxAt(key), snowy = v.air < 2 ? 0.55 : 0;   // 冷えた日は、山が白くなる
+  const part = a > 10 ? 1 : a < -8 ? 3 : up ? 0 : 2, clock = new Date(ms + 9 * 3600e3).toISOString().slice(11, 16);   // 釣り場はすべて日本。遊ぶ人がどこにいても、現地の時刻を出す
+  return nowTimes[key] = { ms, src: live, clock, name: ['朝まずめ', clock < '12' ? '午前' : '午後', '夕まずめ', '夜'][part], part, mix: part === 3 ? NIGHT : TIMES[part].mix, noon: part === 1, mist: part === 0 && v.wind < 3,
+    sky: lo[1].map((c, j) => blend(c, hi[1][j], k)), hill: lo[2].map((c, j) => blend(blend(c, hi[2][j], k), '#e8eef4', j ? 0 : snowy)), dark: lo[3] + (hi[3] - lo[3]) * k, sun: a / 90 * 0.2 + 0.02, sunAt: sun, moon };
+}
+const gloom = () => s.live ? liveTime().dark : 0;
+// 暗さを重ね、星と月を描く
+function shade(air, wet, sy) {
+  if (!air.dark) return; const thick = /くもり|雨|霧|雪/.test(wet);
+  g.fillStyle = `rgba(4,10,28,${air.dark})`; g.fillRect(0, 0, W, H); g.fillStyle = `rgba(3,10,24,${air.dark * 0.5})`; g.fillRect(0, sy + 3, W, H);   // 水の中は、空より暗い
+  if (!thick && air.dark > 0.3) for (let i = 0; i < 60; i++) { const x = Math.abs(Math.sin(i * 12.99) * 43758.5) % 1 * W, y = Math.abs(Math.sin(i * 78.23) * 12543.3) % 1 * sy * 0.62; g.fillStyle = `rgba(255,250,230,${(air.dark - 0.3) * 3 * (0.45 + 0.4 * Math.sin(s.clock * (1 + i % 3) + i))})`; g.beginPath(); g.arc(x, y, 0.7 + (i % 4) * 0.3, 0, 7); g.fill(); }
+  const m = air.moon; if (!m || m.alt < 2 || air.dark < 0.15) return;
+  const x = skyX(m.H), y = sy * (0.84 - 0.26 * clamp(m.alt / 70, 0, 1)), R = Math.min(W, H) * 0.045, turn = m.wax ? 1 : -1, k = 1 - 2 * m.lit;   // 満ちる月は右が、欠ける月は左が光る
+  g.save(); g.globalAlpha = thick ? 0.3 : 1; g.fillStyle = `rgba(255,246,214,${0.05 + 0.1 * m.lit})`; g.beginPath(); g.arc(x, y, R * 2.1, 0, 7); g.fill();
+  g.fillStyle = '#28324c'; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
+  g.translate(x, y); g.scale(turn, 1); g.fillStyle = '#fff6d6'; g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, Math.abs(k) * R, R, 0, Math.PI / 2, -Math.PI / 2, k > 0); g.fill(); g.restore();
+}
+const skyX = H => W * (0.55 - 0.3 * Math.sin(H * Math.PI / 180));   // 東から昇り、西へ沈む。画面では右から左へ
+// 現地の音。短い音をくり返し鳴らして、雨、風、波、鳥、虫にする
+let ambient = {};
+function ambience(dt) {
+  const v = wx(), air = liveTime(), wet = skyOf(v.code).name, month = new Date(Date.now() + 9 * 3600e3).getUTCMonth() + 1;
+  const every = (k, gap, on) => { if (!on) return; if ((ambient[k] = (ambient[k] ?? gap * Math.random()) - dt) <= 0) { ambient[k] = gap * (0.8 + 0.4 * Math.random()); sound(k); } };
+  every('rain', 0.7, /雨/.test(wet)); every('thunder', 14, wet === '雷雨'); every('wind', 3.2, v.wind >= 3); every('lap', 2.8, true);
+  every('bird', 4, air.dark < 0.2 && !/雨|雪/.test(wet) && v.air > 3); every('insect', 1.6, air.dark > 0.3 && v.air > 15 && month > 5 && month < 11 && !/雨/.test(wet)); every('owl', 17, air.dark > 0.4 && v.air <= 15 && !/雨/.test(wet));
+}
+
+const s = { live: false, pro: false, casts: 0, weather: 0, phase: 'title', t: 0, clock: 0, power: 0, hold: false, cam: { x: 0, surf: 0.55 },
   lure: { x: 1.75, y: -1.95, vx: 0, vy: 0, twitch: 0 }, fish: [], target: null };
 s.weather = today();
 window.game = s; s.gear = lure; Object.defineProperty(s, 'stage', { get: () => Object.keys(STAGES).find(k => STAGES[k] === stage) });
@@ -352,7 +489,7 @@ function setPhase(p) {
   $('readyBar').hidden = $('cond').hidden = p !== 'ready';
   $('glabel').textContent = p === 'fight' ? '糸の張り' : '投げる力';
   hint({ ready: '画面を長押しして力をためる', charge: '離すと投げる', swing: '', fly: '', lure: rig().pop ? `${mouse ? 'クリック' : 'タップ'}で1回鳴らし、しばらく待つ` : rig().vib ? '沈めてから、長押しで巻き続ける' : rig().dive ? `トントンと2回${mouse ? 'クリック' : 'タップ'}して、止める。長押しでもぐる` : rig().swim ? '長押しで泳がせて、離して止める' : rig().top ? `一定のリズムで${mouse ? 'クリック' : 'タップ'}。首を振らせて誘う` : `間をあけて${mouse ? 'クリック' : 'タップ'}で誘う。長押しで巻く`,
-    nibble: 'まだ合わせない…', bite: rig().top ? `慌てない！ 輪が重なってから${mouse ? 'クリック' : '上へスワイプ'}` : mouse ? '輪が重なったらクリック！' : '輪が重なったら、指を上へスワイプ！', fight: `${mouse ? 'クリック' : 'タップ'}連打で巻く！` }[p] || '');
+    nibble: s.pro ? '' : 'まだ合わせない…', bite: rig().top ? `慌てない！ 輪が重なってから${mouse ? 'クリック' : '上へスワイプ'}` : mouse ? '輪が重なったらクリック！' : '輪が重なったら、指を上へスワイプ！', fight: `${mouse ? 'クリック' : 'タップ'}連打で巻く！` }[p] || '');
 }
 // 操作の説明は、使っている道具（マウスか指か）に合わせる
 // iPad はトラックパッドやペンでも、指と同じくスワイプで合わせる
@@ -370,13 +507,14 @@ function call(text, hot, sec) {
 function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
 function reset() {
+  if (s.pro) loadLive();
   showCond();
-  const turned = s.casts > 0 && s.casts % SPAN === 0 && s.turned !== s.casts;   // 時間帯が変わった最初の1回だけ、ルアーの見直しを勧める
+  const part = s.live ? timeNow().name : '', turned = s.live ? !!s.part && s.part !== part : s.casts > 0 && s.casts % SPAN === 0 && s.turned !== s.casts; s.part = part;   // 時間帯が変わった最初の1回だけ、ルアーの見直しを勧める
   if (turned) s.turned = s.casts;
   $('lureBtn').classList.toggle('nudge', turned);
   worm.rig = { ...rig(), kind: lure.kind, w: lure.w, v: rig().sink[lure.w] };
   s.fish = []; s.target = null; s.hold = false; s.power = 0; s.callT = 0; $('call').hidden = true;
-  Object.assign(s, { freeze: 0, shake: 0, bend: 0, burst: null, cut: null, gush: null, grade: null, rush: 0, lastGap: 0, jerks: 0, stroke: 0, reeled: 0, paused: 0, dive: 0, spot: null }); worm.pen = null;
+  Object.assign(s, { freeze: 0, shake: 0, bend: 0, burst: null, cut: null, gush: null, feint: null, warp: null, back: 0, grade: null, rush: 0, lastGap: 0, jerks: 0, stroke: 0, reeled: 0, paused: 0, dive: 0, spot: null }); worm.pen = null;
   Object.assign(rod, POSE.rest, { w: 0 });
   const tip = tipAt();
   Object.assign(s.lure, { x: tip.x, y: tip.y + LINE, vx: 0, vy: 0, twitch: 0, flow: 0 });
@@ -397,7 +535,7 @@ function spawn(x) {
   const size = Math.round((mood === 'lord' ? hi + (top - hi) * Math.pow(Math.random(), stage.rare) : lo + (hi - lo) * clamp(u, 0, 1)) * 10) / 10;
   // たいていは、近くのアシや杭などに付いている
   const near = stage.spots.filter(q => Math.abs(q[1] - x) < q[2] + 3.5).sort((a, b) => Math.abs(a[1] - x) - Math.abs(b[1] - x))[0], stay = near && Math.random() < 0.8; if (stay) x = near[1] + rnd(-1, 1) * near[2];
-  s.fish.push({ home: stay ? x : null, x, y: Math.max(1, bottom(x) - m.deep + rnd(-0.3, 0.3)), size, mood, interest: 0, dir: 1, seed: rnd(0, 9) });
+  s.fish.push({ home: stay ? x : null, x, y: Math.max(1, bottom(x) - deepOf(m) + rnd(-0.3, 0.3)), size, mood, interest: 0, dir: 1, seed: rnd(0, 9) });
 }
 const strength = f => clamp(((f.size - 18) / 47 + (f.mood === 'boss' ? 0.14 : 0)) * stage.pull, 0, 1);
 
@@ -474,7 +612,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { s.h
 // 連打の勢いで結果画面のボタンを押してしまわないよう、出た直後は反応させない
 const begin = () => { reset(); if (!store.get(LURE, null)) openLure(); };   // はじめての人には、先にルアーを選んでもらう
 for (const id of ['again', 'retry']) $(id).addEventListener('click', e => { if (s.t < 0.9) return; e.currentTarget.blur(); begin(); });
-for (const id of ['start', 'move', 'move2']) $(id).addEventListener('click', e => { if (s.phase !== 'title' && s.t < 0.9) return; e.currentTarget.blur(); openStage(); });
+// ライブは、プロの遊び方のまま、時刻と空を現地のいまにしたもの
+const modeNow = () => s.live ? 'ライブ' : s.pro ? 'プロ' : '';
+function setMode(m) { s.pro = !!m; s.live = m === 'ライブ'; s.part = ''; if (s.pro) loadLive(); }
+for (const [id, m] of [['start', ''], ['startPro', 'プロ'], ['startLive', 'ライブ']]) $(id).addEventListener('click', () => setMode(m));
+const pressMode = (id, m) => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.m === m); };
+for (const b of $('stageMode').children) b.addEventListener('click', () => { b.blur(); setMode(b.dataset.m); sound('tick'); openStage(); });
+for (const id of ['start', 'startPro', 'startLive', 'move', 'move2']) $(id).addEventListener('click', e => { if (s.phase !== 'title' && s.t < 0.9) return; e.currentTarget.blur(); openStage(); });
 $('placeBtn').addEventListener('click', e => { e.currentTarget.blur(); if (s.phase === 'ready') openStage(); });
 $('relure').addEventListener('click', e => { if (s.t < 0.9) return; e.currentTarget.blur(); reset(); openLure(); });
 
@@ -501,7 +645,7 @@ function twitch() {
   if (!f || Math.abs(f.x - l.x) > 9) return;
   if (gap < TUNE.spamTap && jumpy(f)) { scare(f, '逃げた…'); hint('騒がしいのは苦手のようだ'); }
   else if (gap < TUNE.spamTap) { f.interest = Math.max(0, f.interest - 0.15); hint('動かしすぎ。少し待って'); }
-  else if (gap >= TUNE.goodTap) { const say = feed(f, rnd(0.24, 0.36) * (1 - 0.35 * strength(f)) * k, gap, before); hint(say ? say : f.interest > 0.7 ? 'すぐそこ！ 動きを止めて待つ' : off ? (rig().zone === 'floor' ? '反応がにぶい。底まで沈めよう' : '反応がにぶい。底より上で誘おう') : 'バスが気にしている'); }
+  else if (gap >= TUNE.goodTap) { const say = feed(f, rnd(0.24, 0.36) * (1 - 0.35 * strength(f)) * k, gap, before); hint(say ? say : f.interest > 0.7 ? 'すぐそこ！ 動きを止めて待つ' : chill() > 0.4 && gap < SLOW ? '冷たい水で動きが鈍い。もっと間をあけよう' : off ? (rig().zone === 'floor' ? '反応がにぶい。底まで沈めよう' : '反応がにぶい。底より上で誘おう') : 'バスが気にしている'); }
   else feed(f, 0.08 * k, gap, before);
   f.interest = Math.min(f.interest, 1.1);
 }
@@ -518,7 +662,7 @@ function walk(gap) {
   f.interest = Math.min(f.interest, 1.1);
 }
 // 寄ってくる気配を伝える言葉。逃げやすい性格は、騒ぎすぎると逃げる
-const jumpy = f => (f.mood === 'shy' || f.mood === 'lord' || f.seed / 9 < (stage.wary || 0)) && f.interest > 0.15;
+const jumpy = f => (f.mood === 'shy' || f.mood === 'lord' || f.seed / 9 < (stage.wary || 0)) && f.interest > 0.15 && !(gust() > 0.4 && f.seed % 1 < 0.5);   // 波があると、半分のバスは騒がしさに気づかない
 const fear = f => { scare(f, '逃げた…'); hint('騒がしいのは苦手のようだ'); };
 // ミノー：トントンと2回動かし、止めて見せる。止めた長さと回数で効きが決まる
 function jerk(gap) {
@@ -567,7 +711,27 @@ function swimEnd(d) {
   hint(say ? say.replace('誘う間', '泳ぐ長さ') : f.interest > 0.7 ? '下に来ている！ 止めて待つ' : d < lo ? 'もう少し長く泳がせよう' : 'いい泳ぎ！ ひと息おいて、また泳がせる');
 }
 // 合わせの出来：0 浅い、1 ふつう、2 完璧。v ははじいた速さで、クリックとキーはタイミングだけで決まる
-const tooSoon = () => rig().top && s.t < s.window * TUNE.sweetAt - TUNE.topEarly;   // 水面の釣りは、慌てると抜ける
+const tooSoon = () => (s.pro ? !rig().vib : rig().top) && s.t < s.window * TUNE.sweetAt - TUNE.topEarly;   // 慌てると抜ける。バイブだけは、反射で食うので抜けない
+// 合わせの猶予。水中のルアーは、大きいバスほど短く、飲み込むのが遅い性格ほど長い
+function biteTime(f) {
+  if (rig().top) return TUNE.biteTop;
+  const q = MOODS[f.mood].gulp, base = TUNE.biteSmall + (TUNE.biteBig - TUNE.biteSmall) * strength(f);
+  return base * (!s.pro || rig().vib ? 1 : Array.isArray(q) ? rnd(...q) : q);
+}
+// 輪の縮み方。[経った時間の割合, 縮んだ割合] の折れ線で、重なる瞬間はどれも同じ。ゆっくりから急に速く／速く縮んで止まりかけ、また縮む
+const WARPS = [[[0, 0], [0.55, 0.3], [1, 1]], [[0, 0], [0.3, 0.52], [0.62, 0.6], [1, 1]]];
+const warpOf = f => s.pro && MOODS[f.mood].warp && !rig().vib ? WARPS[Math.floor(Math.random() * WARPS.length)] : null;
+function shrink(u, warp) {
+  if (!warp || u >= 1) return u;
+  const i = warp.findIndex(q => q[0] > u), [a, p] = warp[i - 1], [b, q] = warp[i];
+  return p + (q - p) * (u - a) / (b - a);
+}
+// フェイント：本物と同じ輪が出るが、重なる前に離す。1匹釣るまでは出さない
+const feints = f => s.pro && !rig().top && loadBest().length > 0 && Math.random() < (rig().vib ? TUNE.feintVib : MOODS[f.mood].feint);
+function startFeint(f) {
+  const window = biteTime(f); const c = window * TUNE.sweetAt; s.feint = { t: 0, window, warp: warpOf(f), end: Math.min(c * rnd(...TUNE.feintLen), c - TUNE.sweet - 0.03) };   // 「完璧」の範囲に入る前に、必ず離す
+  s.lure.twitch = 1; call(rig().vib ? 'コツッ' : 'グッ…', false, 0.3); sound('tug'); buzz(30);
+}
 function gradeOf(v) {
   if (v < TUNE.flickWeak || s.t > s.window * TUNE.lateAt) return 0;
   return v >= TUNE.flickFast && Math.abs(s.t - s.window * TUNE.sweetAt) <= TUNE.sweet ? 2 : 1;
@@ -575,7 +739,7 @@ function gradeOf(v) {
 function strike(v = Infinity) {
   const f = s.target;
   if (s.phase === 'bite' && tooSoon()) {
-    f.interest = 0.5; s.target = null; call('早い！ 抜けた', false, 0.9); sound('miss'); setPhase('lure'); lastTap = s.clock; hint('水面が割れても、ひと呼吸待つ');
+    f.interest = 0.5; s.target = null; call('早い！ 抜けた', false, 0.9); sound('miss'); setPhase('lure'); lastTap = s.clock; hint(rig().top ? '水面が割れても、ひと呼吸待つ' : 'まだ飲み込んでいない。輪が重なるまで待つ');
   } else if (s.phase === 'bite') {
     const q = s.grade = gradeOf(v);
     buzz([40, 80, [60, 30, 140]][q]); call(['浅い…', 'ヒット！', '完璧！'][q], q > 0, [0.8, 0.9, 1.2][q]); sound('hit', q);
@@ -584,7 +748,11 @@ function strike(v = Infinity) {
     if (q) s.splash = { x: s.lure.x, t: 0, k: q === 2 ? 1.5 : 1 };
     s.target.face = s.target.dir; setPhase('fight');
   } else if (s.phase === 'nibble') {
-    f.interest = 0.35; s.target = null; call('早い！', false, 0.8); setPhase('lure');
+    const fooled = !!s.feint, again = fooled && f.fooled; s.feint = null; f.fooled = f.fooled || fooled;
+    f.interest = 0.35; s.target = null; call(fooled ? 'フェイント！' : '早い！', false, 0.8); setPhase('lure'); if (!s.pro) return;
+    lastTap = s.clock; if (fooled) sound('miss');
+    if (again && jumpy(f)) { scare(f, '見切られた…'); hint('同じバスに2度だまされると、逃げることがある'); }
+    else hint(fooled ? 'くわえたふり。輪が重なるまで待つ' : '「食った！」と出て、輪が重なるまで待つ');
   }
 }
 // いまルアーを気にしているバス。近いほど、また相性がよいほど選ばれる
@@ -598,7 +766,7 @@ function land(f) {
   const cm = Math.round(f.size * 10) / 10;
   $('rank').hidden = true;
   $('rankName').textContent = ['かわいい子バス', 'ナイスサイズ！', '40アップ！', 'ランカーサイズ！', 'モンスター級！'][species().grade.filter(q => cm >= q).length];
-  $('place').textContent = stage.name; $('weight').textContent = '重さ 約' + Math.round(0.014 * cm ** 3).toLocaleString('ja-JP') + ' g';
+  $('place').textContent = stage.name + (s.pro ? '・' + modeNow() : ''); $('weight').textContent = '重さ 約' + Math.round(0.014 * cm ** 3).toLocaleString('ja-JP') + ' g';
   $('mood').textContent = (stage.fish ? species().name + '\n' : '') + `性格：${MOODS[f.mood].name}（${MOODS[f.mood].note}）`;
   setPhase('land'); sound('land', cm);
   recordCatch(cm);
@@ -633,27 +801,35 @@ if (location.hash.startsWith('#name=')) {
   history.replaceState(null, '', location.pathname + location.search);
 }
 let myName = String(store.get(NAME, '') || ''), ranking = null, sending = null;
+const modeOf = r => r.mode || '', mine = m => loadBest().filter(r => modeOf(r) === m);   // ノーマルの記録には印を付けない
 const loadBest = () => { const v = store.get(KEY, []); return Array.isArray(v) ? v.filter(r => r && Number.isFinite(r.cm)) : []; };
 
-// 残すのは、全体の上位10件と、釣り場ごとの上位10件。ステージのない古い記録は、全体のほうだけに入る
+// モードごとに分けて数える。残すのは、全体の上位10件と、釣り場ごとの上位10件。ステージのない古い記録は、全体のほうだけに入る
 function trimBest(list) {
-  const n = {}; return list.sort((a, b) => b.cm - a.cm).filter((r, i) => { const k = r.stage; if (k) n[k] = (n[k] || 0) + 1; return i < 10 || (k && n[k] <= 10); });
+  const n = {}; return list.sort((a, b) => b.cm - a.cm).filter(r => { const a = r.mode || '', k = r.stage && a + r.stage, all = n['*' + a] = (n['*' + a] || 0) + 1; if (k) n[k] = (n[k] || 0) + 1; return all <= 10 || (k && n[k] <= 10); });
 }
-const bestAt = name => loadBest().filter(r => r.stage === name).reduce((a, r) => Math.max(a, r.cm), 0);
+const bestAt = name => mine(modeNow()).filter(r => r.stage === name).reduce((a, r) => Math.max(a, r.cm), 0);
 const where = r => [r.stage, r.lure].filter(Boolean).join('・');
-function rows(el, list) {
+// 釣ったときの状況。釣り場はすべて日本なので、日付も日本の暦で書く。前の版の記録にはないので、日付だけを出す
+const dayOf = ms => { const d = new Date(ms + 9 * 3600e3); return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+function condNow() {
+  const t = s.live ? liveTime() : s.sky || timeNow(), v = s.pro && wx();
+  return [dayOf(Date.now()) + (s.live ? ' ' + t.clock : ''), `${t.name}・${weatherNow().name}`, ...(v ? [`気温${v.air.toFixed(1)}℃`, `水温${v.water.toFixed(1)}℃`, `風${v.wind.toFixed(0)}m${v.usual ? '（平年値）' : ''}`] : [])].join(' ');
+}
+function rows(el, list, full) {   // full なら、釣ったときの状況も出す
   el.replaceChildren(...list.map(r => {
     const li = document.createElement('li'); if (r.now) li.className = 'now';
     for (const [c, x] of [['no', r.no + '位'], ['who', r.name || ''], ['cm', Number(r.cm).toFixed(1) + ' cm']]) { const e = document.createElement('span'); e.className = c; e.textContent = x; if (c === 'who' && r.lure) { const u = document.createElement('small'); u.className = 'lu'; u.textContent = r.lure; e.append(u); } li.append(e); }
+    const c = full && (r.cond || (r.at > 0 ? dayOf(r.at) : '')); if (c) { const e = document.createElement('small'); e.className = 'st'; e.textContent = c.replace(' 気温', '\n気温'); li.append(e); }
     return li;
   }));
 }
 function recordCatch(cm) {
-  const rec = { cm, at: Date.now(), lure: lureName(), stage: stage.name }, list = trimBest([...loadBest(), rec]);
-  store.set(KEY, list);
-  if (!server) { $('bestHead').textContent = 'この端末の記録'; rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: where(r), now: r === rec }))); return; }
+  const rec = { cm, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
+  store.set(KEY, all);
+  if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: where(r), now: r === rec }))); return; }
   const id = Date.now().toString(36) + '-' + Array.from({ length: 10 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
-  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, lure: rec.lure, stage: rec.stage }].slice(-30));
+  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
   $('best').replaceChildren(); $('nameForm').hidden = !!myName;
   if (myName) flush(); else $('bestHead').textContent = '名前を登録すると、ランキングに載ります';
 }
@@ -673,10 +849,11 @@ function flush() {
     finally { sending = null; }
   })();
 }
+const EMPTY = { top: [], me: null, total: 0 }, boardOf = m => (m === 'ライブ' ? ranking.live : m ? ranking.pro : ranking) || EMPTY;
 function showResultRank() {
-  const at = ranking.stages?.[stage.name], q = at || ranking, me = q.me, top = q.top.slice(0, 3)   // 釣った場所の順位を出し、総合は見出しに添える
+  const all = boardOf(modeNow()), at = all.stages?.[stage.name], q = at || all, me = q.me, top = q.top.slice(0, 3)   // 釣った場所の順位を出し、総合は見出しに添える
     .map((r, i) => ({ ...r, no: i + 1, now: r.name === myName }));
-  $('bestHead').textContent = !me ? 'ランキング' : at ? `${stage.name}で${at.total}人中${me.rank}位・総合${ranking.me.rank}位` : `あなたの最高は${ranking.total}人中${me.rank}位`;
+  $('bestHead').textContent = !me ? 'ランキング' : at ? `${stage.name}で${at.total}人中${me.rank}位・総合${all.me.rank}位${s.pro ? `（${modeNow()}）` : ''}` : `あなたの最高は${all.total}人中${me.rank}位`;
   if (me && me.rank > 3) top.splice(2, 1, { ...me, no: me.rank, now: true });
   rows($('best'), top);
 }
@@ -688,19 +865,20 @@ function saveName(input) {
   myName = v; store.set(NAME, v); input.blur(); return true;
 }
 // 順位の画面。tab は見ている釣り場の名前で、空なら総合
-let tab = '';
+let tab = '', board = '';   // board は、順位を見ているモード（ノーマルは空）
 function showTabs() {
   $('tabs').replaceChildren(...['', ...Object.values(STAGES).map(q => q.name)].map(n => { const b = document.createElement('button'); b.className = 'sub'; b.textContent = n || '総合'; b.setAttribute('aria-pressed', n === tab); b.addEventListener('click', () => { tab = n; showTabs(); showRank(); }); return b; }));
 }
 function showRank() {
+  pressMode('rankMode', board);
   if (!server) {
-    const list = loadBest().filter(r => !tab || r.stage === tab).slice(0, 10); $('rankNote').textContent = list.length ? 'この端末の記録です' : 'まだ記録がありません';
-    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, name: tab || r.stage || '前の湖', lure: r.lure }))); return;
+    const list = mine(board).filter(r => !tab || r.stage === tab).slice(0, 10); $('rankNote').textContent = list.length ? 'この端末の記録です' : 'まだ記録がありません';
+    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, name: tab || r.stage || '前の湖', lure: r.lure, cond: r.cond, at: r.at })), true); return;
   }
   if (!ranking) return;
-  const q = tab ? ranking.stages?.[tab] || { top: [], me: null, total: 0 } : ranking;
+  const all = boardOf(board), q = tab ? all.stages?.[tab] || EMPTY : all;
   $('rankNote').textContent = !q.total ? 'まだ記録がありません。最初の1匹を釣りましょう' : q.me ? `あなたは${q.total}人中${q.me.rank}位（${q.me.cm.toFixed(1)} cm）` : `${q.total}人が参加しています`;
-  rows($('rankList'), q.top.map((r, i) => ({ ...r, lure: tab ? r.lure : where(r), no: i + 1, now: r.name === myName })));
+  rows($('rankList'), q.top.map((r, i) => ({ ...r, lure: tab ? r.lure : where(r), no: i + 1, now: r.name === myName })), true);
 }
 async function openRank() {
   $('rank').hidden = false; $('rename').value = myName; $('renameForm').hidden = !server;
@@ -710,7 +888,8 @@ async function openRank() {
 }
 $('nameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('name'))) { $('nameForm').hidden = true; flush(); } });
 $('renameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('rename'))) { ranking = null; openRank(); } });
-for (const id of ['toRank', 'toRank2']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); tab = id === 'toRank2' ? stage.name : ''; openRank(); });
+for (const id of ['toRank', 'toRank2']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); tab = id === 'toRank2' ? stage.name : ''; board = id === 'toRank2' ? modeNow() : ''; openRank(); });
+for (const b of $('rankMode').children) b.addEventListener('click', () => { b.blur(); board = b.dataset.m; showRank(); });
 $('closeRank').addEventListener('click', e => { e.currentTarget.blur(); $('rank').hidden = true; });
 
 /* ---------- 釣り場を選ぶ ---------- */
@@ -721,16 +900,23 @@ function openStage() {
   $('stages').replaceChildren(...Object.entries(STAGES).map(([k, q]) => {
     const b = document.createElement('button'), tx = document.createElement('div'), my = q.soon ? 0 : bestAt(q.name); b.dataset.k = k; b.disabled = !!q.soon; tx.className = 'tx';
     const put = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; tx.append(e); };
-    put('b', q.name); put('i', q.level, { 中級: 'mid', 上級: 'high' }[q.level]); put('span', q.feature); put('span', q.soon ? '準備中' : my ? `自己最高 ${my.toFixed(1)} cm` : 'まだ釣っていない', 'my');
-    b.append(thumbs[k] || (thumbs[k] = q.soon ? document.createElement('canvas') : photo(q)), tx); b.addEventListener('click', () => pickStage(k)); return b;
+    put('b', q.name); put('i', q.level, { 中級: 'mid', 上級: 'high' }[q.level]); s.pro ? put('span', '', 'wx') : put('span', q.feature); put('span', q.soon ? '準備中' : my ? `自己最高 ${my.toFixed(1)} cm` : 'まだ釣っていない', 'my');
+    b.append(s.live ? photo(q) : thumbs[k] || (thumbs[k] = q.soon ? document.createElement('canvas') : photo(q)), tx); b.addEventListener('click', () => pickStage(k)); return b;
   }));
+  pressMode('stageMode', modeNow()); showWx();
   $('stage').hidden = false; const now = $('stages').querySelector(`[data-k=${s.stage}]`); if (now) now.focus({ preventScroll: true });
+}
+function showWx() {
+  $('wxNote').hidden = !s.pro; if (!s.pro) return;
+  $('wxNote').firstChild.textContent = asking ? '現地の天気を調べています…' : wxAt('biwa').usual ? '天気を取れなかったので、平年の値です' : (s.live ? `現地はいま${liveTime().clock}（${liveTime().name}）。水温は推定です` : '現地のいまの天気。水温は気温からの推定です');
+  for (const b of $('stages').children) { const e = b.querySelector('.wx'), v = wxAt(b.dataset.k); if (s.live && !asking) b.firstChild.replaceWith(photo(STAGES[b.dataset.k]));
+    if (e) e.textContent = `${skyOf(v.code).name} ${v.air.toFixed(1)}℃・推定水温${v.water.toFixed(1)}℃`; }
 }
 function pickStage(k) { if (STAGES[k].soon) return; stage = STAGES[k]; store.set(STAGE, k); $('stage').hidden = true; sound('tick'); begin(); }
 // 選ぶ画面の絵。ゲームと同じ景色を、小さな画面に描く
 function photo(q) {
   const c = document.createElement('canvas'), keep = [g, W, H, stage, s.cam]; c.width = 300; c.height = 260;
-  [g, W, H, stage, s.cam] = [c.getContext('2d'), 300, 260, q, { x: q.shot, surf: 0.42 }]; scene(TIMES[1], ''); [g, W, H, stage, s.cam] = keep; return c;
+  [g, W, H, stage, s.cam] = [c.getContext('2d'), 300, 260, q, { x: q.shot, surf: 0.42 }]; if (s.live) { const a = liveTime(), w = skyOf(wx().code).name; scene(a, w); shade(a, w, Y(0)); } else scene(TIMES[1], ''); [g, W, H, stage, s.cam] = keep; return c;
 }
 
 /* ---------- ルアーを選ぶ ---------- */
@@ -843,6 +1029,10 @@ function hiss(f0, f1, len, vol, q = 1, at = 0) {
   n.connect(b).connect(v).connect(audio.destination); n.start(t); n.stop(t + len + 0.02);
 }
 const SOUNDS = {
+  rain: () => hiss(3600, 3000, 1.2, 0.05, 0.5), thunder: () => { hiss(160, 60, 2.4, 0.5, 0.7); tone(70, 38, 1.8, 0.2, 'sine', 0.1); },
+  wind: () => hiss(260, 520, 3.4, 0.05 + 0.13 * gust(), 1.4), lap: () => hiss(420, 260, 1.3, 0.05, 1.1),
+  bird: () => { const f = 2500 + Math.random() * 1400, n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) tone(f, f * 1.25, 0.09, 0.035, 'sine', i * 0.16); },
+  insect: () => { for (let i = 0; i < 7; i++) tone(4300, 4200, 0.05, 0.016, 'sine', i * 0.075); }, owl: () => { tone(400, 370, 0.28, 0.07, 'sine'); tone(390, 340, 0.6, 0.07, 'sine', 0.42); },
   tick: () => tone(1500, 900, 0.04, 0.12, 'square'),
   crawl: () => { hiss(900, 2600, 0.16, 0.2, 0.9); tone(150, 95, 0.1, 0.16, 'sine'); },
   gulp: () => { tone(260, 70, 0.16, 0.5, 'sine'); tone(620, 180, 0.07, 0.25, 'sine', 0.05); hiss(1200, 500, 0.2, 0.25, 1); },
@@ -851,6 +1041,7 @@ const SOUNDS = {
   cast: () => hiss(500, 2600, 0.38, 0.35, 1.2),
   splash: () => { hiss(2400, 350, 0.55, 0.5, 0.7); tone(240, 90, 0.2, 0.3, 'sine'); },
   twitch: () => tone(330, 520, 0.09, 0.12, 'sine'),
+  tug: () => { tone(260, 120, 0.16, 0.5, 'sine'); tone(520, 330, 0.08, 0.14, 'square'); },
   nibble: () => tone(200, 130, 0.12, 0.45, 'sine'),
   bite: () => { tone(880, 880, 0.09, 0.22, 'square'); tone(1320, 1320, 0.16, 0.22, 'square', 0.1); },
   hit: q => {
@@ -874,6 +1065,8 @@ function step(dt) {
   const l = s.lure;
   l.twitch = Math.max(0, l.twitch - dt * 2.5);
   if (s.callT > 0 && (s.callT -= dt) <= 0) $('call').hidden = true;
+
+  if (s.live && !['title', 'land', 'lost'].includes(s.phase)) ambience(dt);
 
   if (s.phase === 'charge') s.power = 0.5 - 0.5 * Math.cos(s.t * 2.6);
   moveRod(dt);
@@ -927,9 +1120,9 @@ function step(dt) {
     if (f.flee > 0) { f.flee -= dt; f.dir = f.away; f.x += f.away * 7 * dt; if (f.flee <= 0) f.gone = true; continue; }   // 驚いて逃げる
     const near = f === (s.target || nearest()) && f.interest > 0.1;   // 食いに来たバスがいる間は、ほかのバスが近づいても入れ替わらない
     const side = f.x >= l.x ? 1 : -1;
-    const gap = near ? f.size * cmW() / 2 + (s.phase === 'bite' && f === s.target ? -0.2 : 0.12) + (1 - Math.min(1, f.interest)) * 2 : 0;
+    const gap = near ? f.size * cmW() / 2 + (f !== s.target ? 0.12 : s.phase === 'bite' ? -0.2 : s.phase !== 'nibble' ? 0.12 : s.feint ? -0.02 : 0.12 + s.back) + (1 - Math.min(1, f.interest)) * 2 : 0;
     const tx = near ? l.x + side * gap : f.home != null ? f.home + Math.min(1, MOODS[f.mood].roam) * Math.sin(s.clock * 0.5 + f.seed) : f.x + MOODS[f.mood].roam * Math.sin(s.clock * 0.5 + f.seed);
-    const top = rig().top, mine = f === s.target, m = MOODS[f.mood], deep = Math.max(1, bottom(f.x) - m.deep), skin = 0.12 + f.size * cmW() * 0.16;   // skin は背が水面に出ない深さ
+    const top = rig().top, mine = f === s.target, m = MOODS[f.mood], deep = Math.max(1, bottom(f.x) - deepOf(m)), skin = 0.12 + f.size * cmW() * 0.16;   // skin は背が水面に出ない深さ
     const ty = top && mine && s.phase === 'bite' ? skin : top && mine && s.phase === 'nibble' ? skin + 1.1 * (1 - s.rush) : top && near ? deep + (skin + 0.9 - deep) * Math.min(1, f.interest) : near ? Math.min(worm.mid().y, bottom(f.x) - 0.15 - f.size * cmW() * 0.16) : deep + 0.3 * Math.sin(s.clock * 0.7 + f.seed);
     const dx = (tx - f.x) * Math.min(1, dt * (near ? 2.2 : 0.35));
     f.x += dx - (near && s.phase === 'lure' ? l.flow * dt : 0); f.y += (ty - f.y) * Math.min(1, dt * (top && mine ? 9 : 1.6));
@@ -941,12 +1134,16 @@ function step(dt) {
   if (s.phase === 'lure') {
     const f = nearest();
     if (f && f.interest >= 0.85 && s.clock - lastTap > 0.7 && (rig().vib || !s.hold)) {
-      s.target = f; s.nibbles = rig().vib ? 0 : Math.floor(rnd(0, 3)); s.wait = rig().vib ? 0.2 : 0.5; setPhase('nibble');
+      s.target = f; s.nibbles = rig().vib ? +feints(f) : Math.floor(rnd(0, 3)); s.feint = null; s.back = 0; s.wait = rig().vib ? 0.2 : 0.5; setPhase('nibble');
     }
+  } else if (s.phase === 'nibble' && s.feint) {
+    const side = s.target.x >= l.x ? 1 : -1; l.x += side * 0.35 * dt;   // くわえて、少し引く
+    if ((s.feint.t += dt) > s.feint.end) { s.feint = null; s.back = 0.5; call('フッ…', false, 0.4); s.wait = s.t + (rig().vib ? rnd(0.3, 0.6) : rnd(0.5, 1)); }
   } else if (s.phase === 'nibble' && s.t > s.wait) {
-    if (s.nibbles-- > 0) { l.twitch = 0.6; if (rig().top) { s.rush = 1; s.ripple = { x: l.x, t: 0 }; call('もわっ…', false, 0.5); } else call('つん…', false, 0.45); sound('nibble'); buzz(15); s.wait = s.t + rnd(0.6, 1.1); }
-    else if (rig().top) { s.window = TUNE.biteTop; setPhase('bite'); call('バシャッ！', true, 0.4); s.splash = { x: l.x, t: 0, k: 1.3 }; s.ripple = { x: l.x, t: 0 }; sound('splash'); buzz([40, 30, 40]); }
-    else { s.window = TUNE.biteSmall + (TUNE.biteBig - TUNE.biteSmall) * strength(s.target); setPhase('bite'); call(rig().vib ? 'ゴツン！' : '食った！', true, 0.32);   // 輪が重なる前に消す
+    if (s.nibbles > 0 && (rig().vib || feints(s.target))) { s.nibbles--; startFeint(s.target); }
+    else if (s.nibbles-- > 0) { l.twitch = 0.6; if (rig().top) { s.rush = 1; s.ripple = { x: l.x, t: 0 }; call('もわっ…', false, 0.5); } else call('つん…', false, 0.45); sound('nibble'); buzz(15); s.wait = s.t + rnd(0.6, 1.1); }
+    else if (rig().top) { s.window = TUNE.biteTop; s.warp = warpOf(s.target); setPhase('bite'); call('バシャッ！', true, 0.4); s.splash = { x: l.x, t: 0, k: 1.3 }; s.ripple = { x: l.x, t: 0 }; sound('splash'); buzz([40, 30, 40]); }
+    else { s.window = biteTime(s.target); s.warp = warpOf(s.target); setPhase('bite'); call(rig().vib ? 'ゴツン！' : '食った！', true, 0.32);   // 輪が重なる前に消す
       sound('bite'); buzz([40, 30, 40]); }
   } else if (s.phase === 'bite' && s.t > s.window) {
     s.target.interest = 0.4; s.target = null; call('はなした…', false, 0.8); setPhase('lure'); lastTap = s.clock;
@@ -1320,7 +1517,7 @@ function hills(y, amp, par, col, trees) {
   const o = s.cam.x * par, i0 = Math.floor(o / 13) - 1;
   for (let i = i0; i * 13 - o < W + 13; i++) { const r = Math.abs(Math.sin(i * 12.9)); if (r < 0.3) continue; const x = i * 13 - o, b = h(x) + 3, t = 10 + r * 16; g.beginPath(); g.moveTo(x - 6, b); g.lineTo(x, b - t); g.lineTo(x + 6, b); g.fill(); }
 }
-const bob = () => stage.look && !calm ? ppm() * 0.03 * Math.sin(s.clock * 1.3) : 0;
+const bob = () => stage.look && !calm ? ppm() * 0.03 * (1 + 1.5 * gust()) * Math.sin(s.clock * 1.3) : 0;
 function rodTip() { const p = tipAt(); return { x: X(p.x), y: Y(p.y) + bob() }; }
 
 // 山並み。sharp を大きくすると、とがった険しい山になる
@@ -1489,13 +1686,15 @@ function scene(air, wet) {
   const sk = g.createLinearGradient(0, 0, 0, sy);
   air.sky.forEach((c, i) => sk.addColorStop([0, 0.6, 1][i], c));
   g.fillStyle = sk; g.fillRect(0, 0, W, sy);
-  g.fillStyle = '#fff3c9'; g.beginPath(); g.globalAlpha = wet === 'くもり' || wet === '小雨' ? 0.35 : 1; g.arc(W * 0.76, sy - H * air.sun, W * (air.sun > 0.2 ? 0.1 : 0.17), 0, 7); g.fill(); g.globalAlpha = 1;
-  if (wet === 'くもり' || wet === '小雨') { g.fillStyle = 'rgba(96,110,122,.38)'; g.fillRect(0, 0, W, sy); }
+  g.fillStyle = '#fff3c9'; g.beginPath(); g.globalAlpha = /くもり|雨|霧|雪/.test(wet) ? 0.35 : 1; if (!air.sunAt) g.arc(W * 0.76, sy - H * air.sun, W * (air.sun > 0.2 ? 0.1 : 0.17), 0, 7); else if (air.sunAt.alt > -3) g.arc(skyX(air.sunAt.H), sy - H * air.sun, W * (0.17 - 0.07 * clamp(air.sunAt.alt / 25, 0, 1)), 0, 7); g.fill(); g.globalAlpha = 1;
+  if (/くもり|雨|霧|雪/.test(wet)) { g.fillStyle = 'rgba(96,110,122,.38)'; g.fillRect(0, 0, W, sy); }
   g.fillStyle = 'rgba(255,243,201,.75)';
   for (let i = 0; i < 3; i++) { const w = W * (0.3 + 0.1 * i), x = ((i * 0.47 * W + s.clock * 3 - s.cam.x * 3) % (W * 1.6) + W * 1.6) % (W * 1.6) - W * 0.4; g.beginPath(); g.roundRect(x, sy - H * (0.2 + 0.09 * i), w, 9, 5); g.roundRect(x + w * 0.2, sy - H * (0.2 + 0.09 * i) - 8, w * 0.45, 10, 5); g.fill(); }
   BACKS[stage.back](sy, air);
-  if (air === TIMES[0]) for (let i = 0; i < 3; i++) { const x = Math.sin(s.clock * 0.15 + i * 2) * 30; const mg = g.createLinearGradient(0, sy - 60 + i * 20, 0, sy - 18 + i * 9); mg.addColorStop(0, 'rgba(255,250,245,0)'); mg.addColorStop(0.5, 'rgba(255,250,245,.42)'); mg.addColorStop(1, 'rgba(255,250,245,0)'); g.fillStyle = mg; g.fillRect(x - 40, sy - 60 + i * 20, W + 80, 42 - i * 11); }
-  if (wet === '小雨') { g.strokeStyle = 'rgba(235,245,250,.5)'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 36; i++) { const y = ((i * 0.618 + s.clock * (1.1 + i % 3 * 0.15)) % 1) * sy, x = (i * 97.3 + y * -0.15) % W; g.moveTo(x, y); g.lineTo(x - 2, y + 11); } g.stroke(); }
+  if (air.mist) for (let i = 0; i < 3; i++) { const x = Math.sin(s.clock * 0.15 + i * 2) * 30; const mg = g.createLinearGradient(0, sy - 60 + i * 20, 0, sy - 18 + i * 9); mg.addColorStop(0, 'rgba(255,250,245,0)'); mg.addColorStop(0.5, 'rgba(255,250,245,.42)'); mg.addColorStop(1, 'rgba(255,250,245,0)'); g.fillStyle = mg; g.fillRect(x - 40, sy - 60 + i * 20, W + 80, 42 - i * 11); }
+  if (wet === '霧') { g.fillStyle = 'rgba(236,240,240,.42)'; g.fillRect(0, 0, W, sy); }
+  if (wet === '雪') { g.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 46; i++) { const y = ((i * 0.618 + s.clock * (0.13 + i % 4 * 0.03)) % 1) * sy, x = ((i * 97.3 + Math.sin(s.clock + i) * 14) % W + W) % W; g.beginPath(); g.arc(x, y, 1.6 + i % 3, 0, 7); g.fill(); } }
+  if (/雨/.test(wet)) { g.strokeStyle = 'rgba(235,245,250,.5)'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < (wet === '小雨' ? 36 : 90); i++) { const y = ((i * 0.618 + s.clock * (1.1 + i % 3 * 0.15)) % 1) * sy, x = (i * 97.3 + y * -0.15) % W; g.moveTo(x, y); g.lineTo(x - 2, y + 11); } g.stroke(); }
 
   const wg = g.createLinearGradient(0, sy, 0, sy + Math.max(6, bottom(40)) * m);
   for (const [o, k] of [[0, stage.water[0]], [0.35, stage.water[1]], [1, stage.water[2]]]) wg.addColorStop(o, k);
@@ -1506,7 +1705,7 @@ function scene(air, wet) {
   g.fillStyle = `rgba(6,48,54,${0.06 + 0.5 * stage.clear})`;
   for (let i = 0; i < 9; i++) { const span = W + 160, x = ((i * 23 + (i % 3) * 14 + s.clock * 16 - s.cam.x * 26) % span + span) % span - 80, y = sy + m * 2 + (i % 4) * 15 + Math.sin(s.clock + i) * 4; g.beginPath(); g.ellipse(x, y, 9, 3.4, 0, 0, 7); g.moveTo(x - 7, y); g.lineTo(x - 14, y - 4); g.lineTo(x - 14, y + 4); g.fill(); }
   g.strokeStyle = '#fff3c9'; g.lineWidth = 3; g.beginPath();
-  for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, sy + 2.5 * Math.sin(x / 22 + s.clock * 2 + s.cam.x * 3)); g.stroke();
+  for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, sy + 2.5 * (1 + 2.2 * gust()) * Math.sin(x / 22 + s.clock * 2 + s.cam.x * 3)); g.stroke();
 
   if (stage.flow) {   // 流れ。水面の泡と、水の中を走るすじ
     const span = W + 160, go = s.clock * stage.flow * m + s.cam.x * m; g.lineCap = 'round';
@@ -1533,7 +1732,8 @@ function scene(air, wet) {
 function draw() {
   if (s.phase === 'land') return drawBoard();
   const sy = Y(0), m = ppm(), l = s.lure;
-  scene(s.phase === 'title' ? TIMES[2] : ['ready', 'charge'].includes(s.phase) ? timeNow() : s.sky || timeNow(), s.phase === 'title' ? '' : WEATHERS[s.weather].name);
+  const air = s.live && s.phase !== 'title' ? liveTime() : null, wet = s.phase === 'title' ? '' : weatherNow().name; app.classList.toggle('dark', !!air && air.dark > 0.2);
+  scene(air || (s.phase === 'title' ? TIMES[2] : ['ready', 'charge'].includes(s.phase) ? timeNow() : s.sky || timeNow()), wet);
 
   // 足場と釣り人。ボートは波でゆっくり揺れる
   if (X(2) > -60) {
@@ -1545,6 +1745,7 @@ function draw() {
     g.fillStyle = '#e8401f'; g.beginPath(); g.arc(...on(-0.02).map((v, i) => v + (i ? sa : ca) * u * 0.08), u * 0.07, 0, 7); g.fill();
     drawAngler(px, py, hM); g.restore();
   }
+  if (air) shade(air, wet, sy);
 
   const lx = X(l.x), ly = Y(l.y), title = s.phase === 'title', above = ['ready', 'charge', 'swing'].includes(s.phase);
   const eaten = s.phase === 'bite' && s.t > 0.05;
@@ -1571,7 +1772,7 @@ function draw() {
   } else if (eaten) worm.draw(X, Y, m, true);
   else if (held()) { const q = Math.max(0.15, Math.abs(s.target.face)); worm.draw(x => lx + (X(x) - lx) * q, Y, m); }   // くわえられたら魚の後ろに隠れる
   for (const f of s.fish) onFish(f, (hooked, dir) => {
-    const q = Math.min(1, f.interest * 1.3), calmly = !hooked && f !== s.target; see = q + (1 - q) * stage.clear; if (calmly) g.globalAlpha = 0.3 + 0.7 * Math.min(1, see * 1.1);   // 濁った湖では、寄ってくるまで影しか見えない
+    const q = Math.min(1, f.interest * 1.3), calmly = !hooked && f !== s.target; see = q + (1 - q) * stage.clear * (1 - 0.8 * gloom()); if (calmly) g.globalAlpha = 0.3 + 0.7 * Math.min(1, see * 1.1);   // 濁った湖では、寄ってくるまで影しか見えない
     drawFish(fishLen(f), dir, { phase: s.clock * (hooked ? 16 : 5 + f.interest * 4) + f.seed, bend: calm ? 0.4 : hooked ? 1.7 : 1.1, open: hooked || (eaten && f === s.target), mood: f.mood, haze: calmly ? 0.9 * (1 - see) : 0, fat: fatOf(f) });
   });
   if (!title && !eaten && !held()) worm.draw(X, Y, m, ['lure', 'nibble', 'bite'].includes(s.phase));
@@ -1580,8 +1781,9 @@ function draw() {
   for (let i = 0; i < 8; i++) { const q = (s.clock * (0.1 + i * 0.012) + i * 0.37) % 1, x = ((i * 0.31 * W - s.cam.x * m * 0.6) % W + W) % W, y = H * 0.8 - q * H * 0.8; if (y > sy + 6) { g.beginPath(); g.arc(x + Math.sin(q * 20) * 4, y, 2 + i % 4, 0, 7); g.stroke(); } }
   if (s.ripple && s.phase !== 'fight') { const q = s.ripple.t; g.strokeStyle = `rgba(255,250,225,${0.8 * (1 - q)})`; g.lineWidth = 2; for (const z of [1, 0.55]) { g.beginPath(); g.ellipse(X(s.ripple.x), sy + 3, (12 + 70 * q) * z, (3 + 9 * q) * z, 0, 0, 7); g.stroke(); } }
   if (s.gush && s.phase !== 'fight') drawGush(X(s.gush.x), sy, s.gush.t, 1);
-  if (s.phase === 'bite') drawRing(lx, ly);
-  if (!mouse && (s.phase === 'bite' || s.phase === 'nibble')) drawSwipe(ly);
+  if (s.phase === 'bite') drawRing(lx, ly, s.t, s.window, s.warp);
+  else if (s.phase === 'nibble' && s.feint) drawRing(lx, ly, s.feint.t, s.feint.window, s.feint.warp);
+  if (!mouse && (s.phase === 'bite' || (s.phase === 'nibble' && (!s.pro || s.feint)))) drawSwipe(ly);   // プロとライブは「スワイプの用意」を出さない。フェイント中は、本物と見分けられないように同じ表示を出す
   if (s.burst) drawBurst();
   if (s.splash) {
     const q = s.splash.t / 0.8, k = s.splash.k || 1; g.fillStyle = `rgba(255,250,225,${1 - q})`;
@@ -1600,15 +1802,15 @@ function drawGush(x, y, t, k) {
   for (let i = 0; i < 12; i++) { const a = Math.PI * (0.86 - 0.035 * i), v = (75 + (i * 37) % 60) * k; g.beginPath(); g.arc(x - 8 * k + Math.cos(a) * v * q, y - Math.sin(a) * v * 1.25 * q + 95 * k * q * q, (4.5 - (i % 3)) * k * (1 - 0.6 * q), 0, 7); g.fill(); }
 }
 // 合わせの目印。外の輪が縮んで、内の輪に重なったときが完璧
-function drawRing(x, y) {
-  const c = s.window * TUNE.sweetAt, d = s.t - c, hot = Math.abs(d) <= TUNE.sweet, R = 34;
+function drawRing(x, y, t, span, warp) {
+  const c = span * TUNE.sweetAt, d = t - c, hot = Math.abs(d) <= TUNE.sweet, R = 34;
   const ring = (rad, w, col) => { g.strokeStyle = 'rgba(8,40,46,.55)'; g.lineWidth = w + 3; g.beginPath(); g.arc(x, y, rad, 0, 7); g.stroke(); g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
   ring(R, hot ? 7 : 4, hot ? '#ffc53d' : '#fff6dc');
-  if (d < TUNE.sweet) ring(Math.max(R * 0.7, R - d / c * 85), 4, hot ? '#fff6dc' : '#ff8a5c');
+  if (d < TUNE.sweet) ring(Math.max(R * 0.7, R + (1 - shrink(t / c, warp)) * 85), 4, hot ? '#fff6dc' : '#ff8a5c');
 }
 // 指を上へ滑らせる目印。「つん…」の間は薄く出して構えさせ、食ったら動かす。輪と重ならない側に置く
 function drawSwipe(ly) {
-  const wait = s.phase === 'bite' && tooSoon(), go = s.phase === 'bite' && !wait, hot = go && Math.abs(s.t - s.window * TUNE.sweetAt) <= TUNE.sweet;
+  const wait = s.phase === 'bite' ? tooSoon() : !!s.feint, go = s.phase === 'bite' && !wait, hot = go && Math.abs(s.t - s.window * TUNE.sweetAt) <= TUNE.sweet;
   const k = clamp(H / 640, 1, 1.7), x = 0, cy = 0, u = !go ? 0 : calm ? 0.7 : (s.t / 0.42) % 1, e = 1 - (1 - u) ** 2;
   g.save(); g.translate(W / 2, ly > H * 0.48 ? Math.max(H * 0.3, ly - 125 - 100 * k) : Math.min(H * 0.69, ly + 125 + 55 * k)); g.scale(k, k); g.globalAlpha = go ? 1 : 0.6; g.lineCap = g.lineJoin = 'round';
   for (let i = 0; i < 3; i++) {   // 上向きの矢じり。下から順に光る
@@ -1678,6 +1880,7 @@ function ui() {
   $('dist').textContent = (['ready', 'charge', 'swing'].includes(s.phase) ? 0 : Math.max(0, s.lure.x - 1.75)).toFixed(1);
   $('depthLabel').textContent = s.phase === 'lure' && onFloor() ? '底' : '水深';
   $('depth').textContent = Math.max(0, s.lure.y).toFixed(1);
+  $('clock').hidden = !s.live; if (s.live) { const c = liveTime().clock; if ($('clock').lastChild.textContent !== c) $('clock').lastChild.textContent = c; }
   const v = s.phase === 'charge' ? s.power : clamp(s.tension || 0, 0, 1);
   $('fill').style.transform = `scaleX(${v})`;
   $('fill').style.background = s.phase === 'charge' ? '#ffc53d' : v > 0.78 ? '#e8401f' : v < 0.15 ? '#7fa6a2' : '#38a169';
@@ -1691,12 +1894,12 @@ let last = performance.now();
 function frame(now) {
   const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
   if (!$('lure').hidden) { drawTank(dt); return void requestAnimationFrame(frame); }
-  step(dt);
+  step(dt); if (s.blind) { ui(); return void requestAnimationFrame(frame); }   // blind は自動テスト用。計測の間は絵を描かない
   g.save();
   if (s.shake > 0) { const a = 11 * s.shake ** 2, k = 1 + 2.4 * a / Math.min(W, H); g.translate(W / 2 + a * Math.sin(now * 0.09), H / 2 + a * Math.cos(now * 0.071)); g.scale(k, k); g.translate(-W / 2, -H / 2); }
   draw(); g.restore(); ui(); requestAnimationFrame(frame);
 }
-try { document.fonts.load('900 40px "Zen Kaku Gothic New"', '食った！完璧ヒット浅い…すっぽ抜け早はなした走るプツン上へスワイプ！の用意まだ待ってもわバシャッ抜けた').catch(() => {}); } catch (e) {}   // 合わせの瞬間に字形の読み込みを待たせない
+try { document.fonts.load('900 40px "Zen Kaku Gothic New"', '食った！完璧ヒット浅い…すっぽ抜け早はなした走るプツン上へスワイプ！の用意まだ待ってもわバシャッ抜けたグフコツェイント見切られ').catch(() => {}); } catch (e) {}   // 合わせの瞬間に字形の読み込みを待たせない
 howTo(); flush(); s.cam.x = 1.9; s.cam.surf = 0.56;
 setPhase('title'); requestAnimationFrame(frame);
 }
