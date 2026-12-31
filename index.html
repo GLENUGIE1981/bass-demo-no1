@@ -80,7 +80,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
 #stage{display:flex;flex-direction:column;gap:10px;background:linear-gradient(#ffcf5c,#ff9a4b);pointer-events:auto}
 #stage h2{margin:0;font-size:28px;line-height:1.2}
 #stages{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;touch-action:pan-y;margin:0 -4px;padding:2px 4px 6px}
-#stages button{flex:1 0 82px;max-height:132px;min-height:0;display:flex;align-items:stretch;gap:10px;padding:0;overflow:hidden;text-align:left;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #b98a4a;touch-action:pan-y}
+#stages button{flex:1 0 68px;max-height:132px;min-height:0;display:flex;align-items:stretch;gap:10px;padding:0;overflow:hidden;text-align:left;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #b98a4a;touch-action:pan-y}
 #stages canvas{position:static;flex:none;width:31%;height:auto;object-fit:cover}
 #stages .tx{flex:1;min-width:0;align-self:center;padding:5px 8px 5px 0;font-size:13px;line-height:1.35}
 #stages b{font-size:20px;font-weight:900;line-height:1.2}#stages i{margin-left:8px;padding:1px 8px;border-radius:7px;background:#12806f;color:#fff;font:900 12px/1.5 "Zen Kaku Gothic New",sans-serif;vertical-align:3px}
@@ -90,10 +90,12 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
 .head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}.layer .head h2{font-size:23px;white-space:nowrap}.modes{display:flex;gap:5px}.modes button{width:auto;min-height:38px;padding:0 9px;font-size:14px;white-space:nowrap}.modes [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
 #clock{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums;line-height:1}#clock i{display:block;width:max-content;margin:0 auto 3px;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;font:900 11px/1.4 "Zen Kaku Gothic New",sans-serif}#hud #clock b{font-size:20px}.dark #hud{color:var(--paper);text-shadow:0 0 6px var(--ink)}
 #modes2 button{flex:1;min-height:56px;padding:0;background:#12594f;box-shadow:0 5px 0 #08332d;font-size:18px;line-height:1.25}#modes2 #startLive{background:#22305e;box-shadow:0 5px 0 #0f1734}#modes2 small,#start small{display:block;font-size:12px;line-height:1.2}#start{line-height:1.2}
-#wxNote{flex:none;margin:-4px 0 0;font-size:12px;line-height:1.4;font-weight:900}#wxNote a{color:inherit;pointer-events:auto}
-#wxNote:not([hidden])+#stages button{flex-basis:68px}
-@media (max-height:640px){#stage{gap:7px;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}#stages{gap:6px}#stages .tx{padding-top:1px;padding-bottom:1px}#toRank3{min-height:38px;padding-top:4px;padding-bottom:4px;font-size:16px}}
-#stages .wx{color:#12594f;font-weight:900}
+#wxNote{flex:none;margin:-4px 0 0;font-size:12px;line-height:1.4;font-weight:900}#wxNote a{color:inherit;pointer-events:auto}#wxNote b{display:inline-block;margin-right:7px;padding:0 9px;border-radius:7px;background:var(--ink);color:var(--sun);font-weight:900}#wxNote [hidden]{display:none}
+#stage[data-m="プロ"],#rank[data-m="プロ"]{background:linear-gradient(#1d8a78,#0f4f46)}#stage[data-m="ライブ"],#rank[data-m="ライブ"]{background:linear-gradient(#3a4c8c,#18224a)}
+:is(#stage,#rank):not([data-m=""]){color:#fff}:is(#stage,#rank):not([data-m=""]) #rankList{color:var(--ink)}:is(#stage,#rank):not([data-m=""]) h2{color:#fff}:is(#stage,#rank):not([data-m=""]) button.sub,:is(#stage,#rank):not([data-m=""]) #stages button{box-shadow:0 4px 0 rgba(0,0,0,.4)}
+:is(#stage,#rank):not([data-m=""]) :is(.modes,#tabs) [aria-pressed=true],:is(#stage,#rank):not([data-m=""]) #wxNote b{background:var(--sun);color:var(--ink)}:is(#stage,#rank):not([data-m=""]) button:focus-visible{outline-color:var(--sun)}
+@media (max-height:640px){#cond{margin-top:6px;padding:5px 14px;line-height:1.25}#cond b{font-size:17px}#cond span{font-size:13px}#stage{gap:7px;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}#stages{gap:6px}#stages .tx{padding-top:1px;padding-bottom:1px;font-size:12px;line-height:1.25}#stages b{font-size:18px}#toRank3{min-height:38px;padding-top:4px;padding-bottom:4px;font-size:16px}}
+#stages .wx{color:#12594f;font-weight:900;white-space:pre-line}
 #moved{display:grid;align-content:center;text-align:center;background:linear-gradient(#ffcf5c,#ff9a4b);pointer-events:auto}
 #moved h2{margin:0;font-size:34px}#moved p{margin:14px 0 22px;font-weight:900}#moved .tip{margin:18px 0 30px;font-size:14px}
 #goNew{display:grid;place-items:center;min-height:66px;border-radius:16px;background:var(--red);color:#fff;font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 #8d1f0a}
@@ -118,7 +120,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <div class="foot">
       <ol id="how"></ol>
       <button id="start">釣りを始める<small>ノーマルモード</small></button>
-      <div class="pair" id="modes2"><button id="startPro">プロフェッショナル<small>現地のいまの天気と水温で</small></button><button id="startLive">ライブ<small>時刻も空も、現地のいま</small></button></div>
+      <div class="pair" id="modes2"><button id="startPro">プロフェッショナル<small>現地の今日の予報を読んで</small></button><button id="startLive">ライブ<small>時刻も空も、現地のいま</small></button></div>
       <div class="pair"><button class="sub" id="toRank">ランキング</button><button class="sub" id="mute"></button></div>
     </div>
   </section>
@@ -137,7 +139,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <a id="goNew" target="_top">新しい場所で遊ぶ</a><p class="tip">開いたら、ブックマークや<br>ホーム画面に追加し直してください</p><button class="sub" id="stay">今回はここで遊ぶ</button></div>
   </section>
   <section class="layer" id="stage" hidden>
-    <div class="head"><h2>釣り場</h2><div class="modes" id="stageMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><p id="wxNote" hidden><span></span><br>天気：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）</p><div id="stages"></div><button class="sub" id="toRank3">ランキングを見る</button>
+    <div class="head"><h2>釣り場</h2><div class="modes" id="stageMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><p id="wxNote"><b></b><span></span><br><span id="wxFrom">天気：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）</span><span id="easy">天気は日替わり。3投ごとに朝、日中、夕暮れと進みます</span></p><div id="stages"></div><button class="sub" id="toRank3">ランキングを見る</button>
   </section>
   <section class="layer" id="rank" hidden>
     <div class="head"><h2 id="rankHead">ランキング</h2><div class="modes" id="rankMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><div id="tabs"></div><p id="rankNote"></p><ol id="rankList"></ol>
@@ -304,7 +306,7 @@ function odds() { const m = { ...timeNow().mix }, w = weatherNow().mix, c = chil
 function pickMood() { const m = odds(); let u = Math.random() * Object.values(m).reduce((a, b) => a + b); for (const k in m) if ((u -= m[k]) < 0) return k; return 'glutton'; }
 function showCond() {
   const m = odds(), top = Object.keys(SIGNS).sort((a, b) => m[b] - m[a])[0];
-  $('cond').innerHTML = ''; for (const [t, x] of [['b', `${stage.name}　${s.live ? timeNow().clock + '　' : ''}${timeNow().name}・${weatherNow().name}`], ['span', SIGNS[top]], ...(s.pro ? [['span', wxText(wx()) + (wx().usual ? '（平年）' : '')], ['span', wxSign()]] : [])]) { const e = document.createElement(t); e.textContent = x; $('cond').append(e); }
+  $('cond').innerHTML = ''; for (const [t, x] of [['b', `${stage.name}　${s.live ? timeNow().clock + '　' : ''}${timeNow().name}・${weatherNow().name}`], ['span', SIGNS[top]], ...(s.pro ? [...(dayAt(s.stage) ? [['span', '予報：' + dayAt(s.stage).name]] : []), ['span', wxText(wx()) + (wx().usual ? '（平年）' : '')], ['span', wxSign()]] : [])]) { const e = document.createElement(t); e.textContent = x; $('cond').append(e); }
   $('lureCond').textContent = $('cond').firstChild.textContent + '：' + SIGNS[top] + (s.pro ? `。${wxText(wx())}。${wxSign()}` : '');
 }
 function scare(f, why) { f.flee = 1.5; f.interest = 0; f.away = f.x >= s.lure.x ? 1 : -1; if (why) call(why, false, 0.8); }
@@ -341,7 +343,32 @@ function waterOf(days, q) {
   for (const x of d) w += (x + q.plus - w) / q.lag;
   return Math.max(1, w);   // 凍った湖では釣れないので、1度より下げない
 }
-const LIVE = 'bass-no1-live', FRESH = 30 * 60e3, OLD = 6 * 3600e3;   // 30分ごとに取り直し、取れなければ6時間前のものまで使う
+// 一日の天気（プロ）。現地の6〜17時の予報を、一日の9投に割り当てる。予報の言い方も同じ9つから作るので、釣りの間に必ずそのとおりに変わる
+const DAY = 9, kindOf = c => { const n = skyOf(c).name; return /雨/.test(n) ? '雨' : n; };
+function forecast(h, date, water) {
+  const slots = Array.from({ length: DAY }, (_, i) => h.time.indexOf(`${date}T${String(6 + Math.floor(i * 12 / DAY)).padStart(2, '0')}:00`)).map(i => ({ air: h.temperature_2m[i], code: h.weather_code[i], wind: h.wind_speed_10m[i], press: h.pressure_msl[i] - h.pressure_msl[i - 6], water }));
+  const day = h.time.map((x, i) => i).filter(i => h.time[i].startsWith(date) && +h.time[i].slice(11, 13) >= 6 && +h.time[i].slice(11, 13) < 18), rain = day.reduce((a, i) => a + h.precipitation_probability[i], 0) / day.length;
+  const codes = slots.map(q => q.code); return { slots, name: sayDay(codes), code: codes.find(c => skyOf(c).name === most(codes.map(q => skyOf(q).name))), rain: Math.round(rain / 10) * 10 };
+}
+const most = a => a.reduce((x, y) => a.filter(q => q === y).length > a.filter(q => q === x).length ? y : x, a[0]);
+// 「晴れ」「くもりのち雨」「晴れ一時雨」「くもり時々晴れ」のように言う
+function sayDay(codes) {
+  const a = codes.map(kindOf), n = a.length, call = k => most(codes.filter(c => kindOf(c) === k).map(c => skyOf(c).name)), num = (l, k) => l.filter(q => q === k).length; let best = null;
+  if (a.every(k => k === a[0])) return call(a[0]);
+  for (let i = 2; i <= n - 2; i++) { const p = a.slice(0, i), q = a.slice(i), x = most(p), y = most(q), miss = n - num(p, x) - num(q, y); if (x !== y && num(p, x) * 2 > p.length && num(q, y) * 2 > q.length && miss <= 2 && (!best || miss < best.miss)) best = { x, y, miss }; }
+  const x = most(a), rest = a.filter(k => k !== x), y = rest.find(k => k === '雨' || k === '雪') || most(rest), at = a.indexOf(y), k = num(a, y), brief = k <= 2 && a.lastIndexOf(y) - at === k - 1;
+  if (best && !(brief && n - num(a, x) <= best.miss)) return `${call(best.x)}のち${call(best.y)}`;
+  return `${call(x)}${brief ? '一時' : '時々'}${call(y)}`;
+}
+// 前の1投から天気が変わったときの知らせ
+function skyTurn(a, b) {
+  const x = skyOf(a).name, y = skyOf(b).name, W = ['小雨', '雨', '雷雨']; if (x === y) return '';
+  if (W.includes(x) && W.includes(y)) return y === '雷雨' ? '雷が鳴りだした' : W.indexOf(y) > W.indexOf(x) ? '雨が強くなった' : '雨が弱まった';
+  if (y === '雷雨') return '雷雨になった'; if (/雨|雪/.test(y)) return `${y}が降ってきた`;
+  if (/雨/.test(x)) return `雨が上がって、${y}になった`; if (x === '雪') return `雪がやんで、${y}になった`;
+  return { 晴れ: '晴れてきた', くもり: 'くもってきた', 霧: '霧が出てきた' }[y];
+}
+const LIVE = 'bass-no1-live3', FRESH = 30 * 60e3, OLD = 6 * 3600e3;   // 30分ごとに取り直し、取れなければ6時間前のものまで使う
 let live = null, asking = null, askedAt = -1e9;
 async function loadLive() {
   live = live || store.get(LIVE, null);
@@ -351,12 +378,13 @@ async function loadLive() {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
     try {
       const keys = Object.keys(PLACES), at = i => keys.map(k => PLACES[k].at[i]).join();
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${at(0)}&longitude=${at(1)}&current=temperature_2m,weather_code,wind_speed_10m&hourly=pressure_msl&past_hours=6&forecast_hours=1&daily=temperature_2m_mean&past_days=60&forecast_days=1&timezone=Asia%2FTokyo&wind_speed_unit=ms`, { signal: stop.signal, credentials: 'omit' });
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${at(0)}&longitude=${at(1)}&current=temperature_2m,weather_code,wind_speed_10m&hourly=pressure_msl,weather_code,wind_speed_10m,temperature_2m,precipitation_probability&past_hours=24&forecast_hours=24&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min&past_days=60&forecast_days=1&timezone=Asia%2FTokyo&wind_speed_unit=ms`, { signal: stop.signal, credentials: 'omit' });
       if (!r.ok) throw new Error(r.status);
       const list = await r.json(), data = {};
       keys.forEach((k, i) => {
-        const c = list[i].current, p = list[i].hourly.pressure_msl.filter(Number.isFinite), v = { air: c.temperature_2m, code: c.weather_code, wind: c.wind_speed_10m, press: p.length > 1 ? p.at(-1) - p[0] : 0, water: waterOf(list[i].daily.temperature_2m_mean, PLACES[k]) };
-        if (!Object.values(v).every(Number.isFinite)) throw new Error('値が足りない'); data[k] = v;
+        const c = list[i].current, h = list[i].hourly, d = list[i].daily, n = h.time.indexOf(c.time.slice(0, 13) + ':00'), v = { air: c.temperature_2m, code: c.weather_code, wind: c.wind_speed_10m, press: h.pressure_msl[n] - h.pressure_msl[n - 6], water: waterOf(d.temperature_2m_mean, PLACES[k]) };
+        const day = { ...forecast(h, c.time.slice(0, 10), v.water), lo: d.temperature_2m_min.at(-1), hi: d.temperature_2m_max.at(-1) };
+        if (![...Object.values(v), day.code, day.rain, day.lo, day.hi, ...day.slots.flatMap(q => Object.values(q))].every(Number.isFinite)) throw new Error('値が足りない'); data[k] = { ...v, day };
       });
       live = { at: Date.now(), data }; store.set(LIVE, live);
     } catch (e) {} finally { clearTimeout(timer); asking = null; showWx(); if (s.pro && s.phase === 'ready') showCond(); }
@@ -364,9 +392,11 @@ async function loadLive() {
 }
 // その釣り場のいまの条件。取れていなければ平年の値（usual）
 function wxAt(k) {
-  const v = live && Math.abs(Date.now() - live.at) < OLD && live.data?.[k]; if (v) return v;
+  const v = live && Math.abs(Date.now() - live.at) < OLD && live.data?.[k]; if (v) return s.live ? v : v.day.slots[slotNow()];   // ライブはいまの、プロは一日の予報のうち、この1投の天気
   const m = new Date().getMonth(); return { air: PLACES[k].air[m], water: PLACES[k].water[m], wind: 2, press: 0, code: [0, 3, 61, 0][s.weather], usual: true };
 }
+const slotNow = () => s.slot || 0;   // 構えたときに決め（下の begin）、次に構えるまでは天気を変えない
+const dayAt = k => s.pro && !s.live && !wxAt(k).usual ? live.data[k].day : null;
 const wx = () => wxAt(s.stage);
 const weatherNow = () => s.pro ? skyOf(wx().code) : WEATHERS[s.weather];
 const wxText = v => `気温${v.air.toFixed(1)}℃・推定水温${v.water.toFixed(1)}℃・風${v.wind.toFixed(0)}m`;
@@ -511,6 +541,7 @@ function call(text, hot, sec) {
 function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
 function reset() {
+  s.slot = s.casts % DAY;   // この1投の天気。表示やバスの出方より先に決める
   if (s.pro) loadLive();
   showCond();
   const part = s.live ? timeNow().name : '', turned = s.live ? !!s.part && s.part !== part : s.casts > 0 && s.casts % SPAN === 0 && s.turned !== s.casts; s.part = part;   // 時間帯が変わった最初の1回だけ、ルアーの見直しを勧める
@@ -524,7 +555,8 @@ function reset() {
   Object.assign(s.lure, { x: tip.x, y: tip.y + LINE, vx: 0, vy: 0, twitch: 0, flow: 0 });
   worm.place(tip.x, tip.y + LINE, WORM_CM * cmW());
   setPhase('ready');
-  if (turned) hint(`${timeNow().name}になった。ルアーを見直そう`);
+  const day = s.casts > 0 && s.skyAt !== s.casts && dayAt(s.stage), sky = day ? skyTurn(day.slots[(s.casts - 1) % DAY].code, day.slots[s.casts % DAY].code) : ''; s.skyAt = s.casts;
+  if (turned || sky) hint([turned && `${timeNow().name}になった`, sky, turned && !sky && 'ルアーを見直そう'].filter(Boolean).join('。'));
 }
 const held = () => s.phase === 'fight' || !!s.cut;   // バスがルアーをくわえている
 function lose(why, tip) { $('why').textContent = why; $('tip').textContent = tip; s.hold = false; setPhase('lost'); if (!s.cut) sound('miss'); }
@@ -620,7 +652,8 @@ for (const id of ['again', 'retry']) $(id).addEventListener('click', e => { if (
 const modeNow = () => s.live ? 'ライブ' : s.pro ? 'プロ' : '';
 function setMode(m) { s.pro = !!m; s.live = m === 'ライブ'; s.part = ''; if (s.pro) loadLive(); }
 for (const [id, m] of [['start', ''], ['startPro', 'プロ'], ['startLive', 'ライブ']]) $(id).addEventListener('click', () => setMode(m));
-const pressMode = (id, m) => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.m === m); };
+const pressMode = (id, m) => { $(id).closest('section').dataset.m = m;   // 画面の色もモードで変える
+  for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.m === m); };
 for (const b of $('stageMode').children) b.addEventListener('click', () => { b.blur(); setMode(b.dataset.m); sound('tick'); openStage(); });
 for (const id of ['start', 'startPro', 'startLive', 'move', 'move2']) $(id).addEventListener('click', e => { if (s.phase !== 'title' && s.t < 0.9) return; e.currentTarget.blur(); openStage(); });
 $('placeBtn').addEventListener('click', e => { e.currentTarget.blur(); if (s.phase === 'ready') openStage(); });
@@ -828,10 +861,11 @@ function rows(el, list, full) {   // full なら、釣ったときの状況も�
     return li;
   }));
 }
+let showLocal = () => {};   // 手元の確認用。ランキングにつながらないときも、名前つきで出す
 function recordCatch(cm) {
   const rec = { cm, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
   store.set(KEY, all);
-  if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: where(r), now: r === rec }))); return; }
+  if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); $('nameForm').hidden = !!myName; showLocal = () => rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: where(r), now: r === rec }))); showLocal(); return; }
   const id = Date.now().toString(36) + '-' + Array.from({ length: 10 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
   store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
   $('best').replaceChildren(); $('nameForm').hidden = !!myName;
@@ -876,8 +910,8 @@ function showTabs() {
 function showRank() {
   pressMode('rankMode', board);
   if (!server) {
-    const list = mine(board).filter(r => !tab || r.stage === tab).slice(0, 10); $('rankNote').textContent = list.length ? 'この端末の記録です' : 'まだ記録がありません';
-    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, name: tab || r.stage || '前の湖', lure: r.lure, cond: r.cond, at: r.at })), true); return;
+    const list = mine(board).filter(r => !tab || r.stage === tab).slice(0, 10); $('rankNote').textContent = list.length ? '試遊版：この端末の記録だけが出ます' : 'まだ記録がありません';
+    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: tab ? r.lure : where({ ...r, stage: r.stage || '前の湖' }), cond: r.cond, at: r.at })), true); return;
   }
   if (!ranking) return;
   const all = boardOf(board), q = tab ? all.stages?.[tab] || EMPTY : all;
@@ -885,12 +919,12 @@ function showRank() {
   rows($('rankList'), q.top.map((r, i) => ({ ...r, lure: tab ? r.lure : where(r), no: i + 1, now: r.name === myName })), true);
 }
 async function openRank() {
-  $('rank').hidden = false; $('rename').value = myName; $('renameForm').hidden = !server;
+  $('rank').hidden = false; $('rename').value = myName; 
   showTabs(); showRank(); if (!server) return;
   if (!ranking) $('rankNote').textContent = '読み込んでいます…';
   try { await sending; ranking = await server('getRanking', myName); showRank(); } catch (e) { $('rankNote').textContent = '読み込めませんでした。電波のよいところで開き直してください'; }
 }
-$('nameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('name'))) { $('nameForm').hidden = true; flush(); } });
+$('nameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('name'))) { $('nameForm').hidden = true; if (server) flush(); else showLocal(); } });
 $('renameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('rename'))) { ranking = null; openRank(); } });
 for (const id of ['toRank', 'toRank2', 'toRank3']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); tab = id === 'toRank2' ? stage.name : ''; board = id === 'toRank' ? '' : modeNow(); openRank(); });
 for (const b of $('rankMode').children) b.addEventListener('click', () => { b.blur(); board = b.dataset.m; showRank(); });
@@ -911,16 +945,16 @@ function openStage() {
   $('stage').hidden = false; const now = $('stages').querySelector(`[data-k=${s.stage}]`); if (now) now.focus({ preventScroll: true });
 }
 function showWx() {
-  $('wxNote').hidden = !s.pro; if (!s.pro) return;
-  $('wxNote').firstChild.textContent = asking ? '現地の天気を調べています…' : wxAt('biwa').usual ? '天気を取れなかったので、平年の値です' : (s.live ? `現地はいま${liveTime().clock}（${liveTime().name}）。水温は推定です` : '現地のいまの天気。水温は気温からの推定です');
-  for (const b of $('stages').children) { const e = b.querySelector('.wx'), v = wxAt(b.dataset.k); if (s.pro && !asking) b.firstChild.replaceWith(photo(STAGES[b.dataset.k]));
-    if (e) e.textContent = `${skyOf(v.code).name} ${v.air.toFixed(1)}℃・推定水温${v.water.toFixed(1)}℃`; }
+  const note = $('wxNote').children; note[0].textContent = modeNow() || 'ノーマル'; $('wxFrom').hidden = !s.pro; $('easy').hidden = s.pro; if (!s.pro) { note[1].textContent = '合わせがやさしく、気軽に遊べます'; return; }
+  note[1].textContent = asking ? '現地の天気を調べています…' : wxAt('biwa').usual ? '天気を取れなかったので、平年の値です' : s.live ? `現地はいま${liveTime().clock}（${liveTime().name}）。水温は推定です` : '現地の今日の予報。釣る間に天気も変わります';
+  for (const b of $('stages').children) { const e = b.querySelector('.wx'), v = wxAt(b.dataset.k), d = dayAt(b.dataset.k); if (s.pro && !asking) b.firstChild.replaceWith(photo(STAGES[b.dataset.k]));
+    if (e) e.textContent = d ? `${d.name}・降水確率${d.rain}%\n${Math.round(d.lo) + 0}〜${Math.round(d.hi) + 0}℃・推定水温${v.water.toFixed(1)}℃` : `${skyOf(v.code).name} ${v.air.toFixed(1)}℃・推定水温${v.water.toFixed(1)}℃`; }
 }
 function pickStage(k) { if (STAGES[k].soon) return; stage = STAGES[k]; store.set(STAGE, k); $('stage').hidden = true; sound('tick'); begin(); }
 // 選ぶ画面の絵。ゲームと同じ景色を、小さな画面に描く
 function photo(q) {
   const c = document.createElement('canvas'), keep = [g, W, H, stage, s.cam]; c.width = 300; c.height = 260;
-  [g, W, H, stage, s.cam] = [c.getContext('2d'), 300, 260, q, { x: q.shot, surf: 0.42 }]; const w = s.pro ? skyOf(wx().code).name : ''; if (s.live) { const a = liveTime(); scene(a, w); shade(a, w, Y(0)); } else scene(TIMES[1], w); [g, W, H, stage, s.cam] = keep; return c;
+  [g, W, H, stage, s.cam] = [c.getContext('2d'), 300, 260, q, { x: q.shot, surf: 0.42 }]; const w = s.pro ? skyOf((dayAt(s.stage) || wx()).code).name : ''; if (s.live) { const a = liveTime(); scene(a, w); shade(a, w, Y(0)); } else scene(TIMES[1], w); [g, W, H, stage, s.cam] = keep; return c;
 }
 
 /* ---------- ルアーを選ぶ ---------- */
