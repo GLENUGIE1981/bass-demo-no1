@@ -57,7 +57,14 @@ li.now{color:var(--red)}
 #rank h2{margin:0;font-size:25px;color:var(--ink)}
 #rankList{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;padding:8px 16px;background:var(--paper);border-radius:14px}
 #rankList li{padding:7px 0;border-bottom:1px solid #e3d3a6;font-size:18px}#rankList li:last-child{border:0}
-#closeRank{flex:none}#toRank3{flex:none;padding-top:8px;padding-bottom:8px}
+#rank>.pair,#note>*{flex:none}#rankList .go{cursor:pointer}#rankList .go .cm{position:relative;padding-right:16px;text-align:right}#rankList .go .cm::after{content:'›';position:absolute;right:0;top:0;opacity:.6}#rankList .cm small{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--ink);opacity:.75}#rank .head #rankNote{flex:1}#rankBy button{min-height:34px;min-width:52px}#rankList button.who{all:unset;pointer-events:auto;touch-action:pan-y;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}#rankList button.who:focus-visible{outline:3px solid var(--ink)}
+#tally{width:auto;min-height:0;margin:2px 0 0;padding:3px 0;background:none;box-shadow:none;color:#12594f;font-size:15px;line-height:1.3;text-align:left;text-decoration:underline;text-underline-offset:3px}#tally:active{transform:none;box-shadow:none}
+#note{display:flex;flex-direction:column;gap:10px;background:linear-gradient(#f3dfae,#d9b877);pointer-events:auto}#note h2{margin:0;font-size:25px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sum{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;margin:0;padding:9px 12px;background:var(--ink);color:var(--paper);border-radius:14px;text-align:center;font-size:12px;font-weight:900;line-height:1.3}#sum b{display:block;font-size:21px;line-height:1.2;color:var(--sun);font-variant-numeric:tabular-nums;white-space:nowrap}#sum p{grid-column:1/-1;margin:0;font-size:13px}
+#picks{display:flex;gap:7px}#picks select{flex:1;min-width:0;height:44px;padding:0 6px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:900 16px "Zen Kaku Gothic New",sans-serif;pointer-events:auto;touch-action:manipulation}
+#note #noteList{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;list-style:none;margin:0;padding:4px 14px;background:var(--paper);border-radius:14px}
+#noteList li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #e3d3a6;font-weight:900}#noteList li:last-child{border:0}#noteList b{flex:none;width:5.1em;white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums}#noteList .top b{color:var(--red)}#noteList b small{line-height:1.35;color:var(--ink)}#noteList b .max{color:var(--red);font-weight:900;opacity:1}#noteList span{flex:1;min-width:0;font-size:15px;line-height:1.35}#noteList small{display:block;font-size:12px;font-weight:500;white-space:pre-line;word-break:keep-all;opacity:.8}#noteList em{flex:none;font-style:normal;font-size:12px;opacity:.7}#noteList i{margin-left:6px;padding:0 6px;border-radius:6px;background:#12594f;color:#fff;font:900 11px/1.5 "Zen Kaku Gothic New",sans-serif}#noteList i.live{background:#22305e}#noteList .more{justify-content:center}#noteList .more button{min-height:42px;touch-action:pan-y}
+#toRank3{flex:none;padding-top:8px;padding-bottom:8px}
 #tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:9px 7px}#tabs button{min-height:40px;padding:0;font-size:16px}#tabs [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
 #rankList li{flex-wrap:wrap}li .st{flex:1 0 100%;margin-top:-11px;padding-left:59px;white-space:pre-line;word-break:keep-all;font-size:12px;font-weight:500;line-height:1.35;color:var(--ink);opacity:.75}
 li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--ink);opacity:.75}
@@ -88,13 +95,14 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
 #stages span{display:block;text-wrap:balance}#stages .my{color:#b3271a}
 #stages button:disabled{opacity:.55;box-shadow:none}
 .head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}.layer .head h2{font-size:23px;white-space:nowrap}.modes{display:flex;gap:5px}.modes button{width:auto;min-height:38px;padding:0 9px;font-size:14px;white-space:nowrap}.modes [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
-#clock{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums;line-height:1}#clock i{display:block;width:max-content;margin:0 auto 3px;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;font:900 11px/1.4 "Zen Kaku Gothic New",sans-serif}#hud #clock b{font-size:20px}.dark #hud{color:var(--paper);text-shadow:0 0 6px var(--ink)}
+#clock{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums;line-height:1}#clock i{display:block;width:max-content;margin:0 auto 3px;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;font:900 11px/1.4 "Zen Kaku Gothic New",sans-serif}#hud #clock b{font-size:20px}.dark :is(#hud,#temps){color:var(--paper);text-shadow:0 0 6px var(--ink)}
+#temps:not([hidden])~#call{top:calc(env(safe-area-inset-top) + 68px)}#temps{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 44px);display:flex;justify-content:space-between;font-size:14px;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums}
 #modes2 button{flex:1;min-height:56px;padding:0;background:#12594f;box-shadow:0 5px 0 #08332d;font-size:18px;line-height:1.25}#modes2 #startLive{background:#22305e;box-shadow:0 5px 0 #0f1734}#modes2 small,#start small{display:block;font-size:12px;line-height:1.2}#start{line-height:1.2}
 #wxNote{flex:none;margin:-4px 0 0;font-size:12px;line-height:1.4;font-weight:900}#wxNote a{color:inherit;pointer-events:auto}#wxNote b{display:inline-block;margin-right:7px;padding:0 9px;border-radius:7px;background:var(--ink);color:var(--sun);font-weight:900}#wxNote [hidden]{display:none}
 #stage[data-m="プロ"],#rank[data-m="プロ"]{background:linear-gradient(#1d8a78,#0f4f46)}#stage[data-m="ライブ"],#rank[data-m="ライブ"]{background:linear-gradient(#3a4c8c,#18224a)}
 :is(#stage,#rank):not([data-m=""]){color:#fff}:is(#stage,#rank):not([data-m=""]) #rankList{color:var(--ink)}:is(#stage,#rank):not([data-m=""]) h2{color:#fff}:is(#stage,#rank):not([data-m=""]) button.sub,:is(#stage,#rank):not([data-m=""]) #stages button{box-shadow:0 4px 0 rgba(0,0,0,.4)}
 :is(#stage,#rank):not([data-m=""]) :is(.modes,#tabs) [aria-pressed=true],:is(#stage,#rank):not([data-m=""]) #wxNote b{background:var(--sun);color:var(--ink)}:is(#stage,#rank):not([data-m=""]) button:focus-visible{outline-color:var(--sun)}
-@media (max-height:640px){#cond{margin-top:6px;padding:5px 14px;line-height:1.25}#cond b{font-size:17px}#cond span{font-size:13px}#stage{gap:7px;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}#stages{gap:6px}#stages .tx{padding-top:1px;padding-bottom:1px;font-size:12px;line-height:1.25}#stages b{font-size:18px}#toRank3{min-height:38px;padding-top:4px;padding-bottom:4px;font-size:16px}}
+@media (max-height:640px){#card{margin-bottom:9px;padding:5px 16px}#card #bestHead{line-height:1.3}#card #tally{margin:0;padding:1px 0}#card #best li{padding:0;line-height:1.3}#cond{margin-top:6px;padding:5px 14px;line-height:1.25}#cond b{font-size:17px}#cond span{font-size:13px}#stage{gap:7px;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}#stages{gap:6px}#stages .tx{padding-top:1px;padding-bottom:1px;font-size:12px;line-height:1.25}#stages b{font-size:18px}#toRank3{min-height:38px;padding-top:4px;padding-bottom:4px;font-size:16px}}
 #stages .wx{color:#12594f;font-weight:900;white-space:pre-line}
 #moved{display:grid;align-content:center;text-align:center;background:linear-gradient(#ffcf5c,#ff9a4b);pointer-events:auto}
 #moved h2{margin:0;font-size:34px}#moved p{margin:14px 0 22px;font-weight:900}#moved .tip{margin:18px 0 30px;font-size:14px}
@@ -109,6 +117,7 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
   <canvas id="c" aria-label="ゲーム画面"></canvas>
   <div class="layer" id="play" hidden>
     <div id="hud"><span>距離 <b id="dist">0.0</b> m</span><span id="clock" hidden><i>LIVE</i><b></b></span><span><span id="depthLabel">水深</span> <b id="depth">0.0</b> m</span></div>
+    <div id="temps" hidden><span></span><span></span></div>
     <div id="cond" hidden></div>
     <div id="call" class="big" hidden></div>
     <div id="gauge" hidden><p id="glabel"></p><div id="track"><div id="fill"></div></div></div>
@@ -121,12 +130,12 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
       <ol id="how"></ol>
       <button id="start">釣りを始める<small>ノーマルモード</small></button>
       <div class="pair" id="modes2"><button id="startPro">プロフェッショナル<small>現地の今日の予報を読んで</small></button><button id="startLive">ライブ<small>時刻も空も、現地のいま</small></button></div>
-      <div class="pair"><button class="sub" id="toRank">ランキング</button><button class="sub" id="mute"></button></div>
+      <div class="pair"><button class="sub" id="toRank">ランキング</button><button class="sub" id="toNote">釣果ノート</button><button class="sub" id="mute"></button></div>
     </div>
   </section>
   <section class="layer" id="result" hidden>
     <h2 id="rankName"></h2><div id="size" class="big"><span id="cm">0.0</span><small> cm</small></div><p class="line"><b id="place"></b><span id="weight"></span></p><p id="mood"></p>
-    <div class="foot"><div id="card"><p id="bestHead"></p>
+    <div class="foot"><div id="card"><p id="bestHead"></p><button id="tally" hidden></button>
       <form class="nameForm" id="nameForm" hidden><input id="name" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="名前（10文字まで）" aria-label="ランキングに載せる名前"><button>登録</button></form>
       <ol id="best"></ol></div><div class="pair"><button id="again" class="two">同じ場所で<br>もう一度</button><button class="sub two" id="move">場所を<br>変える</button><button class="sub" id="toRank2">順位</button></div></div>
   </section>
@@ -142,9 +151,17 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
     <div class="head"><h2>釣り場</h2><div class="modes" id="stageMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><p id="wxNote"><b></b><span></span><br><span id="wxFrom">天気：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）</span><span id="easy">天気は日替わり。3投ごとに朝、日中、夕暮れと進みます</span></p><div id="stages"></div><button class="sub" id="toRank3">ランキングを見る</button>
   </section>
   <section class="layer" id="rank" hidden>
-    <div class="head"><h2 id="rankHead">ランキング</h2><div class="modes" id="rankMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><div id="tabs"></div><p id="rankNote"></p><ol id="rankList"></ol>
+    <div class="head"><h2 id="rankHead">ランキング</h2><div class="modes" id="rankMode"><button class="sub" data-m="">ノーマル</button><button class="sub" data-m="プロ">プロ</button><button class="sub" data-m="ライブ">ライブ</button></div></div><div id="tabs"></div><div class="head"><p id="rankNote"></p><div class="modes" id="rankBy"><button class="sub" data-by="cm">長さ</button><button class="sub" data-by="g">重さ</button></div></div><ol id="rankList"></ol>
     <form class="nameForm" id="renameForm"><input id="rename" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="名前（10文字まで）" aria-label="ランキングに載せる名前"><button>名前を変える</button></form>
-    <button id="closeRank">閉じる</button>
+    <div class="pair"><button class="sub" id="toNote2">自分のノート</button><button class="sub" id="closeRank">閉じる</button></div>
+  </section>
+  <section class="layer" id="note" hidden>
+    <h2 id="noteHead"></h2>
+    <div id="sum"></div>
+    <div id="picks"><select id="noteMode" aria-label="モードで絞る"></select><select id="noteStage" aria-label="釣り場で絞る"></select><select id="noteSort" aria-label="並べ方"><option value="">新しい順</option><option value="cm">大きい順</option><option value="g">重い順</option></select></div>
+    <ol id="noteList"></ol>
+    <form class="nameForm" id="noteForm" hidden><input id="noteName" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="名前（10文字まで）" aria-label="釣果ノートの名前"><button>登録</button></form>
+    <button class="sub" id="closeNote">閉じる</button>
   </section>
   <section class="layer" id="lure" hidden>
     <h2>ルアーを選ぶ</h2><p id="lureCond"></p>
@@ -288,6 +305,12 @@ const MOODS = {
   fickle: { name: '気まぐれ', note: '動きの変化に弱い', gulp: [1.1, 1.6], feint: 0.6, warp: true, deep: 1.8, roam: 2, size: [23, 38, 0], fit: () => 1.1, back: '#2d4a20', mid: '#5f8233' },
   lord: { name: '主', note: 'めったに会えない大物', gulp: 1.6, feint: 0.6, warp: true, deep: 0.9, roam: 0.6, size: [57, 16, 1.6], fit: () => 0.6, back: '#141d14', mid: '#33452a', dark: 0.45 }
 };
+// 太り具合。1 が標準で、長さが同じなら重さはこの倍率になる。性格と1匹ごとの差で決まり、プロとライブは季節でも変わる（産卵前の春に太り、産卵後の初夏に痩せ、秋に食い込む）
+// 1匹ごとの差は seed から作る。新しく乱数を引くと、ノーマルの魚の出方が公開版とずれてしまう
+const PLUMP = { glutton: 1.1, shy: 0.92, boss: 1.05, upper: 0.97, fickle: 1, lord: 1.1 }, SEASON = [1.03, 1.06, 1.1, 1.08, 0.95, 0.9, 0.93, 0.95, 1, 1.05, 1.08, 1.05], UNEVEN = 0.3;
+const plumpOf = f => f.plump ?? clamp(PLUMP[f.mood] * (s.pro ? SEASON[new Date().getMonth()] : 1) * (1 + UNEVEN * ((f.seed * 997.13) % 1 + (f.seed * 373.71) % 1 - 1)), 0.72, 1.42);
+const stdG = cm => Math.round(0.014 * cm ** 3), gramOf = (f, cm) => Math.round(0.014 * cm ** 3 * plumpOf(f));
+const build = (cm, g) => { const k = g / (0.014 * cm ** 3); return k < 0.84 ? 'ガリガリ' : k < 0.94 ? '細身' : k < 1.08 ? '標準' : k < 1.22 ? '太め' : '丸々'; };
 const deepOf = m => m.deep * (1 - 0.5 * chill() - 0.3 * heat());   // 冷たい水や暑い水では、底のほうへ寄る
 const mixOf = k => stage.mix[k] ?? 1;
 const fitOf = f => rig().fit?.[f.mood] ?? MOODS[f.mood].fit();
@@ -594,7 +617,7 @@ function press(e) {
 }
 // キーボード：スペースはクリックと同じ、上矢印は合わせ
 addEventListener('keydown', e => {
-  if (!$('rank').hidden || !$('stage').hidden || !$('lure').hidden || !$('moved').hidden || e.target.tagName === 'INPUT') return;
+  if (!$('rank').hidden || !$('note').hidden || !$('stage').hidden || !$('lure').hidden || !$('moved').hidden || e.target.tagName === 'INPUT') return;
   const space = e.code === 'Space', menu = { title: 'start', land: 'again', lost: 'retry' }[s.phase];
   if (!space && e.code !== 'ArrowUp' || e.repeat) { if (space && !menu) e.preventDefault(); return; }
   if (menu) { if (space && document.activeElement.tagName !== 'BUTTON' && s.t > 1) { e.preventDefault(); $(menu).click(); } return; }
@@ -633,7 +656,7 @@ cv.addEventListener('lostpointercapture', e => release(e, true));
 addEventListener('blur', () => { if (p0) release({ pointerId: p0.id }, true); });
 app.addEventListener('contextmenu', e => e.preventDefault());
 // 連打がダブルタップやつまむ操作と見なされて、画面が拡大するのを防ぐ。画面の左右の余白でも効くよう、ページ全体で受ける
-const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.02, free = e => !!(e.target.closest && e.target.closest('button,input,a,#rankList,#stages'));
+const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.02, free = e => !!(e.target.closest && e.target.closest('button,input,select,a,#rankList,#noteList,#stages'));
 const noZoom = e => { if (e.cancelable && !zoomed()) e.preventDefault(); };
 for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, noZoom, { passive: false });
 for (const t of ['touchstart', 'touchmove']) document.addEventListener(t, e => { if (e.touches.length > 1) noZoom(e); }, { passive: false });
@@ -800,13 +823,13 @@ function nearest() {
 }
 function land(f) {
   s.hold = false;
-  const cm = Math.round(f.size * 10) / 10;
-  $('rank').hidden = true;
+  const cm = Math.round(f.size * 10) / 10, g = gramOf(f, cm);
+  $('rank').hidden = $('note').hidden = true;
   $('rankName').textContent = ['かわいい子バス', 'ナイスサイズ！', '40アップ！', 'ランカーサイズ！', 'モンスター級！'][species().grade.filter(q => cm >= q).length];
-  $('place').textContent = stage.name + (s.pro ? '・' + modeNow() : ''); $('weight').textContent = '重さ 約' + Math.round(0.014 * cm ** 3).toLocaleString('ja-JP') + ' g';
+  $('place').textContent = stage.name + (s.pro ? '・' + modeNow() : ''); $('weight').textContent = `重さ ${g.toLocaleString('ja-JP')} g・${build(cm, g)}`;
   $('mood').textContent = (stage.fish ? species().name + '\n' : '') + `性格：${MOODS[f.mood].name}（${MOODS[f.mood].note}）`;
   setPhase('land'); sound('land', cm);
-  recordCatch(cm);
+  recordCatch(cm, g);
 }
 
 /* ---------- 記録とランキング ---------- */
@@ -853,21 +876,27 @@ function condNow() {
   const t = s.live ? liveTime() : s.sky || timeNow(), v = s.pro && wx();
   return [dayOf(Date.now()) + (s.live ? ' ' + t.clock : ''), `${t.name}・${weatherNow().name}`, ...(v ? [`気温${v.air.toFixed(1)}℃`, `水温${v.water.toFixed(1)}℃`, `風${v.wind.toFixed(0)}m${v.usual ? '（平年値）' : ''}`] : [])].join(' ');
 }
+// 太り具合を測る前の記録は、長さから計算した重さなので「約」を付ける
+const guess = r => r.g === stdG(r.cm), kilo = r => `${guess(r) ? '約' : ''}${r.g.toLocaleString('ja-JP')} g`;
 function rows(el, list, full) {   // full なら、釣ったときの状況も出す
   el.replaceChildren(...list.map(r => {
     const li = document.createElement('li'); if (r.now) li.className = 'now';
-    for (const [c, x] of [['no', r.no + '位'], ['who', r.name || ''], ['cm', Number(r.cm).toFixed(1) + ' cm']]) { const e = document.createElement('span'); e.className = c; e.textContent = x; if (c === 'who' && r.lure) { const u = document.createElement('small'); u.className = 'lu'; u.textContent = r.lure; e.append(u); } li.append(e); }
+    for (const [c, x] of [['no', r.no + '位'], ['who', r.name || ''], ['cm', full && by === 'g' ? kilo(r) : Number(r.cm).toFixed(1) + ' cm']]) { const e = document.createElement(full && c === 'who' ? 'button' : 'span'); e.className = c; e.textContent = x; if (c === 'who' && r.lure) { const u = document.createElement('small'); u.className = 'lu'; u.textContent = r.lure; e.append(u); } if (c === 'cm' && full && r.g) { const u = document.createElement('small'); u.textContent = [by === 'g' ? r.cm.toFixed(1) + ' cm' : kilo(r), guess(r) ? '' : build(r.cm, r.g)].filter(Boolean).join('・'); e.append(u); } li.append(e); }
     const c = full && (r.cond || (r.at > 0 ? dayOf(r.at) : '')); if (c) { const e = document.createElement('small'); e.className = 'st'; e.textContent = c.replace(' 気温', '\n気温'); li.append(e); }
+    if (full) { li.classList.add('go'); li.addEventListener('click', () => openNote(r.name)); }   // 順位の行を押すと、その人の釣果ノートが開く
     return li;
   }));
 }
 let showLocal = () => {};   // 手元の確認用。ランキングにつながらないときも、名前つきで出す
-function recordCatch(cm) {
-  const rec = { cm, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
+const LOG = 'bass-no1-log', localLog = () => { const v = store.get(LOG, null); return Array.isArray(v) ? v : loadBest().sort((a, b) => a.at - b.at); };   // 手元の確認用。シートの代わりに、釣った魚を全部残す
+function showTally(q) { $('tally').hidden = !q; if (q) $('tally').textContent = `通算${q.total}匹目・${stage.name}で${q.place === 1 ? '自分の最大' : q.heavy ? `${q.place}番目` : `${q.place}番目の大きさ`}${q.heavy ? '・最重量！' : ''} ›`; }
+function recordCatch(cm, g) {
+  const rec = { cm, g, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
+  if (!server) { const log = [...localLog(), rec].slice(-500); store.set(LOG, log); showTally({ total: log.length, place: log.filter(r => r.stage === rec.stage && r.cm > cm).length + 1, heavy: log.length > 1 && !log.some(r => r !== rec && (r.g || stdG(r.cm)) >= g) }); } else showTally(null);
   store.set(KEY, all);
   if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); $('nameForm').hidden = !!myName; showLocal = () => rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: where(r), now: r === rec }))); showLocal(); return; }
   const id = Date.now().toString(36) + '-' + Array.from({ length: 10 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
-  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
+  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, g, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
   $('best').replaceChildren(); $('nameForm').hidden = !!myName;
   if (myName) flush(); else $('bestHead').textContent = '名前を登録すると、ランキングに載ります';
 }
@@ -882,12 +911,12 @@ function flush() {
         store.set(QUEUE, store.get(QUEUE, []).filter(r => r.id !== q[0].id));
       }
       if (!ranking) ranking = await server('getRanking', myName);
-      showResultRank();
+      showResultRank(); showTally(ranking.tally);
     } catch (e) { $('bestHead').textContent = '登録できませんでした。次に釣ったときに送り直します'; }
     finally { sending = null; }
   })();
 }
-const EMPTY = { top: [], me: null, total: 0 }, boardOf = m => (m === 'ライブ' ? ranking.live : m ? ranking.pro : ranking) || EMPTY;
+const EMPTY = { top: [], me: null, total: 0 }, boardOf = (m, key) => { const a = key === 'g' ? ranking.byG : ranking; return (m === 'ライブ' ? a?.live : m ? a?.pro : a) || EMPTY; };
 function showResultRank() {
   const all = boardOf(modeNow()), at = all.stages?.[stage.name], q = at || all, me = q.me, top = q.top.slice(0, 3)   // 釣った場所の順位を出し、総合は見出しに添える
     .map((r, i) => ({ ...r, no: i + 1, now: r.name === myName }));
@@ -903,19 +932,19 @@ function saveName(input) {
   myName = v; store.set(NAME, v); input.blur(); return true;
 }
 // 順位の画面。tab は見ている釣り場の名前で、空なら総合
-let tab = '', board = '';   // board は、順位を見ているモード（ノーマルは空）
+let tab = '', board = '', by = 'cm';   // board は、順位を見ているモード（ノーマルは空）。by は、長さ（cm）と重さ（g）のどちらで並べるか
 function showTabs() {
   $('tabs').replaceChildren(...['', ...Object.values(STAGES).map(q => q.name)].map(n => { const b = document.createElement('button'); b.className = 'sub'; b.textContent = n || '総合'; b.setAttribute('aria-pressed', n === tab); b.addEventListener('click', () => { tab = n; showTabs(); showRank(); }); return b; }));
 }
 function showRank() {
-  pressMode('rankMode', board);
+  pressMode('rankMode', board); for (const b of $('rankBy').children) b.setAttribute('aria-pressed', b.dataset.by === by);
   if (!server) {
-    const list = mine(board).filter(r => !tab || r.stage === tab).slice(0, 10); $('rankNote').textContent = list.length ? '試遊版：この端末の記録だけが出ます' : 'まだ記録がありません';
-    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: tab ? r.lure : where({ ...r, stage: r.stage || '前の湖' }), cond: r.cond, at: r.at })), true); return;
+    const list = (by === 'g' ? localLog().filter(r => modeOf(r) === board) : mine(board)).filter(r => !tab || r.stage === tab).map(r => ({ ...r, g: r.g || stdG(r.cm) })).sort((a, b) => b[by] - a[by]).slice(0, 10); $('rankNote').textContent = list.length ? '試遊版：この端末の記録だけが出ます' : 'まだ記録がありません';
+    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, g: r.g, name: myName || '名前なし', lure: tab ? r.lure : where({ ...r, stage: r.stage || '前の湖' }), cond: r.cond, at: r.at })), true); return;
   }
   if (!ranking) return;
-  const all = boardOf(board), q = tab ? all.stages?.[tab] || EMPTY : all;
-  $('rankNote').textContent = !q.total ? 'まだ記録がありません。最初の1匹を釣りましょう' : q.me ? `あなたは${q.total}人中${q.me.rank}位（${q.me.cm.toFixed(1)} cm）` : `${q.total}人が参加しています`;
+  const all = boardOf(board, by), q = tab ? all.stages?.[tab] || EMPTY : all;
+  $('rankNote').textContent = !q.total ? 'まだ記録がありません。最初の1匹を釣りましょう' : q.me ? `あなたは${q.total}人中${q.me.rank}位（${by === 'g' ? kilo(q.me) : q.me.cm.toFixed(1) + ' cm'}）` : `${q.total}人が参加しています`;
   rows($('rankList'), q.top.map((r, i) => ({ ...r, lure: tab ? r.lure : where(r), no: i + 1, now: r.name === myName })), true);
 }
 async function openRank() {
@@ -926,9 +955,48 @@ async function openRank() {
 }
 $('nameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('name'))) { $('nameForm').hidden = true; if (server) flush(); else showLocal(); } });
 $('renameForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('rename'))) { ranking = null; openRank(); } });
-for (const id of ['toRank', 'toRank2', 'toRank3']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); tab = id === 'toRank2' ? stage.name : ''; board = id === 'toRank' ? '' : modeNow(); openRank(); });
+for (const id of ['toRank', 'toRank2', 'toRank3']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); tab = id === 'toRank2' ? stage.name : ''; board = id === 'toRank' ? '' : modeNow(); by = 'cm'; openRank(); });
 for (const b of $('rankMode').children) b.addEventListener('click', () => { b.blur(); board = b.dataset.m; showRank(); });
+for (const b of $('rankBy').children) b.addEventListener('click', () => { b.blur(); by = b.dataset.by; showRank(); $('rankList').scrollTop = 0; });
 $('closeRank').addEventListener('click', e => { e.currentTarget.blur(); $('rank').hidden = true; });
+
+/* ---------- 釣果ノート ---------- */
+// 1人が釣った魚を全部見せる。シートから読むので、機種を変えても同じ名前なら続きになる
+const PAGE = 100, OLD_LAKE = '前の湖';   // 一度に並べる数。釣り場の印がない古い記録は「前の湖」
+let book = null, shown = PAGE, turn = 0;
+async function openNote(name) {
+  const my = ++turn, say = x => { $('sum').hidden = $('picks').hidden = true; $('noteList').replaceChildren(Object.assign(document.createElement('li'), { textContent: x })); };
+  book = null; shown = PAGE; $('note').hidden = false; $('noteForm').hidden = !!name || !!myName; $('noteHead').textContent = name ? name + 'の釣果ノート' : '釣果ノート';
+  if (server && !name) return say('名前を登録すると、釣った魚が全部ここに残ります');
+  say('読み込んでいます…');
+  try {
+    if (server && name === myName && store.get(QUEUE, []).length) flush(); await sending;   // まだ送っていない魚も載せる
+    const list = server ? (await server('getNotebook', name)).list : localLog();
+    if (my !== turn) return;   // 待つ間に、ほかの人のノートを開いた
+    book = list.map((r, i) => ({ ...r, no: i + 1, g: r.g || stdG(r.cm), stage: r.stage || OLD_LAKE, mode: modeOf(r) }));
+    const fill = (id, all, l) => $(id).replaceChildren(...[['*', all], ...l].map(([v, x]) => new Option(x, v))), lakes = [...Object.values(STAGES).map(q => q.name), OLD_LAKE].filter(n => book.some(r => r.stage === n));
+    fill('noteMode', '全モード', [['', 'ノーマル'], ['プロ', 'プロ'], ['ライブ', 'ライブ']]); fill('noteStage', '全釣り場', lakes.map(n => [n, n])); $('noteSort').value = ''; showNote();
+  } catch (e) { if (my === turn) say('読み込めませんでした。電波のよいところで開き直してください'); }
+}
+function showNote() {
+  const m = $('noteMode').value, p = $('noteStage').value, list = book.filter(r => (m === '*' || r.mode === m) && (p === '*' || r.stage === p)), big = list.reduce((a, r) => Math.max(a, r.cm), 0), el = (tag, x, c) => Object.assign(document.createElement(tag), { textContent: x, className: c || '' });
+  const kinds = {}; for (const r of list) if (r.lure) { const k = r.lure.split(' ')[0]; kinds[k] = (kinds[k] || 0) + 1; }   // オモリの違いは分けずに数える
+  const fav = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0], kg = list.reduce((a, r) => a + r.g, 0) / 1000, heavy = list.reduce((a, r) => Math.max(a, r.g), 0);
+  $('sum').hidden = $('picks').hidden = !book.length;
+  $('sum').replaceChildren(...[['釣った数', `${list.length}匹`], ['自己ベスト', big ? big.toFixed(1) + 'cm' : '—'], ['最重量', heavy ? heavy.toLocaleString('ja-JP') + 'g' : '—']].map(([n, v]) => { const e = el('div', n); e.append(el('b', v)); return e; }), ...(fav ? [el('p', `合計${kg.toFixed(1)}kg・得意ルアーは${fav[0]}（${fav[1]}匹）`)] : list.length ? [el('p', `合計${kg.toFixed(1)}kg`)] : []));
+  if (!list.length) return $('noteList').replaceChildren(el('li', book.length ? 'この条件の魚は、まだいません' : 'まだ魚がいません。最初の1匹を釣りましょう'));
+  const sorted = [...list].sort($('noteSort').value ? (a, b) => b[$('noteSort').value] - a[$('noteSort').value] || b.no - a.no : (a, b) => b.no - a.no);
+  $('noteList').replaceChildren(...sorted.slice(0, shown).map(r => {
+    const li = el('li', '', r.cm === big ? 'top' : ''), x = el('span', r.stage); if (r.mode) x.append(el('i', r.mode, r.mode === 'ライブ' ? 'live' : ''));
+    x.append(el('small', [r.lure, (r.cond || (r.at > 0 ? dayOf(r.at) : '')).replace(' 気温', '\n気温')].filter(Boolean).join('\n'))); const size = el('b', r.cm.toFixed(1) + ' cm'), plain = guess(r);
+    size.append(el('small', kilo(r), r.g === heavy ? 'max' : '')); if (!plain) size.append(el('small', build(r.cm, r.g))); li.append(size, x, el('em', r.no + '匹目')); return li;
+  }));
+  if (sorted.length > shown) { const li = el('li', '', 'more'), b = el('button', `続きを見る（あと${sorted.length - shown}匹）`, 'sub'); b.addEventListener('click', () => { const y = $('noteList').scrollTop; shown += PAGE; showNote(); $('noteList').scrollTop = y; }); li.append(b); $('noteList').append(li); }
+}
+for (const id of ['noteMode', 'noteStage', 'noteSort']) $(id).addEventListener('change', () => { shown = PAGE; showNote(); $('noteList').scrollTop = 0; $(id).blur(); });
+for (const id of ['toNote', 'toNote2', 'tally']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); openNote(myName); });
+$('noteForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('noteName'))) { $('nameForm').hidden = true; if (server) flush(); openNote(myName); } });
+$('closeNote').addEventListener('click', e => { e.currentTarget.blur(); turn++; $('note').hidden = true; });
 
 /* ---------- 釣り場を選ぶ ---------- */
 const STAGE = 'bass-no1-stage';
@@ -1238,7 +1306,7 @@ function takeAway(dt) {
 }
 
 function fight(dt) {
-  const f = s.target, l = s.lure, str = strength(f), pull = str * (0.4 + 0.6 * s.stamina);
+  const f = s.target, l = s.lure, str = clamp(strength(f) * (s.pro ? 1 + 0.6 * (plumpOf(f) - 1) : 1), 0, 1), pull = str * (0.4 + 0.6 * s.stamina);
   if ((s.runT -= dt) <= 0) {
     s.run = !s.run; s.runT = (s.run ? rnd(0.9, 1.9) : rnd(1.2, 2.2)) / (stage.quick || 1);
     if (s.run && str > 0.25) { call('走る！', false, 0.6); sound('run'); }
@@ -1289,8 +1357,8 @@ function bassPic(mood, open, small) {
   q.globalAlpha = 1; q.globalCompositeOperation = 'destination-in'; put();
   return bassTex[key] = c;
 }
-// phase, bend は体のしなり（頭は動かず、尾ほど大きい）。haze は水のかすみ、fat は体高の倍率
-function drawFish(len, dir, { phase = 0, bend = 0, open = false, mood, haze = 0, fat = 1 }) {
+// phase, bend は体のしなり（頭は動かず、尾ほど大きい）。haze は水のかすみ、fat は体高の倍率、plump は太り具合（頭と尾はそのままで、胴だけふくらむ）
+function drawFish(len, dir, { phase = 0, bend = 0, open = false, mood, haze = 0, fat = 1, plump = 1 }) {
   const px = len * cv.width / W, small = px < 560, im = bassPic(mood, open, small); if (!im) return;
   const k = Math.min(1, px / BASS.len), n = 30, sw = im.width / n, w = BASS.w / n * k, h = BASS.h * k;
   wg.clearRect(0, 0, water.width, water.height); wg.imageSmoothingQuality = 'high'; wg.globalCompositeOperation = 'source-over';
@@ -1298,7 +1366,7 @@ function drawFish(len, dir, { phase = 0, bend = 0, open = false, mood, haze = 0,
   for (let i = n - 1; i >= 0; i--) {   // 手前や奥へ曲がったぶん、横幅が縮んで見える
     const u = 1 - (i + 0.5) / n, slope = bend * Math.max(0, u - 0.28) * Math.cos(phase - u * 5), d = w / Math.hypot(1, slope); x -= d; cols.push([i, x, d, slope]);
   }
-  for (const [i, x, d] of cols) wg.drawImage(im, i * sw, 0, sw, im.height, x, 0, d + 0.6, h);
+  for (const [i, x, d] of cols) { const u = 1 - (i + 0.5) / n, b = 1 + 0.85 * (plump - 1) * Math.sin(Math.PI * clamp((u - 0.16) / 0.66, 0, 1)); wg.drawImage(im, i * sw, 0, sw, im.height, x, h * 0.44 * (1 - b), d + 0.6, h * b); }
   wg.globalCompositeOperation = 'source-atop';
   if (bend) for (const [, x, d, slope] of cols) { wg.fillStyle = slope > 0 ? `rgba(255,255,230,${Math.min(0.16, slope * 0.16)})` : `rgba(6,20,16,${Math.min(0.3, -slope * 0.3)})`; wg.fillRect(x, 0, d, h); }
   if (haze) { wg.fillStyle = `rgba(${stage.haze},${haze})`; wg.fillRect(0, 0, BASS.w * k, h); }
@@ -1829,7 +1897,7 @@ function draw() {
   else if (held()) { const q = Math.max(0.15, Math.abs(s.target.face)); worm.draw(x => lx + (X(x) - lx) * q, Y, m); }   // くわえられたら魚の後ろに隠れる
   for (const f of s.fish) onFish(f, (hooked, dir) => {
     const q = Math.min(1, f.interest * 1.3), calmly = !hooked && f !== s.target; see = q + (1 - q) * stage.clear * (1 - 0.8 * gloom()); if (calmly) g.globalAlpha = 0.3 + 0.7 * Math.min(1, see * 1.1);   // 濁った湖では、寄ってくるまで影しか見えない
-    drawFish(fishLen(f), dir, { phase: s.clock * (hooked ? 16 : 5 + f.interest * 4) + f.seed, bend: calm ? 0.4 : hooked ? 1.7 : 1.1, open: hooked || (eaten && f === s.target), mood: f.mood, haze: calmly ? 0.9 * (1 - see) : 0, fat: fatOf(f) });
+    drawFish(fishLen(f), dir, { phase: s.clock * (hooked ? 16 : 5 + f.interest * 4) + f.seed, bend: calm ? 0.4 : hooked ? 1.7 : 1.1, open: hooked || (eaten && f === s.target), mood: f.mood, haze: calmly ? 0.9 * (1 - see) : 0, fat: fatOf(f), plump: plumpOf(f) });
   });
   if (!title && !eaten && !held()) worm.draw(X, Y, m, ['lure', 'nibble', 'bite'].includes(s.phase));
   // 泡
@@ -1927,7 +1995,7 @@ function drawBoard() {
   g.save(); g.translate(x + f.size * k / 2, y - 4); 
   const sl = f.size * k * 0.46, sg = g.createRadialGradient(0, 0, 0, 0, 0, sl); sg.addColorStop(0.45, 'rgba(6,50,46,.45)'); sg.addColorStop(1, 'rgba(6,50,46,0)');   // 板に落ちる影
   g.save(); g.translate(2, f.size * k * 0.1 * fatOf(f)); g.scale(1, 0.2); g.fillStyle = sg; g.beginPath(); g.arc(0, 0, sl, 0, 7); g.fill(); g.restore();
-  drawFish(f.size * k, -1, { phase: s.clock * 14, bend: q < 1 ? 1.2 * (1 - q) : 0, mood: f.mood, fat: fatOf(f) }); g.restore();
+  drawFish(f.size * k, -1, { phase: s.clock * 14, bend: q < 1 ? 1.2 * (1 - q) : 0, mood: f.mood, fat: fatOf(f), plump: plumpOf(f) }); g.restore();
   g.fillStyle = '#e8401f'; g.fillRect(x + f.size * k * e - 1.5, y - H * 0.1, 3, H * 0.2);
   $('cm').textContent = (f.size * e).toFixed(1);
 }
@@ -1937,6 +2005,8 @@ function ui() {
   $('depthLabel').textContent = s.phase === 'lure' && onFloor() ? '底' : '水深';
   $('depth').textContent = Math.max(0, s.lure.y).toFixed(1);
   $('clock').hidden = !s.live; if (s.live) { const c = liveTime().clock; if ($('clock').lastChild.textContent !== c) $('clock').lastChild.textContent = c; }
+  $('temps').hidden = !s.pro || s.phase === 'ready';   // プロとライブは、投げてからも気温と水温を出す。構えている間は札（#cond）に出ている
+  if (!$('temps').hidden) { const q = wx(); [`気温 ${q.air.toFixed(1)}℃${q.usual ? '（平年）' : ''}`, `推定水温 ${q.water.toFixed(1)}℃`].forEach((x, i) => { const e = $('temps').children[i]; if (e.textContent !== x) e.textContent = x; }); }
   const v = s.phase === 'charge' ? s.power : clamp(s.tension || 0, 0, 1);
   $('fill').style.transform = `scaleX(${v})`;
   $('fill').style.background = s.phase === 'charge' ? '#ffc53d' : v > 0.78 ? '#e8401f' : v < 0.15 ? '#7fa6a2' : '#38a169';
