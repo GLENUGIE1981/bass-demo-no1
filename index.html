@@ -829,7 +829,7 @@ function land(f) {
   $('place').textContent = stage.name + (s.pro ? '・' + modeNow() : ''); $('weight').textContent = `重さ ${g.toLocaleString('ja-JP')} g・${build(cm, g)}`;
   $('mood').textContent = (stage.fish ? species().name + '\n' : '') + `性格：${MOODS[f.mood].name}（${MOODS[f.mood].note}）`;
   setPhase('land'); sound('land', cm);
-  recordCatch(cm, g);
+  recordCatch(cm, g, MOODS[f.mood].name);
 }
 
 /* ---------- 記録とランキング ---------- */
@@ -890,13 +890,13 @@ function rows(el, list, full) {   // full なら、釣ったときの状況も�
 let showLocal = () => {};   // 手元の確認用。ランキングにつながらないときも、名前つきで出す
 const LOG = 'bass-no1-log', localLog = () => { const v = store.get(LOG, null); return Array.isArray(v) ? v : loadBest().sort((a, b) => a.at - b.at); };   // 手元の確認用。シートの代わりに、釣った魚を全部残す
 function showTally(q) { $('tally').hidden = !q; if (q) $('tally').textContent = `通算${q.total}匹目・${stage.name}で${q.place === 1 ? '自分の最大' : q.heavy ? `${q.place}番目` : `${q.place}番目の大きさ`}${q.heavy ? '・最重量！' : ''} ›`; }
-function recordCatch(cm, g) {
-  const rec = { cm, g, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
+function recordCatch(cm, g, mood) {   // mood は性格の名前。まだ画面には出さず、図鑑のために残す
+  const rec = { cm, g, mood, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
   if (!server) { const log = [...localLog(), rec].slice(-500); store.set(LOG, log); showTally({ total: log.length, place: log.filter(r => r.stage === rec.stage && r.cm > cm).length + 1, heavy: log.length > 1 && !log.some(r => r !== rec && (r.g || stdG(r.cm)) >= g) }); } else showTally(null);
   store.set(KEY, all);
   if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); $('nameForm').hidden = !!myName; showLocal = () => rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: where(r), now: r === rec }))); showLocal(); return; }
   const id = Date.now().toString(36) + '-' + Array.from({ length: 10 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
-  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, g, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
+  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, g, mood, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
   $('best').replaceChildren(); $('nameForm').hidden = !!myName;
   if (myName) flush(); else $('bestHead').textContent = '名前を登録すると、ランキングに載ります';
 }
