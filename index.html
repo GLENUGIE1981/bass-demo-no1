@@ -57,7 +57,7 @@ li.now{color:var(--red)}
 #rank h2{margin:0;font-size:25px;color:var(--ink)}
 #rankList{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;padding:8px 16px;background:var(--paper);border-radius:14px}
 #rankList li{padding:7px 0;border-bottom:1px solid #e3d3a6;font-size:18px}#rankList li:last-child{border:0}
-#rank>.pair,#note>*{flex:none}#rankList .go{cursor:pointer}#rankList .go .cm{position:relative;padding-right:16px;text-align:right}#rankList .go .cm::after{content:'›';position:absolute;right:0;top:0;opacity:.6}#rankList .cm small{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--ink);opacity:.75}#rank .head #rankNote{flex:1}#rankBy button{min-height:34px;min-width:52px}#rankList button.who{all:unset;pointer-events:auto;touch-action:pan-y;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}#rankList button.who:focus-visible{outline:3px solid var(--ink)}
+#rank>.pair,#note>*{flex:none}#rankList .go{cursor:pointer}#rankList .go .cm{position:relative;padding-right:16px;text-align:right}#rankList .go .cm::after{content:'›';position:absolute;right:0;top:0;opacity:.6}#rankList .cm small{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--ink);opacity:.75}#rank .head #rankNote{flex:1}#rankBy button{min-height:34px;min-width:52px}#rankList button.who{all:unset;pointer-events:auto;touch-action:pan-y;flex:1;min-width:0;overflow:hidden;cursor:pointer}#rankList button.who:focus-visible{outline:3px solid var(--ink)}
 #tally{white-space:pre-line;width:auto;min-height:0;margin:2px 0 0;padding:3px 0;background:none;box-shadow:none;color:#12594f;font-size:15px;line-height:1.3;text-align:left;text-decoration:underline;text-underline-offset:3px}#tally:active{transform:none;box-shadow:none}
 #note{display:flex;flex-direction:column;gap:10px;background:linear-gradient(#f3dfae,#d9b877);pointer-events:auto}#note h2{margin:0;font-size:25px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sum{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;margin:0;padding:9px 12px;background:var(--ink);color:var(--paper);border-radius:14px;text-align:center;font-size:12px;font-weight:900;line-height:1.3}#sum b{display:block;font-size:21px;line-height:1.2;color:var(--sun);font-variant-numeric:tabular-nums;white-space:nowrap}#sum p{grid-column:1/-1;margin:0;font-size:13px}
@@ -69,6 +69,11 @@ li.now{color:var(--red)}
 #dexGrid span{align-self:center;white-space:pre-line}#dexGrid .lake{text-align:center;font-size:11px;white-space:nowrap}#dexGrid .full{color:var(--red)}
 #dexGrid button{position:relative;min-height:0;width:auto;padding:0;overflow:hidden;border-radius:7px;background:#e6d8b0;box-shadow:none;color:var(--ink);font-size:11px;line-height:14px;touch-action:pan-y}#dexGrid button:active{transform:none}#dexGrid canvas{inset:0;width:100%;height:100%;object-fit:contain}#dexGrid .got canvas{height:calc(100% - 14px)}#dexGrid button b{position:absolute;left:0;right:0;bottom:0;background:#fff;font-variant-numeric:tabular-nums}#dexGrid [aria-pressed=true]{outline:3px solid var(--red);outline-offset:-1px}
 #dexCard{flex:none;display:flex;align-items:center;gap:12px;min-height:88px;padding:8px 12px;background:var(--ink);color:var(--paper);border-radius:14px;font-size:12px;font-weight:500;line-height:1.35}#dexCard canvas{position:static;flex:none;width:100px;height:60px;object-fit:contain;border-radius:9px}#dexCard div{flex:1;min-width:0}#dexCard b{display:block;color:var(--sun);font-size:16px;font-weight:900;line-height:1.3}#dexCard strong{display:block;white-space:nowrap;font-size:13px;font-weight:900}#dexOld{margin:0;font-size:11px;line-height:1.3;font-weight:900}
+#note #titles{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;list-style:none;margin:0;padding:4px 12px;background:var(--paper);border-radius:14px}#titles li{display:flex;align-items:center;gap:10px;min-height:50px;padding:5px 0;border-bottom:1px solid #e3d3a6;font-size:12px;font-weight:500;line-height:1.35}#titles li:last-child{border:0}#titles div{flex:1;min-width:0}#titles b{display:block;font-size:16px;font-weight:900}#titles li:not(.got) b{opacity:.5}#titles em{flex:none;font-style:normal;font-weight:900;opacity:.75}#titles button{flex:none;width:76px;min-height:40px;padding:0;font-size:15px;touch-action:pan-y}#titles [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}#titles .lead{font-size:13px;font-weight:900;min-height:0}
+#rankList .lu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rankList .nm{display:inline-block;max-width:100%;margin-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.ti{display:inline-block;position:relative;overflow:hidden;margin:1px 0 3px;padding:0 13px 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%,6px 50%);background:linear-gradient(#ffdcc0,#d98d58 45%,#b5652f 52%,#e9a877);color:#3d1703;font:900 12px/20px "Zen Kaku Gothic New",sans-serif;white-space:nowrap;vertical-align:middle}.ti::before{content:'★';margin-right:3px;font-size:10px}
+.ti.silver{background:linear-gradient(#dfe7ee,#b9c6d2 45%,#8a9bab 52%,#cfd9e2);color:#17242f}.ti.gold{background:linear-gradient(#fff6c2,#f5c62f 45%,#d39a06 52%,#ffe57c);color:#3f2a00}.ti.king{background:linear-gradient(100deg,#8a1538,#5b2a9d 50%,#0f6f8f);color:#ffe98a}.ti.king::before{content:'♛';font-size:13px;line-height:1}
+.ti::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);transform:translateX(-110%)}@media (prefers-reduced-motion:no-preference){.ti:is(.gold,.king)::after{animation:shine 4s ease-in-out infinite}}@keyframes shine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+#titles .ti{display:table;font-size:15px;line-height:25px;padding:0 16px 0 14px}
 #toRank3{flex:none;padding-top:8px;padding-bottom:8px}
 #tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:9px 7px}#tabs button{min-height:40px;padding:0;font-size:16px}#tabs [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
 #rankList li{flex-wrap:wrap}li .st{flex:1 0 100%;margin-top:-11px;padding-left:59px;white-space:pre-line;word-break:keep-all;font-size:12px;font-weight:500;line-height:1.35;color:var(--ink);opacity:.75}
@@ -162,8 +167,9 @@ li .lu{display:block;font-size:12px;font-weight:500;line-height:1.2;color:var(--
   </section>
   <section class="layer" id="note" hidden>
     <h2 id="noteHead"></h2>
-    <div id="noteView"><button class="sub" data-v="list">1匹ずつ</button><button class="sub" data-v="dex"></button></div>
+    <div id="noteView"><button class="sub" data-v="list">1匹ずつ</button><button class="sub" data-v="dex"></button><button class="sub" data-v="title"></button></div>
     <div id="dex" hidden><div id="dexGrid"></div><p id="dexOld">図鑑に入るのは、2027年1月1日からの魚です</p><div id="dexCard" aria-live="polite"></div></div>
+    <ol id="titles" hidden></ol>
     <div id="sum"></div>
     <div id="picks"><select id="noteMode" aria-label="モードで絞る"></select><select id="noteStage" aria-label="釣り場で絞る"></select><select id="noteSort" aria-label="並べ方"><option value="">新しい順</option><option value="cm">大きい順</option><option value="g">重い順</option></select></div>
     <ol id="noteList"></ol>
@@ -663,7 +669,7 @@ cv.addEventListener('lostpointercapture', e => release(e, true));
 addEventListener('blur', () => { if (p0) release({ pointerId: p0.id }, true); });
 app.addEventListener('contextmenu', e => e.preventDefault());
 // 連打がダブルタップやつまむ操作と見なされて、画面が拡大するのを防ぐ。画面の左右の余白でも効くよう、ページ全体で受ける
-const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.02, free = e => !!(e.target.closest && e.target.closest('button,input,select,a,#rankList,#noteList,#stages'));
+const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.02, free = e => !!(e.target.closest && e.target.closest('button,input,select,a,#rankList,#noteList,#titles,#stages'));
 const noZoom = e => { if (e.cancelable && !zoomed()) e.preventDefault(); };
 for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, noZoom, { passive: false });
 for (const t of ['touchstart', 'touchmove']) document.addEventListener(t, e => { if (e.touches.length > 1) noZoom(e); }, { passive: false });
@@ -888,7 +894,7 @@ const guess = r => r.g === stdG(r.cm), kilo = r => `${guess(r) ? '約' : ''}${r.
 function rows(el, list, full) {   // full なら、釣ったときの状況も出す
   el.replaceChildren(...list.map(r => {
     const li = document.createElement('li'); if (r.now) li.className = 'now';
-    for (const [c, x] of [['no', r.no + '位'], ['who', r.name || ''], ['cm', full && by === 'g' ? kilo(r) : Number(r.cm).toFixed(1) + ' cm']]) { const e = document.createElement(full && c === 'who' ? 'button' : 'span'); e.className = c; e.textContent = x; if (c === 'who' && r.lure) { const u = document.createElement('small'); u.className = 'lu'; u.textContent = r.lure; e.append(u); } if (c === 'cm' && full && r.g) { const u = document.createElement('small'); u.textContent = [by === 'g' ? r.cm.toFixed(1) + ' cm' : kilo(r), guess(r) ? '' : build(r.cm, r.g)].filter(Boolean).join('・'); e.append(u); } li.append(e); }
+    for (const [c, x] of [['no', r.no + '位'], ['who', r.name || ''], ['cm', full && by === 'g' ? kilo(r) : Number(r.cm).toFixed(1) + ' cm']]) { const e = document.createElement(full && c === 'who' ? 'button' : 'span'); e.className = c; if (c === 'who' && full) { const n = document.createElement('span'); n.className = 'nm'; n.textContent = x; e.append(n); if (r.title) { const i = document.createElement('em'); i.className = plate(r.title); i.textContent = r.title; e.append(i); } } else e.textContent = x; if (c === 'who' && r.lure) { const u = document.createElement('small'); u.className = 'lu'; u.textContent = r.lure; e.append(u); } if (c === 'cm' && full && r.g) { const u = document.createElement('small'); u.textContent = [by === 'g' ? r.cm.toFixed(1) + ' cm' : kilo(r), guess(r) ? '' : build(r.cm, r.g)].filter(Boolean).join('・'); e.append(u); } li.append(e); }
     const c = full && (r.cond || (r.at > 0 ? dayOf(r.at) : '')); if (c) { const e = document.createElement('small'); e.className = 'st'; e.textContent = c.replace(' 気温', '\n気温'); li.append(e); }
     if (full) { li.classList.add('go'); li.addEventListener('click', () => openNote(r.name)); }   // 順位の行を押すと、その人の釣果ノートが開く
     return li;
@@ -897,15 +903,30 @@ function rows(el, list, full) {   // full なら、釣ったときの状況も�
 let showLocal = () => {};   // 手元の確認用。ランキングにつながらないときも、名前つきで出す
 // 図鑑。性格 × 釣り場で1マス。モードは分けず、そのマスで一番大きい魚（big）と匹数（n）を持つ
 const MOOD_NAMES = Object.values(MOODS).map(m => m.name), LAKES = Object.values(STAGES).map(q => q.name), DEX = MOOD_NAMES.length * LAKES.length;
-let newBox = null;   // いま釣って初めて埋まったマス [性格, 釣り場]
+let newBox = null, newTitle = null;   // いま釣って初めて埋まったマス [性格, 釣り場]
 function boxesOf(list) {
   const q = {}; for (const r of list) { if (!MOOD_NAMES.includes(r.mood) || !LAKES.includes(r.stage)) continue; const b = q[r.mood + r.stage] ??= { n: 0, big: r }; b.n++; if (r.cm > b.big.cm) b.big = r; } return q;
 }
+// 称号。名前、条件の説明、いまの数、必要な数。足すときは Code.gs の TITLES にも書く。上ほど取りやすい
+const KINDS = ['ワーム', 'ラバージグ', ...Object.values(LURES).filter(q => q.full).map(q => q.full)], lureKind = r => (r.lure || '').split(' ')[0], some = f => l => l.some(f) ? 1 : 0, kindsIn = (l, f, all) => new Set(l.map(f).filter(x => all.includes(x))).size;
+const shape = r => r.g && r.g !== stdG(r.cm) ? build(r.cm, r.g) : '', lordsIn = l => kindsIn(l.filter(r => r.mood === '主'), r => r.stage, LAKES);   // 太り具合を測る前の魚は、長さから計算した重さなので数えない
+const TITLES = [
+  ['一人前', '通算10匹', l => l.length, 10], ['50アップ', '50cm以上を釣る', some(r => r.cm >= 50), 1], ['丸々ハンター', '「丸々」のバスを釣る', some(r => shape(r) === '丸々'), 1], ['ガリガリ好き', '「ガリガリ」のバスを釣る', some(r => shape(r) === 'ガリガリ'), 1],
+  ['五湖めぐり', '5つの釣り場すべてで釣る', l => kindsIn(l, r => r.stage, LAKES), LAKES.length], ['三刀流', 'ノーマル、プロ、ライブのすべてで釣る', l => new Set(l.map(modeOf)).size, 3], ['雪の釣り人', '雪の日に釣る（プロかライブ）', some(r => /・[^ ]*雪/.test(r.cond || '')), 1], ['真夜中の釣り人', 'ライブで、現地の0時から4時の間に釣る', some(r => modeOf(r) === 'ライブ' && / 0?[0-3]:\d\d /.test(r.cond || '')), 1],
+  ['ルアー博士', `${KINDS.length}種類のルアーすべてで釣る`, l => kindsIn(l, lureKind, KINDS), KINDS.length], ['重量級', '3kg以上を釣る', some(r => (r.g || stdG(r.cm)) >= 3000), 1], ['60アップ', '60cm以上を釣る', some(r => r.cm >= 60), 1], ['主釣り師', '「主」を釣る', some(r => r.mood === '主'), 1], ['百匹釣り師', '通算100匹', l => l.length, 100],
+  ...LAKES.map(p => [p + 'の達人', `${p}で、6つの性格すべてを釣る`, l => kindsIn(l.filter(r => r.stage === p), r => r.mood, MOOD_NAMES), MOOD_NAMES.length]), ['主マスター', '5つの釣り場すべてで「主」を釣る', lordsIn, LAKES.length], ['図鑑の王', `図鑑の${DEX}マスをすべて埋める`, l => Object.keys(boxesOf(l)).length, DEX]
+], plate = n => 'ti ' + (n === '図鑑の王' ? 'king' : /達人$|^主マスター$|^百匹/.test(n) ? 'gold' : ['五湖めぐり', '真夜中の釣り人', 'ルアー博士', '重量級', '60アップ', '主釣り師'].includes(n) ? 'silver' : 'bronze'),   // 札の色。取りにくいほど上の色にする
+  earned = l => TITLES.filter(q => q[2](l) >= q[3]).map(q => q[0]), MY_TITLE = 'bass-no1-title';   // MY_TITLE は手元の確認用
 const LOG = 'bass-no1-log', localLog = () => { const v = store.get(LOG, null); return Array.isArray(v) ? v : loadBest().sort((a, b) => a.at - b.at); };   // 手元の確認用。シートの代わりに、釣った魚を全部残す
-function showTally(q) { $('tally').hidden = !q; if (q) $('tally').textContent = `通算${q.total}匹目・${stage.name}で${q.place === 1 ? '自分の最大' : q.heavy ? `${q.place}番目` : `${q.place}番目の大きさ`}${q.heavy ? '・最重量！' : ''}${q.dex?.fresh ? `\n図鑑に追加！ ${q.dex.fresh}（${q.dex.n}/${DEX}マス）` : ''} ›`; newBox = q?.dex?.fresh ? [q.dex.fresh, stage.name] : null; }
+function showTally(q) {   // list はこれまでの魚（最後がいまの1匹）。初めて埋まった図鑑のマスと、初めて取った称号を知らせる
+  $('tally').hidden = !q; newBox = newTitle = null; if (!q) return;
+  const before = new Set(q.list ? earned(q.list.slice(0, -1)) : []), got = q.list ? earned(q.list).filter(n => !before.has(n)) : [], dex = q.dex?.fresh;
+  const place = `${stage.name}で${q.place === 1 ? '自分の最大' : q.heavy ? `${q.place}番目` : `${q.place}番目の大きさ`}${q.heavy ? '・最重量！' : ''}`; if (dex) newBox = [dex, stage.name]; if (got.length) newTitle = got.at(-1);
+  $('tally').textContent = `通算${q.total}匹目・` + (newTitle ? `${dex ? `図鑑に追加（${q.dex.n}/${DEX}マス）` : place}\n称号「${newTitle}」${got.length > 1 ? `ほか${got.length - 1}つ` : ''}を獲得！` : place + (dex ? `\n図鑑に追加！ ${dex}（${q.dex.n}/${DEX}マス）` : '')) + ' ›';
+}
 function recordCatch(cm, g, mood) {   // mood は性格の名前。図鑑（性格 × 釣り場）に使う
   const rec = { cm, g, mood, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
-  if (!server) { const log = [...localLog(), rec].slice(-500); store.set(LOG, log); showTally({ total: log.length, place: log.filter(r => r.stage === rec.stage && r.cm > cm).length + 1, heavy: log.length > 1 && !log.some(r => r !== rec && (r.g || stdG(r.cm)) >= g), dex: { fresh: log.some(r => r !== rec && r.stage === rec.stage && r.mood === mood) ? '' : mood, n: Object.keys(boxesOf(log)).length } }); } else showTally(null);
+  if (!server) { const log = [...localLog(), rec].slice(-500); store.set(LOG, log); showTally({ list: log, total: log.length, place: log.filter(r => r.stage === rec.stage && r.cm > cm).length + 1, heavy: log.length > 1 && !log.some(r => r !== rec && (r.g || stdG(r.cm)) >= g), dex: { fresh: log.some(r => r !== rec && r.stage === rec.stage && r.mood === mood) ? '' : mood, n: Object.keys(boxesOf(log)).length } }); } else showTally(null);
   store.set(KEY, all);
   if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); $('nameForm').hidden = !!myName; showLocal = () => rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: where(r), now: r === rec }))); showLocal(); return; }
   const id = Date.now().toString(36) + '-' + Array.from({ length: 10 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
@@ -953,7 +974,7 @@ function showRank() {
   pressMode('rankMode', board); for (const b of $('rankBy').children) b.setAttribute('aria-pressed', b.dataset.by === by);
   if (!server) {
     const list = (by === 'g' ? localLog().filter(r => modeOf(r) === board) : mine(board)).filter(r => !tab || r.stage === tab).map(r => ({ ...r, g: r.g || stdG(r.cm) })).sort((a, b) => b[by] - a[by]).slice(0, 10); $('rankNote').textContent = list.length ? '試遊版：この端末の記録だけが出ます' : 'まだ記録がありません';
-    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, g: r.g, name: myName || '名前なし', lure: tab ? r.lure : where({ ...r, stage: r.stage || '前の湖' }), cond: r.cond, at: r.at })), true); return;
+    rows($('rankList'), list.map((r, i) => ({ no: i + 1, cm: r.cm, g: r.g, name: myName || '名前なし', title: store.get(MY_TITLE, ''), lure: tab ? r.lure : where({ ...r, stage: r.stage || '前の湖' }), cond: r.cond, at: r.at })), true); return;
   }
   if (!ranking) return;
   const all = boardOf(board, by), q = tab ? all.stages?.[tab] || EMPTY : all;
@@ -976,24 +997,25 @@ $('closeRank').addEventListener('click', e => { e.currentTarget.blur(); $('rank'
 /* ---------- 釣果ノート ---------- */
 // 1人が釣った魚を全部見せる。シートから読むので、機種を変えても同じ名前なら続きになる
 const PAGE = 100, OLD_LAKE = '前の湖';   // 一度に並べる数。釣り場の印がない古い記録は「前の湖」
-let book = null, shown = PAGE, turn = 0, view = 'list', box = null;   // view は「1匹ずつ」（list）か図鑑（dex）。box は図鑑で選んでいるマス [性格, 釣り場]
-async function openNote(name, pick) {   // pick を渡すと、図鑑のそのマスを開く
-  const my = ++turn, say = x => { $('noteView').hidden = $('dex').hidden = $('sum').hidden = $('picks').hidden = true; $('noteList').hidden = false; $('noteList').replaceChildren(Object.assign(document.createElement('li'), { textContent: x })); };
-  book = null; shown = PAGE; view = pick ? 'dex' : 'list'; box = pick || null; $('note').hidden = false; $('noteForm').hidden = !!name || !!myName; $('noteHead').textContent = name ? name + 'の釣果ノート' : '釣果ノート';
+let book = null, shown = PAGE, turn = 0, view = 'list', box = null, wearing = '', mineNow = false;   // view は「1匹ずつ」（list）、図鑑（dex）、称号（title）。wearing はいま付けている称号。box は図鑑で選んでいるマス [性格, 釣り場]
+async function openNote(name, pick, page) {   // pick を渡すと、図鑑のそのマスを開く。page は最初に開くページ
+  const my = ++turn, say = x => { $('noteView').hidden = $('dex').hidden = $('titles').hidden = $('sum').hidden = $('picks').hidden = true; $('noteList').hidden = false; $('noteList').replaceChildren(Object.assign(document.createElement('li'), { textContent: x })); };
+  book = null; shown = PAGE; view = page || (pick ? 'dex' : 'list'); box = pick || null; $('note').hidden = false; $('noteForm').hidden = !!name || !!myName; $('noteHead').textContent = name ? name + 'の釣果ノート' : '釣果ノート';
   if (server && !name) return say('名前を登録すると、釣った魚が全部ここに残ります');
   say('読み込んでいます…');
   try {
     if (server && name === myName && store.get(QUEUE, []).length) flush(); await sending;   // まだ送っていない魚も載せる
-    const list = server ? (await server('getNotebook', name)).list : localLog();
+    const q = server ? await server('getNotebook', name) : { list: localLog(), title: store.get(MY_TITLE, '') }, list = q.list;
     if (my !== turn) return;   // 待つ間に、ほかの人のノートを開いた
-    book = list.map((r, i) => ({ ...r, no: i + 1, g: r.g || stdG(r.cm), stage: r.stage || OLD_LAKE, mode: modeOf(r) }));
+    wearing = q.title || ''; mineNow = !server || name === myName; book = list.map((r, i) => ({ ...r, no: i + 1, g: r.g || stdG(r.cm), stage: r.stage || OLD_LAKE, mode: modeOf(r) }));
     const fill = (id, all, l) => $(id).replaceChildren(...[['*', all], ...l].map(([v, x]) => new Option(x, v))), lakes = [...Object.values(STAGES).map(q => q.name), OLD_LAKE].filter(n => book.some(r => r.stage === n));
     fill('noteMode', '全モード', [['', 'ノーマル'], ['プロ', 'プロ'], ['ライブ', 'ライブ']]); fill('noteStage', '全釣り場', lakes.map(n => [n, n])); $('noteSort').value = ''; showView();
   } catch (e) { if (my === turn) say('読み込めませんでした。電波のよいところで開き直してください'); }
 }
 function showView() {
-  const dex = view === 'dex', q = boxesOf(book), n = Object.keys(q).length; $('noteView').hidden = false; $('dex').hidden = !dex; $('noteList').hidden = dex; if (dex) $('noteForm').hidden = true;
-  for (const b of $('noteView').children) b.setAttribute('aria-pressed', b.dataset.v === view); $('noteView').lastChild.textContent = n === DEX ? `図鑑 全${DEX}マス達成！` : `図鑑 ${n}/${DEX}マス`;
+  const dex = view === 'dex', q = boxesOf(book), n = Object.keys(q).length, tab = $('noteView').children; $('noteView').hidden = false; $('dex').hidden = !dex; $('titles').hidden = view !== 'title'; $('noteList').hidden = view !== 'list'; if (view !== 'list') $('noteForm').hidden = true;
+  for (const b of tab) b.setAttribute('aria-pressed', b.dataset.v === view); tab[1].textContent = n === DEX ? '図鑑 達成！' : `図鑑 ${n}/${DEX}`; tab[2].textContent = `称号 ${earned(book).length}/${TITLES.length}`;
+  if (view === 'title') return showTitles();
   if (!dex) return showNote();
   $('sum').hidden = $('picks').hidden = true; $('dexOld').hidden = !book.some(r => !r.mood);
   if (!box) { const r = book.filter(r => q[r.mood + r.stage]).at(-1); if (r) box = [r.mood, r.stage]; }   // 何も選んでいなければ、最後に釣った魚のマス
@@ -1002,6 +1024,22 @@ function showView() {
     const b = el('button', '', has(m, p) ? 'got' : ''), r = q[m + p]?.big; b.append(stamp(m, p, r)); if (r) b.append(el('b', r.cm.toFixed(1)));
     b.dataset.box = m + p; b.setAttribute('aria-label', `${m}・${p}・${r ? r.cm.toFixed(1) + ' cm' : 'まだ釣っていない'}`); b.addEventListener('click', () => { box = [m, p]; pickBox(q); }); return b;
   })])); pickBox(q);
+}
+// 称号の一覧。取ったものを上に並べる。自分のノートでは、1つ選んでランキングの名前の横に出せる
+function showTitles(msg) {
+  $('sum').hidden = $('picks').hidden = true; const el = (tag, x, c) => Object.assign(document.createElement(tag), { textContent: x, className: c || '' }), all = TITLES.map(([n, d, f, max]) => ({ n, d, max, now: f(book) })), got = q => q.now >= q.max, can = mineNow && (!server || myName);
+  $('titles').replaceChildren(el('li', msg || (can ? '1つ選ぶと、ランキングの名前の横に出ます' : wearing ? `「${wearing}」を付けています` : 'まだ称号を付けていません'), 'lead'), ...[...all.filter(got), ...all.filter(q => !got(q))].map(q => {
+    const li = el('li', '', got(q) ? 'got' : ''), tx = el('div', ''), on = q.n === wearing; li.dataset.t = q.n; tx.append(el('b', q.n, got(q) ? plate(q.n) : ''), q.d); li.append(tx);
+    if (got(q) && can) { const b = el('button', on ? '外す' : '付ける', 'sub'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `${q.n}を${on ? '外す' : '付ける'}`); b.addEventListener('click', () => wear(on ? '' : q.n)); li.append(b); }
+    else li.append(el('em', got(q) ? on ? '付けている' : '獲得' : q.max > 1 ? `${q.now}/${q.max}` : 'まだ')); return li;
+  }));
+}
+async function wear(title) {
+  const my = turn, was = wearing, y = $('titles').scrollTop, draw = msg => { showTitles(msg); $('titles').scrollTop = msg ? 0 : y; }; wearing = title; draw();
+  for (const b of $('titles').querySelectorAll('button')) b.disabled = !!server;   // 送り終わるまで、続けて押せないようにする
+  const over = () => { if (!$('rank').hidden) openRank(); };   // ランキングの上で開いていたら、下の順位にも反映する
+  if (!server) { store.set(MY_TITLE, title); return over(); }
+  try { await server('setTitle', { name: myName, title }); ranking = null; over(); if (my === turn && view === 'title') draw(); } catch (e) { if (my !== turn) return; wearing = was; if (view === 'title') draw('変えられませんでした。電波のよいところで、もう一度押してください'); }
 }
 function pickBox(q) {
   for (const b of $('dexGrid').querySelectorAll('button')) b.setAttribute('aria-pressed', !!box && b.dataset.box === box.join(''));
@@ -1036,7 +1074,7 @@ function showNote() {
   if (sorted.length > shown) { const li = el('li', '', 'more'), b = el('button', `続きを見る（あと${sorted.length - shown}匹）`, 'sub'); b.addEventListener('click', () => { const y = $('noteList').scrollTop; shown += PAGE; showNote(); $('noteList').scrollTop = y; }); li.append(b); $('noteList').append(li); }
 }
 for (const id of ['noteMode', 'noteStage', 'noteSort']) $(id).addEventListener('change', () => { shown = PAGE; showNote(); $('noteList').scrollTop = 0; $(id).blur(); });
-for (const id of ['toNote', 'toNote2', 'tally']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); openNote(myName, id === 'tally' ? newBox : null); });
+for (const id of ['toNote', 'toNote2', 'tally']) $(id).addEventListener('click', e => { if (s.phase === 'land' && s.t < 0.9) return; e.currentTarget.blur(); id === 'tally' ? openNote(myName, newTitle ? null : newBox, newTitle && 'title') : openNote(myName); });
 $('noteForm').addEventListener('submit', e => { e.preventDefault(); if (saveName($('noteName'))) { $('nameForm').hidden = true; if (server) flush(); openNote(myName); } });
 $('closeNote').addEventListener('click', e => { e.currentTarget.blur(); turn++; $('note').hidden = true; });
 
