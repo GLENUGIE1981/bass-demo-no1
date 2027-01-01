@@ -491,16 +491,28 @@ function liveTime() {
     sky: lo[1].map((c, j) => blend(c, hi[1][j], k)), hill: lo[2].map((c, j) => blend(blend(c, hi[2][j], k), '#e8eef4', j ? 0 : snowy)), dark: lo[3] + (hi[3] - lo[3]) * k, sun: a / 90 * 0.2 + 0.02, sunAt: sun, moon };
 }
 const gloom = () => s.live ? liveTime().dark : 0;
-// 暗さを重ね、星と月を描く
+// 夜の空。scene は空を塗らずに山や水を描き（behind に空の色を控える）、shade がそれを暗くしてから、月、星、空の順に「後ろへ」描き足す。
+// こうすると、星と月は雲や山や釣り人の後ろに回り、暗さをかぶらずに光る
+let behind = null;
 function shade(air, wet, sy) {
   if (!air.dark) return; const thick = /くもり|雨|霧|雪/.test(wet);
+  g.save(); g.globalCompositeOperation = 'source-atop';
   g.fillStyle = `rgba(4,10,28,${air.dark})`; g.fillRect(0, 0, W, H); g.fillStyle = `rgba(3,10,24,${air.dark * 0.5})`; g.fillRect(0, sy + 3, W, H);   // 水の中は、空より暗い
+  g.globalCompositeOperation = 'destination-over';   // ここから先は、手前のものから順に描く
+  moonlight(air, thick, sy);
   if (!thick && air.dark > 0.3) for (let i = 0; i < 60; i++) { const x = Math.abs(Math.sin(i * 12.99) * 43758.5) % 1 * W, y = Math.abs(Math.sin(i * 78.23) * 12543.3) % 1 * sy * 0.62; g.fillStyle = `rgba(255,250,230,${(air.dark - 0.3) * 3 * (0.45 + 0.4 * Math.sin(s.clock * (1 + i % 3) + i))})`; g.beginPath(); g.arc(x, y, 0.7 + (i % 4) * 0.3, 0, 7); g.fill(); }
+  g.fillStyle = `rgba(4,10,28,${air.dark})`; g.fillRect(0, 0, W, sy + 4);
+  if (thick) { g.fillStyle = CLOUDY; g.fillRect(0, 0, W, sy + 4); }
+  sunDisc(air, wet, sy); g.fillStyle = behind; g.fillRect(0, 0, W, sy + 4);
+  g.restore(); behind = null;
+}
+function moonlight(air, thick, sy) {
   const m = air.moon; if (!m || m.alt < 2 || air.dark < 0.15) return;
-  const x = skyX(m.H), y = sy * (0.84 - 0.26 * clamp(m.alt / 70, 0, 1)), R = Math.min(W, H) * 0.045, turn = m.wax ? 1 : -1, k = 1 - 2 * m.lit;   // 満ちる月は右が、欠ける月は左が光る
-  g.save(); g.globalAlpha = thick ? 0.3 : 1; g.fillStyle = `rgba(255,246,214,${0.05 + 0.1 * m.lit})`; g.beginPath(); g.arc(x, y, R * 2.1, 0, 7); g.fill();
-  g.fillStyle = '#28324c'; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
-  g.translate(x, y); g.scale(turn, 1); g.fillStyle = '#fff6d6'; g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, Math.abs(k) * R, R, 0, Math.PI / 2, -Math.PI / 2, k > 0); g.fill(); g.restore();
+  const x = skyX(m.H), y = sy * (0.84 - 0.36 * clamp(m.alt / 50, 0, 1)), R = Math.min(W, H) * 0.045, turn = m.wax ? 1 : -1, k = 1 - 2 * m.lit;   // 満ちる月は右が、欠ける月は左が光る
+  g.save(); g.globalAlpha = thick ? 0.3 : 1; g.translate(x, y); g.scale(turn, 1);
+  g.fillStyle = '#fff6d6'; g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, Math.abs(k) * R, R, 0, Math.PI / 2, -Math.PI / 2, k > 0); g.fill();
+  g.fillStyle = '#28324c'; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+  g.fillStyle = `rgba(255,246,214,${0.05 + 0.1 * m.lit})`; g.beginPath(); g.arc(0, 0, R * 2.1, 0, 7); g.fill(); g.restore();
 }
 const skyX = H => W * (0.55 - 0.3 * Math.sin(H * Math.PI / 180));   // 東から昇り、西へ沈む。画面では右から左へ
 // 現地の音（プロとライブ）。短い音をくり返し鳴らして、風、波、鳥、虫にする。雨だけは、途切れない音（rainBed）に雨粒を重ねる
@@ -1645,8 +1657,8 @@ class Body {
     const put = (name, dx = 0) => { const im = hardFigure(name), z = name === 'popper' ? k * TALL / (TALL + GAPE) : k; if (im) g.drawImage(L > 260 ? im.big : im.small, (dx - 300) * z, -20 * z, 600 * z, im.big.height * z); };
     g.save(); g.translate(x, y); g.rotate(-a);
     if (kind === 'swisher') { this.drawCrawl(put, hook, L, k); g.restore(); return; }
-    if (kind === 'vib' && !this.bite) g.translate(-138 * k, -240 * k);   // 糸は背中に結ぶ
-    if (kind === 'vib') { g.fillStyle = '#c9d0d4'; g.strokeStyle = '#17202a'; g.lineWidth = Math.max(1, L * 0.008); g.beginPath(); g.arc(138 * k, 240 * k, 16 * k, 0, 7); g.fill(); g.stroke(); }
+    if (kind === 'vib') { if (this.bite && a < 0) g.scale(-1, 1); g.translate(-TIE * k, -240 * k); }   // 糸は背中に結ぶ。くわえられて右を向いても、背中を上にする
+    if (kind === 'vib') { g.fillStyle = '#c9d0d4'; g.strokeStyle = '#17202a'; g.lineWidth = Math.max(1, L * 0.008); g.beginPath(); g.arc(TIE * k, 240 * k, 16 * k, 0, 7); g.fill(); g.stroke(); }
     if (kind === 'popper') {   // 尾の針に巻いた羽根
       g.lineWidth = Math.max(1.2, L * 0.012); g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const u = i / 4 - 1, z = still * Math.sin(this.t * 5 + i) * 0.02; g.strokeStyle = i % 2 ? '#e8401f' : '#fff6dc'; g.beginPath(); g.moveTo(0, L * 0.99); g.quadraticCurveTo(u * L * 0.05, L * 1.07, (u * 0.075 + z) * L, L * 1.14); g.stroke(); }
     }
@@ -1702,6 +1714,7 @@ class Body {
     }
   }
 }
+const TIE = 138;   // バイブの、体の中心から背中の糸の結び目まで（絵の座標）
 const worm = new Body(), hero = new Body(), demo = new Body();
 function drawAngler(x, feet, h) {  // 釣り人。腕は竿を握る手まで、ひじを曲げて届かせる
   const k = h / TALL, b = Math.sin(s.clock * 1.5) * 3, lean = rod.lean * h;
@@ -1730,13 +1743,15 @@ function rodTip() { const p = tipAt(); return { x: X(p.x), y: Y(p.y) + bob() }; 
 function ridge(sy, amp, par, seed, col, o = 1, sharp = 0) {
   g.fillStyle = col; g.globalAlpha = o; g.beginPath(); g.moveTo(0, sy);
   for (let x = 0; x <= W + 6; x += 6) { const u = (x + s.cam.x * par) / H * 640, soft = 0.5 + 0.28 * Math.sin(u / 83 + seed) + 0.15 * Math.sin(u / 31 + seed * 2) + 0.07 * Math.abs(Math.sin(u / 11 + seed)), tri = Math.abs(((u / 190 + seed) % 1 + 1) % 1 * 2 - 1); g.lineTo(x, sy - amp * (soft * (1 - sharp) + sharp * (0.25 + 0.7 * tri + 0.05 * Math.sin(u / 9)))); }
-  g.lineTo(W, sy); g.fill(); g.globalAlpha = 1;
+  g.lineTo(W, sy); solid(o, col); g.fill(); g.globalAlpha = 1;
 }
+// 半透明の遠い山に、星が透けないようにする。夜だけ、いまの形を先に空の色で塗りつぶす
+function solid(o, col) { if (!behind || o >= 1) return; g.globalAlpha = 1; g.fillStyle = behind; g.fill(); g.globalAlpha = o; g.fillStyle = col; }
 // 背景。水平線より上の、遠くの景色
 const BACKS = {
   plain(sy, air) {   // 霞ヶ浦：平らな岸と、遠くに2つの峰を持つ筑波山
     const x = W * 0.66 - s.cam.x * 1.6, w = H * 0.34, h = H * 0.13; g.fillStyle = air.hill[0]; g.globalAlpha = 0.75;
-    g.beginPath(); g.moveTo(x - w, sy); g.quadraticCurveTo(x - w * 0.4, sy - h * 0.35, x - w * 0.13, sy - h * 0.94); g.lineTo(x - w * 0.08, sy - h * 0.9); g.lineTo(x, sy - h * 0.72); g.lineTo(x + w * 0.09, sy - h); g.quadraticCurveTo(x + w * 0.4, sy - h * 0.3, x + w * 1.1, sy); g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.moveTo(x - w, sy); g.quadraticCurveTo(x - w * 0.4, sy - h * 0.35, x - w * 0.13, sy - h * 0.94); g.lineTo(x - w * 0.08, sy - h * 0.9); g.lineTo(x, sy - h * 0.72); g.lineTo(x + w * 0.09, sy - h); g.quadraticCurveTo(x + w * 0.4, sy - h * 0.3, x + w * 1.1, sy); solid(0.75, air.hill[0]); g.fill(); g.globalAlpha = 1;
     hills(sy, H * 0.018, 10, air.hill[1], true);
   },
   peaks(sy, air) {   // 琵琶湖：対岸に連なる高い山並み
@@ -1886,14 +1901,17 @@ const COVERS = {
     }
   }
 };
+const CLOUDY = 'rgba(96,110,122,.38)';
+function sunDisc(air, wet, sy) {
+  g.fillStyle = '#fff3c9'; g.beginPath(); g.globalAlpha = /くもり|雨|霧|雪/.test(wet) ? 0.35 : 1; if (!air.sunAt) g.arc(W * 0.76, sy - H * air.sun, W * (air.sun > 0.2 ? 0.1 : 0.17), 0, 7); else if (air.sunAt.alt > -3) g.arc(skyX(air.sunAt.H), sy - H * air.sun, W * (0.17 - 0.07 * clamp(air.sunAt.alt / 25, 0, 1)), 0, 7); g.fill(); g.globalAlpha = 1;
+}
 // 空、遠くの景色、水、底、障害物まで。air は時間帯の色、wet は天気の名前
 function scene(air, wet) {
   const sy = Y(0), m = ppm();
   const sk = g.createLinearGradient(0, 0, 0, sy);
   air.sky.forEach((c, i) => sk.addColorStop([0, 0.6, 1][i], c));
-  g.fillStyle = sk; g.fillRect(0, 0, W, sy);
-  g.fillStyle = '#fff3c9'; g.beginPath(); g.globalAlpha = /くもり|雨|霧|雪/.test(wet) ? 0.35 : 1; if (!air.sunAt) g.arc(W * 0.76, sy - H * air.sun, W * (air.sun > 0.2 ? 0.1 : 0.17), 0, 7); else if (air.sunAt.alt > -3) g.arc(skyX(air.sunAt.H), sy - H * air.sun, W * (0.17 - 0.07 * clamp(air.sunAt.alt / 25, 0, 1)), 0, 7); g.fill(); g.globalAlpha = 1;
-  if (/くもり|雨|霧|雪/.test(wet)) { g.fillStyle = 'rgba(96,110,122,.38)'; g.fillRect(0, 0, W, sy); }
+  behind = air.dark ? sk : null; if (behind) g.clearRect(0, 0, W, H); else { g.fillStyle = sk; g.fillRect(0, 0, W, sy); sunDisc(air, wet, sy); }
+  if (!behind && /くもり|雨|霧|雪/.test(wet)) { g.fillStyle = CLOUDY; g.fillRect(0, 0, W, sy); }
   g.fillStyle = 'rgba(255,243,201,.75)';
   for (let i = 0; i < 3; i++) { const w = W * (0.3 + 0.1 * i), x = ((i * 0.47 * W + s.clock * 3 - s.cam.x * 3) % (W * 1.6) + W * 1.6) % (W * 1.6) - W * 0.4; g.beginPath(); g.roundRect(x, sy - H * (0.2 + 0.09 * i), w, 9, 5); g.roundRect(x + w * 0.2, sy - H * (0.2 + 0.09 * i) - 8, w * 0.45, 10, 5); g.fill(); }
   BACKS[stage.back](sy, air);
@@ -1953,7 +1971,8 @@ function draw() {
   }
   if (air) shade(air, wet, sy);
 
-  const lx = X(l.x), ly = Y(l.y), title = s.phase === 'title', above = ['ready', 'charge', 'swing'].includes(s.phase);
+  const rise = held() && rig().vib ? TIE / TALL * worm.L * m : 0;   // くわえられたバイブは、背中の結び目の高さだけ上げて、体を口の真ん中に置く
+  const lx = X(l.x), ly = Y(l.y) - rise, title = s.phase === 'title', above = ['ready', 'charge', 'swing'].includes(s.phase);
   const eaten = s.phase === 'bite' && s.t > 0.05;
   const near = s.phase === 'fight' && s.burst && X(2) <= -60;   // 釣り人が画面の外なら、手前に竿を出す
   if (s.cut) drawCutLine(lx, ly);
@@ -1976,7 +1995,7 @@ function draw() {
     g.strokeStyle = '#fffbe8'; g.lineWidth = 2; g.beginPath(); g.moveTo(tx, -4); g.lineTo(tx + hero.hx * hh, ty); g.stroke();
     hero.draw(x => tx + x * hh, y => ty + y * hh, hh);
   } else if (eaten) worm.draw(X, Y, m, true);
-  else if (held()) { const q = Math.max(0.15, Math.abs(s.target.face)); worm.draw(x => lx + (X(x) - lx) * q, Y, m); }   // くわえられたら魚の後ろに隠れる
+  else if (held()) { const q = Math.max(0.15, Math.abs(s.target.face)); worm.draw(x => lx + (X(x) - lx) * q, y => Y(y) - rise, m); }   // くわえられたら魚の後ろに隠れる
   for (const f of s.fish) onFish(f, (hooked, dir) => {
     const q = Math.min(1, f.interest * 1.3), calmly = !hooked && f !== s.target; see = q + (1 - q) * stage.clear * (1 - 0.8 * gloom()); if (calmly) g.globalAlpha = 0.3 + 0.7 * Math.min(1, see * 1.1);   // 濁った湖では、寄ってくるまで影しか見えない
     drawFish(fishLen(f), dir, { phase: s.clock * (hooked ? 16 : 5 + f.interest * 4) + f.seed, bend: calm ? 0.4 : hooked ? 1.7 : 1.1, open: hooked || (eaten && f === s.target), mood: f.mood, haze: calmly ? 0.9 * (1 - see) : 0, fat: fatOf(f), plump: plumpOf(f) });
