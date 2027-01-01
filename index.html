@@ -1198,7 +1198,7 @@ function wake(e) {  // ブラウザは、操作があるまで音を出せない
       if (old.state !== 'closed') old.close().catch(() => {});
     }
     if (!audio) {
-      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio = new (window.AudioContext || window.webkitAudioContext)(); stale = false; beat = null;
       noiseBuf = audio.createBuffer(1, audio.sampleRate, audio.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (audio.state !== 'running') audio.resume().catch(() => {});
@@ -1207,6 +1207,8 @@ function wake(e) {  // ブラウザは、操作があるまで音を出せない
 for (const ev of ['pointerdown', 'pointerup', 'touchend', 'keydown']) addEventListener(ev, wake, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stale = true; rainBed(null); } });   // 画面を離れると毎コマの処理も止まるので、雨はここで止める
 addEventListener('pageshow', e => { if (e.persisted) stale = true; });
+// 再読み込みや移動の前に、音の仕組みを自分で閉じる。開きっぱなしのタブで再読み込みをくり返すと、音が遅れることがあったため
+addEventListener('pagehide', () => { const old = audio; rainBed(null); audio = bed = beat = null; if (old && old.state !== 'closed') old.close().catch(() => {}); });
 function env(node, t, len, vol) { const v = audio.createGain(); v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.02, len / 4)); v.gain.exponentialRampToValueAtTime(0.0001, t + len); node.connect(v).connect(audio.destination); node.start(t); node.stop(t + len + 0.02); }
 function tone(f0, f1, len, vol, type = 'triangle', at = 0) { const t = audio.currentTime + at, o = audio.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); env(o, t, len, vol); }
 function hiss(f0, f1, len, vol, q = 1, at = 0) {
