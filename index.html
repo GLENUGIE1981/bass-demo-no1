@@ -64,6 +64,9 @@ li.now{color:var(--red)}
 #picks{display:flex;gap:7px}#picks select{flex:1;min-width:0;height:44px;padding:0 6px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:900 16px "Zen Kaku Gothic New",sans-serif;pointer-events:auto;touch-action:manipulation}
 #note #noteList{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;list-style:none;margin:0;padding:4px 14px;background:var(--paper);border-radius:14px}
 #noteList li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #e3d3a6;font-weight:900}#noteList li:last-child{border:0}#noteList b{flex:none;width:5.1em;white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums}#noteList .top b{color:var(--red)}#noteList b small{line-height:1.35;color:var(--ink)}#noteList b .max{color:var(--red);font-weight:900;opacity:1}#noteList span{flex:1;min-width:0;font-size:15px;line-height:1.35}#noteList small{display:block;font-size:12px;font-weight:500;white-space:pre-line;word-break:keep-all;opacity:.8}#noteList em{flex:none;font-style:normal;font-size:12px;opacity:.7}#noteList i{margin-left:6px;padding:0 6px;border-radius:6px;background:#12594f;color:#fff;font:900 11px/1.5 "Zen Kaku Gothic New",sans-serif}#noteList i.live{background:#22305e}#noteList .more{justify-content:center}#noteList .more button{min-height:42px;touch-action:pan-y}
+#noteList .pic{display:grid;grid-template:"p b" auto "p x" 1fr/108px minmax(0,1fr);gap:0 10px;align-items:start}#noteList .pic b{grid-area:b;width:auto;font-size:17px;line-height:1.3}#noteList .pic b small{display:inline;margin-left:5px;white-space:nowrap}#noteList .pic span{grid-area:x}#noteList .pic em{grid-area:x;justify-self:end;line-height:20px}
+#noteList .pic button{grid-area:p;align-self:stretch;position:relative;width:100%;min-height:66px;margin:0;padding:0;overflow:hidden;border-radius:9px;box-shadow:none;touch-action:pan-y}#noteList .pic button:active{transform:none}#noteList .pic canvas{object-fit:contain}
+#noteList .pic.big{grid-template:"p" auto "b" auto "x" auto/minmax(0,1fr)}#noteList .pic.big button{aspect-ratio:7/4;margin-bottom:6px}#noteList .pic.big small{white-space:normal}
 #noteView{display:flex;gap:7px}#noteView button{flex:1;min-height:38px;padding:0;font-size:16px}#noteView [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px 0 #000}
 #note #dex{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}#dexGrid{flex:1;min-height:0;max-height:470px;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:4.15em repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(36px,1fr));gap:3px;padding:6px;background:var(--paper);border-radius:14px;font-size:12px;font-weight:900;line-height:1.15}
 #dexGrid span{align-self:center;white-space:pre-line}#dexGrid .lake{text-align:center;font-size:11px;white-space:nowrap}#dexGrid .full{color:var(--red)}
@@ -1062,13 +1065,21 @@ function pickBox(q) {
   else tx.append(el('strong', 'まだ釣っていない'), el('div', Object.values(MOODS).find(q => q.name === m).note));
   $('dexCard').replaceChildren(stamp(m, p, r), tx);
 }
-// 図鑑のマスの絵。釣った魚はその釣り場の水の色に、釣っていない魚は影だけを描く
-function stamp(mood, lake, r) {
-  const c = document.createElement('canvas'), q = c.getContext('2d'), keep = [g, W, stage], key = Object.keys(MOODS).find(k => MOODS[k].name === mood); c.width = 224; c.height = 128;
-  [g, W, stage] = [q, cv.width, Object.values(STAGES).find(a => a.name === lake)];   // W は、drawFish が絵の細かさを決めるのに使う
-  q.save(); q.translate(112, 66); drawFish(r ? 150 + 60 * clamp((r.cm - 20) / 45, 0, 1) : 185, 1, { mood: key, fat: fatOf({ size: r ? r.cm : 35 }), plump: r ? clamp(r.g / (0.014 * r.cm ** 3), 0.72, 1.42) : 1 }); q.restore();
+// 図鑑のマスと、釣果ノートの絵。釣った魚はその釣り場の水の色に、釣っていない魚は影だけを描く。coat は色と模様（なければ標準）、z は絵の細かさ
+function stamp(mood, lake, r, coat = {}, z = 1) {
+  const c = document.createElement('canvas'), q = c.getContext('2d'), keep = [g, W, stage], key = Object.keys(MOODS).find(k => MOODS[k].name === mood); c.width = 224 * z; c.height = 128 * z;
+  [g, W, stage] = [q, cv.width / z, Object.values(STAGES).find(a => a.name === lake)];   // W は、drawFish が絵の細かさを決めるのに使う
+  q.save(); q.scale(z, z); q.translate(112, 66); drawFish(r ? 150 + 60 * clamp((r.cm - 20) / 45, 0, 1) : 185, 1, { mood: key, fat: fatOf({ size: r ? r.cm : 35 }), plump: r ? clamp(r.g / (0.014 * r.cm ** 3), 0.72, 1.42) : 1, coat }); q.restore();
   if (r) c.style.background = `linear-gradient(${stage.water[0]},${stage.water[1]})`; else { q.globalCompositeOperation = 'source-in'; q.fillStyle = '#b9a673'; q.fillRect(0, 0, 224, 128); }
   [g, W, stage] = keep; return c;
+}
+// 釣果ノートの1匹に、釣ったときの姿を付ける。色の記録がない前の魚には付けない。見えるところまで来てから描き、押すと大きくする
+let looking = null;
+function addLook(li, r) {
+  const coat = coatFrom(r); if (!coat) return; const b = document.createElement('button'), big = () => li.classList.contains('big'), name = `${r.color}・${r.mark}のバス`; li.classList.add('pic');
+  const water = Object.values(STAGES).find(a => a.name === r.stage).water; b.style.background = `linear-gradient(${water[0]},${water[1]})`; b.draw = () => b.replaceChildren(stamp(r.mood, r.stage, r, coat, big() ? 3 : 1.5));
+  const tell = () => { b.setAttribute('aria-expanded', big()); b.setAttribute('aria-label', `${name}。押すと${big() ? '小さく' : '大きく'}なる`); }; tell();
+  b.addEventListener('click', () => { b.blur(); li.classList.toggle('big'); tell(); b.draw(); }); li.prepend(b); looking.observe(b);
 }
 for (const b of $('noteView').children) b.addEventListener('click', () => { b.blur(); view = b.dataset.v; showView(); });
 function showNote() {
@@ -1079,10 +1090,11 @@ function showNote() {
   $('sum').replaceChildren(...[['釣った数', `${list.length}匹`], ['自己ベスト', big ? big.toFixed(1) + 'cm' : '—'], ['最重量', heavy ? heavy.toLocaleString('ja-JP') + 'g' : '—']].map(([n, v]) => { const e = el('div', n); e.append(el('b', v)); return e; }), ...(fav ? [el('p', `合計${kg.toFixed(1)}kg・得意ルアーは${fav[0]}（${fav[1]}匹）`)] : list.length ? [el('p', `合計${kg.toFixed(1)}kg`)] : []));
   if (!list.length) return $('noteList').replaceChildren(el('li', book.length ? 'この条件の魚は、まだいません' : 'まだ魚がいません。最初の1匹を釣りましょう'));
   const sorted = [...list].sort($('noteSort').value ? (a, b) => b[$('noteSort').value] - a[$('noteSort').value] || b.no - a.no : (a, b) => b.no - a.no);
+  if (looking) looking.disconnect(); looking = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { looking.unobserve(e.target); e.target.draw(); } }, { root: $('noteList'), rootMargin: '250px 0px' });
   $('noteList').replaceChildren(...sorted.slice(0, shown).map(r => {
     const li = el('li', '', r.cm === big ? 'top' : ''), x = el('span', r.stage); if (r.mode) x.append(el('i', r.mode, r.mode === 'ライブ' ? 'live' : ''));
     x.append(el('small', [r.lure, (r.cond || (r.at > 0 ? dayOf(r.at) : '')).replace(' 気温', '\n気温')].filter(Boolean).join('\n'))); const size = el('b', r.cm.toFixed(1) + ' cm'), plain = guess(r);
-    size.append(el('small', kilo(r), r.g === heavy ? 'max' : '')); if (!plain) size.append(el('small', build(r.cm, r.g))); li.append(size, x, el('em', r.no + '匹目')); return li;
+    size.append(el('small', kilo(r), r.g === heavy ? 'max' : '')); if (!plain) size.append(el('small', build(r.cm, r.g))); li.append(size, x, el('em', r.no + '匹目')); addLook(li, r); return li;
   }));
   if (sorted.length > shown) { const li = el('li', '', 'more'), b = el('button', `続きを見る（あと${sorted.length - shown}匹）`, 'sub'); b.addEventListener('click', () => { const y = $('noteList').scrollTop; shown += PAGE; showNote(); $('noteList').scrollTop = y; }); li.append(b); $('noteList').append(li); }
 }
@@ -1466,6 +1478,11 @@ function coatOf(f) {
 // シートに残す、色と模様。この4つと釣り場があれば、同じ姿を描き直せる
 function lookOf(f) {
   const c = coatOf(f), r = v => Math.round(v * 100) / 100; return { color: huesOf()[c.hue].name, mark: MARK_NAMES[species().pic][c.mark], ink: r(c.ink), tone: r(c.tone) };
+}
+// シートに残した色と模様から、coatOf と同じ形に戻す。記録がなければ null
+function coatFrom(r) {
+  const q = Object.values(STAGES).find(a => a.name === r.stage), pic = q && SPECIES[q.fish || 'large'].pic; if (!q) return null;
+  const hue = HUES[pic].findIndex(h => h.name === r.color), mark = MARK_NAMES[pic].indexOf(r.mark); return hue < 0 || mark < 0 ? null : { hue, mark, ink: typeof r.ink === 'number' ? r.ink : 0.8, tone: r.tone || 0 };
 }
 const frame0 = document.createElement('canvas'), fg = frame0.getContext('2d'); frame0.width = BASS.w; frame0.height = BASS.h;
 const BU = u => 24 + (1 - u) * 960, BV = y => (y + 0.24) * 960;   // make-bass.cjs の座標（鼻先からの割合、高さ）を、絵の画素に直す
