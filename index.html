@@ -855,7 +855,7 @@ function land(f) {
   $('place').textContent = stage.name + (s.pro ? '・' + modeNow() : ''); $('weight').textContent = `重さ ${g.toLocaleString('ja-JP')} g・${build(cm, g)}`;
   $('mood').textContent = (stage.fish ? species().name + '\n' : '') + `性格：${MOODS[f.mood].name}（${MOODS[f.mood].note}）`;
   setPhase('land'); sound('land', cm);
-  recordCatch(cm, g, MOODS[f.mood].name);
+  recordCatch(cm, g, MOODS[f.mood].name, lookOf(f));
 }
 
 /* ---------- 記録とランキング ---------- */
@@ -937,13 +937,13 @@ function showTally(q) {   // list はこれまでの魚（最後がいまの1匹
   const place = `${stage.name}で${q.place === 1 ? '自分の最大' : q.heavy ? `${q.place}番目` : `${q.place}番目の大きさ`}${q.heavy ? '・最重量！' : ''}`; if (dex) newBox = [dex, stage.name]; if (got.length) newTitle = got.at(-1);
   $('tally').textContent = `通算${q.total}匹目・` + (newTitle ? `${dex ? `図鑑に追加（${q.dex.n}/${DEX}マス）` : place}\n称号「${newTitle}」${got.length > 1 ? `ほか${got.length - 1}つ` : ''}を獲得！` : place + (dex ? `\n図鑑に追加！ ${dex}（${q.dex.n}/${DEX}マス）` : '')) + ' ›';
 }
-function recordCatch(cm, g, mood) {   // mood は性格の名前。図鑑（性格 × 釣り場）に使う
-  const rec = { cm, g, mood, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
+function recordCatch(cm, g, mood, look) {   // mood は性格の名前。図鑑（性格 × 釣り場）に使う。look は色と模様（lookOf）
+  const rec = { cm, g, mood, ...look, at: Date.now(), lure: lureName(), stage: stage.name, cond: condNow(), ...(s.pro && { mode: modeNow() }) }, all = trimBest([...loadBest(), rec]), list = all.filter(r => modeOf(r) === modeNow());
   if (!server) { const log = [...localLog(), rec].slice(-500); store.set(LOG, log); showTally({ list: log, total: log.length, place: log.filter(r => r.stage === rec.stage && r.cm > cm).length + 1, heavy: log.length > 1 && !log.some(r => r !== rec && (r.g || stdG(r.cm)) >= g), dex: { fresh: log.some(r => r !== rec && r.stage === rec.stage && r.mood === mood) ? '' : mood, n: Object.keys(boxesOf(log)).length } }); } else showTally(null);
   store.set(KEY, all);
   if (!server) { $('bestHead').textContent = 'この端末の記録' + (s.pro ? `（${modeNow()}）` : ''); $('nameForm').hidden = !!myName; showLocal = () => rows($('best'), list.slice(0, 3).map((r, i) => ({ no: i + 1, cm: r.cm, name: myName || '名前なし', lure: where(r), now: r === rec }))); showLocal(); return; }
   const id = Date.now().toString(36) + '-' + Array.from({ length: 10 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
-  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, g, mood, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
+  store.set(QUEUE, [...store.get(QUEUE, []), { id, cm, g, mood, ...look, lure: rec.lure, stage: rec.stage, mode: rec.mode, cond: rec.cond }].slice(-30));
   $('best').replaceChildren(); $('nameForm').hidden = !!myName;
   if (myName) flush(); else $('bestHead').textContent = '名前を登録すると、ランキングに載ります';
 }
@@ -1443,6 +1443,7 @@ const BASS = { w: 1008, h: 461, len: 960 }, bassTex = new Map(), water = documen
 water.width = BASS.w; water.height = BASS.h;
 // 体の模様（make-bass.cjs の KINDS）。白地の絵を体の形に切り抜き、掛け算で重ねる
 const MARKS = 6, markTex = {};
+const MARK_NAMES = { bass: ['黒い帯', '鎖の斑点', '細い線', 'ぼんやり', '薄い', '墨入り'], small: ['縦じま', '細かいしま', '太いしま', '途切れしま', '薄い', '墨入り'] };   // シートに残す名前。Code.gs の MARKS とそろえる
 function markPic(n, open, small) {
   const pic = species().pic, key = pic + n + open + small; if (markTex[key]) return markTex[key];
   const src = (tex[pic + '_m' + n] || {}).big, cut = (tex[pic + (open ? '_open' : '')] || {}).big; if (!src || !cut) return null;
@@ -1461,6 +1462,10 @@ const huesOf = () => HUES[species().pic] || HUES.bass;
 function coatOf(f) {
   const r = k => (f.seed * k) % 1, odds = huesOf().map(h => h.odds[0] + (h.odds[1] - h.odds[0]) * clamp(stage.clear, 0, 1)); let left = r(23.9) * odds.reduce((a, b) => a + b, 0), hue = 0; while (hue < odds.length - 1 && (left -= odds[hue]) >= 0) hue++;
   return { hue, mark: Math.floor(r(5.31) * MARKS), ink: clamp((0.62 + 0.4 * r(11.7)) * (0.72 + 0.34 * stage.clear) + (f.mood === 'lord' ? 0.15 : 0), 0.35, 1), tone: clamp((r(17.3) * 2 - 1) * 0.75 + 0.35 * (0.5 - stage.clear), -1, 1) };
+}
+// シートに残す、色と模様。この4つと釣り場があれば、同じ姿を描き直せる
+function lookOf(f) {
+  const c = coatOf(f), r = v => Math.round(v * 100) / 100; return { color: huesOf()[c.hue].name, mark: MARK_NAMES[species().pic][c.mark], ink: r(c.ink), tone: r(c.tone) };
 }
 const frame0 = document.createElement('canvas'), fg = frame0.getContext('2d'); frame0.width = BASS.w; frame0.height = BASS.h;
 const BU = u => 24 + (1 - u) * 960, BV = y => (y + 0.24) * 960;   // make-bass.cjs の座標（鼻先からの割合、高さ）を、絵の画素に直す
